@@ -26,7 +26,7 @@ describe('Welcome page', () => {
   it('greets someone with no maps and routes its start buttons without creating anything itself', async () => {
     const handlers = props();
     render(<ProjectLibrary {...handlers} />);
-    const title = await screen.findByRole('heading', { level: 1, name: 'Make the map tonight, and run it tomorrow.' });
+    const title = await screen.findByRole('heading', { level: 1, name: 'Map it today, play it tonight.' });
     // Focus moves in a passive effect, which React may run after the heading appears.
     await waitFor(() => expect(title).toHaveFocus());
     expect(screen.getByText(/free map builder for tabletop RPGs/)).toBeVisible();
@@ -36,19 +36,16 @@ describe('Welcome page', () => {
     expect(handlers.onCreate).toHaveBeenLastCalledWith(true);
     fireEvent.click(screen.getAllByRole('button', { name: 'Create a map' })[1]);
     expect(handlers.onCreate).toHaveBeenLastCalledWith();
-    expect(screen.getAllByRole('link', { name: 'Get started' })).toHaveLength(2);
-    screen.getAllByRole('link', { name: 'Get started' }).forEach(link => expect(link).toHaveAttribute('href', '#welcome-start'));
+    expect(screen.getByRole('heading', { name: 'Get started', exact: true })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Skip to Get started' })).toHaveAttribute('href', '#welcome-start');
     expect(screen.getByRole('link', { name: 'See how it works' })).toHaveAttribute('href', '#welcome-how');
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/evillollive/Mapper-Keeper');
   });
-  it('plays the trailer muted at the top and embeds the walkthrough under See how it works', async () => {
+  it('embeds the walkthrough under See how it works and leaves the trailer to YouTube', async () => {
     const { container } = render(<ProjectLibrary {...props()} />);
     await screen.findByRole('heading', { level: 1 });
     const frames = [...container.querySelectorAll('iframe')].map(frame => frame.getAttribute('src'));
-    expect(frames).toEqual([
-      expect.stringMatching(/youtube\.com\/embed\/3z4Ox1cGvMU\?autoplay=1&mute=1/),
-      expect.stringMatching(/youtube\.com\/embed\/ieW1ExdmjQs/),
-    ]);
+    expect(frames).toEqual([expect.stringMatching(/youtube\.com\/embed\/ieW1ExdmjQs/)]);
     expect(screen.getByText(/Watch the walkthrough/)).toBeVisible();
     expect(screen.getByRole('link', { name: 'YouTube' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=3z4Ox1cGvMU');
     expect(screen.getAllByRole('listitem').map(item => item.querySelector('h3')?.textContent).filter(Boolean))
@@ -56,13 +53,13 @@ describe('Welcome page', () => {
   });
   it('moves between Welcome and Your maps, remembering the choice in the address', async () => {
     render(<ProjectLibrary {...props()} />);
-    await screen.findByRole('heading', { level: 1, name: 'Make the map tonight, and run it tomorrow.' });
+    await screen.findByRole('heading', { level: 1, name: 'Map it today, play it tonight.' });
     fireEvent.click(screen.getAllByRole('button', { name: 'Your maps' })[0]);
     expect(await screen.findByRole('heading', { name: 'Your maps', exact: true })).toBeVisible();
     expect(new URL(window.location.href).searchParams.get('view')).toBe('library');
     expect(screen.getByRole('heading', { name: 'Mapper Keeper', exact: true })).toHaveFocus();
     fireEvent.click(screen.getByRole('button', { name: 'Welcome', exact: true }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Make the map tonight, and run it tomorrow.' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'Map it today, play it tonight.' })).toBeVisible();
     expect(new URL(window.location.href).searchParams.has('view')).toBe(false);
   });
   it('opens Your maps for returning users, for ?view=library, and whenever saving needs attention', async () => {
@@ -78,7 +75,7 @@ describe('Welcome page', () => {
     window.history.replaceState(null, '', '/');
     const health = <div role="region" aria-label="Save controls" />;
     const { rerender } = render(<ProjectLibrary {...props()} saveHealth={health} />);
-    await screen.findByRole('heading', { level: 1, name: 'Make the map tonight, and run it tomorrow.' });
+    await screen.findByRole('heading', { level: 1, name: 'Map it today, play it tonight.' });
     rerender(<ProjectLibrary {...props()} saveHealth={health} saveNeedsAttention />);
     expect(await screen.findByRole('region', { name: 'Save controls' })).toBeVisible();
     expect(screen.getByRole('heading', { name: 'Your maps', exact: true })).toBeVisible();

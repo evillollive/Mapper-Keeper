@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- Redesigned the **Welcome** page. Three sample maps now sit on a shelf under fog, and moving the pointer across them lights them the way players see a map (phones and touch screens show the maps without fog). The headline is now "Map it today, play it tonight."
+- The Welcome page no longer embeds the trailer. The walkthrough video stays under See how it works, and the footer still links to the trailer on YouTube.
+- Welcome page buttons, links and map tabs now react to the pointer, a skip link is the first stop for the Tab key, and Get started moved to the end of the page.
+- New page-not-found page in the app's own look, with the logo and links back in.
+- Added link preview tags and image, a sitemap and a robots file, and the headline and description now read without scripts.
 - Dialogs, panels, fields and buttons that still used the old navy colors now use the app's purple theme colors, so every screen matches. Map art and exports are unchanged.
 - The README now notes that Mapper Keeper isn't affiliated with Trapper Keeper or its makers.
 

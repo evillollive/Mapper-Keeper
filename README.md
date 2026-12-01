@@ -12,7 +12,7 @@
   <img alt="Works offline" src="https://img.shields.io/badge/PWA-works_offline-5A0FC8" />
 </p>
 
-<h3 align="center">Make the map tonight, and run it tomorrow.</h3>
+<h3 align="center">Map it today, play it tonight.</h3>
 
 Mapper Keeper is a free map builder for tabletop RPGs that runs in your browser, no account needed and nothing to install. Draw or generate a map, hide what your players shouldn't see, and bring it to your table.
 

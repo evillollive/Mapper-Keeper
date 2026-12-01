@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found: Mapper Keeper</title>
+    <style>
+      /* Nunito Sans, SIL Open Font License 1.1: see /fonts/OFL.txt. Colors are GUI Joe's Mapper Keeper dark theme. */
+      @font-face { font-family: "Nunito Sans"; font-weight: 400; font-display: swap; src: url('/fonts/nunito-sans-latin-400-normal.woff2') format('woff2'); }
+      @font-face { font-family: "Nunito Sans"; font-weight: 600; font-display: swap; src: url('/fonts/nunito-sans-latin-600-normal.woff2') format('woff2'); }
+      :root { color-scheme: dark; --surface-base: #100d19; --surface-raised: #272344; --surface-active: #34294f; --text-primary: #f6f3ff; --text-secondary: #c4bdd7; --accent: #b9a0ff; --action-primary: #ff9569; --action-ink: #201018; --border: #817696; --focus: #8dbbff; }
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--surface-base); color: var(--text-primary); font-family: "Nunito Sans", system-ui, sans-serif; font-size: 20px; line-height: 1.5; }
+      main { box-sizing: border-box; width: 100%; max-width: 640px; padding: 48px 24px; display: flex; flex-direction: column; gap: 24px; }
+      .brand { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 600; }
+      h1 { margin: 0; font-size: clamp(40px, 9vw, 68px); font-weight: 600; line-height: 1.04; letter-spacing: -.02em; }
+      p { margin: 0; color: var(--text-secondary); }
+      .brand { color: var(--text-primary); }
+      .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .actions a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 16px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-raised); color: var(--text-primary); font-size: 17px; font-weight: 600; text-align: center; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
+      .actions a:hover { transform: translateY(-2px); background: var(--surface-active); }
+      .actions .primary { border-color: var(--action-primary); background: var(--action-primary); color: var(--action-ink); }
+      .actions .primary:hover { background: color-mix(in srgb, var(--action-primary) 78%, white); }
+      a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+      @media (max-width: 420px) { .actions { grid-template-columns: minmax(0, 1fr); } }
+      @media (prefers-reduced-motion: reduce) { .actions a { transition: none; } .actions a:hover { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand"><img src="/favicon.svg" width="48" height="48" alt="" />Mapper Keeper</p>
+      <h1>This page isn't on the map.</h1>
+      <p>The address may be mistyped, or the page may have moved.</p>
+      <div class="actions">
+        <a class="primary" href="/">Go to Mapper Keeper</a>
+        <a href="/?view=library">Your maps</a>
+      </div>
+    </main>
+  </body>
+</html>
