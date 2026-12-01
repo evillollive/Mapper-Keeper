@@ -101,6 +101,26 @@ export function createDefaultProject(): DungeonProject {
   };
 }
 
+/**
+ * Give every item after the first that shares an ID a fresh one past the
+ * highest ID in the list. Returns the same array when there are no duplicates.
+ * Repairs maps saved while back-to-back placements could reuse an ID (#208).
+ */
+export function withUniqueIds<T extends { id: number }>(items: T[]): T[] {
+  const seen = new Set<number>();
+  let next = nextIdAfter(items);
+  let repaired: T[] | null = null;
+  for (let index = 0; index < items.length; index += 1) {
+    const item = items[index];
+    if (!seen.has(item.id)) { seen.add(item.id); continue; }
+    repaired ??= items.slice();
+    repaired[index] = { ...item, id: next };
+    seen.add(next);
+    next += 1;
+  }
+  return repaired ?? items;
+}
+
 export function withDefaults(map: DungeonMap): DungeonMap {
   return {
     ...map,
@@ -108,10 +128,10 @@ export function withDefaults(map: DungeonMap): DungeonMap {
     fogEnabled: map.fogEnabled ?? true,
     tokens: map.tokens ?? [],
     annotations: map.annotations ?? [],
-    markers: map.markers ?? [],
+    markers: withUniqueIds(map.markers ?? []),
     initiative: map.initiative ?? [],
-    lightSources: map.lightSources ?? [],
-    stamps: map.stamps ?? [],
+    lightSources: withUniqueIds(map.lightSources ?? []),
+    stamps: withUniqueIds(map.stamps ?? []),
     wallSegments: map.wallSegments ?? [],
     pathSegments: map.pathSegments ?? [],
     rivers: map.rivers ?? [],
