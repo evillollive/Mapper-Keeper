@@ -2,7 +2,7 @@
 
 **Baseline:** `34f09851959a7fd5aa5d5818e52276af60dac5b5`, merged #158.
 
-**Status:** Foundations merged in [#159](https://github.com/evillollive/Dungeon-Mapper/pull/159); independent candidate qualification is **Ready with minor follow-ups**. The [qualification report](./UX-01-QUALIFICATION.md) records 98 scenario-engine passes, application-content/merge provenance, integration validation, and explicit limitations. This closes the pending browser/storage qualification within its documented bounds, not every device or release gate. UX-00 participant research remains explicitly deferred with **zero participants**. UX-09 release gates are not waived.
+**Status:** Foundations merged in [#159](https://github.com/evillollive/Mapper-Keeper/pull/159); independent candidate qualification is **Ready with minor follow-ups**. The [qualification report](./UX-01-QUALIFICATION.md) records 98 scenario-engine passes, application-content/merge provenance, integration validation, and explicit limitations. This closes the pending browser/storage qualification within its documented bounds, not every device or release gate. UX-00 participant research remains explicitly deferred with **zero participants**. UX-09 release gates are not waived.
 
 ## Current architecture
 

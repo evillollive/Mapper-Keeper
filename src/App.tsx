@@ -17,6 +17,7 @@ import CustomThemeDialog from './components/CustomThemeDialog';
 import ShortcutsHelp from './components/ShortcutsHelp';
 import ExportDialog, { type ExportChoice } from './components/ExportDialog';
 import { registerUpdateGuard } from './utils/appUpdate';
+import { preferenceKey, readPreference } from './utils/preferenceKeys';
 import SceneTemplateDialog from './components/SceneTemplateDialog';
 import SelectionInspector from './components/SelectionInspector';
 import EditingObjects from './components/EditingObjects';
@@ -59,15 +60,19 @@ import './App.css';
 import './editor-shell.css';
 import './player-preview.css';
 
-const UI_SCALE_STORAGE_KEY = 'dungeon-mapper:ui-scale';
+const UI_SCALE_PREFERENCE = 'ui-scale';
+const UI_SCALE_STORAGE_KEY = preferenceKey(UI_SCALE_PREFERENCE);
 const UI_SCALE_OPTIONS = [0.75, 1, 1.25, 1.5, 2] as const;
 const DEFAULT_UI_SCALE = 1;
 const MIN_UI_SCALE = UI_SCALE_OPTIONS[0];
 const MAX_UI_SCALE = UI_SCALE_OPTIONS[UI_SCALE_OPTIONS.length - 1];
 
-const PRESERVE_THEME_STORAGE_KEY = 'dungeon-mapper:preserve-on-theme-switch';
-const VIEW_MODE_STORAGE_KEY = 'dungeon-mapper:view-mode';
-const GM_SHOW_FOG_STORAGE_KEY = 'dungeon-mapper:gm-show-fog';
+const PRESERVE_THEME_PREFERENCE = 'preserve-on-theme-switch';
+const VIEW_MODE_PREFERENCE = 'view-mode';
+const GM_SHOW_FOG_PREFERENCE = 'gm-show-fog';
+const PRESERVE_THEME_STORAGE_KEY = preferenceKey(PRESERVE_THEME_PREFERENCE);
+const VIEW_MODE_STORAGE_KEY = preferenceKey(VIEW_MODE_PREFERENCE);
+const GM_SHOW_FOG_STORAGE_KEY = preferenceKey(GM_SHOW_FOG_PREFERENCE);
 
 // Stable no-op handlers for the player-view notes panel — defined at module
 // scope so we don't allocate fresh callbacks on every render.
@@ -78,7 +83,7 @@ const NOOP_ACTIVATE_NOTE_TOOL = () => { /* note tool is GM-only */ };
 function loadInitialPreserveOnThemeSwitch(): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    return window.localStorage.getItem(PRESERVE_THEME_STORAGE_KEY) === '1';
+    return readPreference(window.localStorage, PRESERVE_THEME_PREFERENCE) === '1';
   } catch {
     return false;
   }
@@ -87,7 +92,7 @@ function loadInitialPreserveOnThemeSwitch(): boolean {
 function loadInitialViewMode(): ViewMode {
   if (typeof window === 'undefined') return 'gm';
   try {
-    return window.localStorage.getItem(VIEW_MODE_STORAGE_KEY) === 'player' ? 'player' : 'gm';
+    return readPreference(window.localStorage, VIEW_MODE_PREFERENCE) === 'player' ? 'player' : 'gm';
   } catch {
     return 'gm';
   }
@@ -96,7 +101,7 @@ function loadInitialViewMode(): ViewMode {
 function loadInitialGmShowFog(): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    return window.localStorage.getItem(GM_SHOW_FOG_STORAGE_KEY) === '1';
+    return readPreference(window.localStorage, GM_SHOW_FOG_PREFERENCE) === '1';
   } catch {
     return false;
   }
@@ -105,7 +110,7 @@ function loadInitialGmShowFog(): boolean {
 function loadInitialUIScale(): number {
   if (typeof window === 'undefined') return DEFAULT_UI_SCALE;
   try {
-    const raw = window.localStorage.getItem(UI_SCALE_STORAGE_KEY);
+    const raw = readPreference(window.localStorage, UI_SCALE_PREFERENCE);
     if (!raw) return DEFAULT_UI_SCALE;
     const parsed = Number(raw);
     if (!Number.isFinite(parsed) || parsed <= 0) return DEFAULT_UI_SCALE;

@@ -41,7 +41,7 @@ describe('creator source rights', () => {
     options.license = 'AGPL-3.0-or-later';
     const result = prepareCreatorProject(source, options);
     expect(result.provenance.mapSources[0]).toMatchObject({
-      title: 'The Lantern Crypt', author: 'Dungeon Mapper contributors', license: 'AGPL-3.0-or-later',
+      title: 'The Lantern Crypt', author: 'Mapper Keeper contributors', license: 'AGPL-3.0-or-later',
     });
     expect(result.project.levels[0].creatorProvenance).toBeUndefined();
     expect(encodeProject(source)).toEqual(before);

@@ -63,7 +63,7 @@ export default async function creatorSharing(page, { output, engine, beforeShari
   await dialog.getByRole('combobox', { name: 'Contribution license', exact: true }).selectOption('CC-BY-SA-4.0');
   await dialog.getByRole('button', { name: 'Review rights and assets', exact: true }).click();
   await dialog.getByLabel('Source title', { exact: true }).fill('Synthetic icon fixture');
-  await dialog.getByLabel('Original creator', { exact: true }).fill('Dungeon Mapper contributors');
+  await dialog.getByLabel('Original creator', { exact: true }).fill('Mapper Keeper contributors');
   await dialog.getByLabel('Source license', { exact: true }).fill('AGPL-3.0-or-later');
   await expect(dialog.getByRole('button', { name: 'Build exact review copy', exact: true })).toBeDisabled();
   await dialog.getByRole('checkbox', { name: /I have declared inherited sources/ }).check();

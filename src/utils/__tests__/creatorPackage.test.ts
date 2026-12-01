@@ -194,6 +194,40 @@ describe('reviewable creator package assembly and inspection', () => {
     await expect(inspectCreatorPackage(modified, signal())).rejects.toThrow('notices');
   });
 
+  it('still imports packages made before the rename to Mapper Keeper', async () => {
+    const result = await prepareCreatorPackage(creatorPackageFixture(), options(), signal());
+    const legacyNotices = ['folio-v1', 'folio-furnishings-v1', 'folio-tokens-v1', 'print-companion-v1']
+      .map(name => readFileSync(`src/utils/legacyCreatorNotices/${name}.txt`, 'utf8'));
+    const legacyBuiltins = {
+      catalog: 'dungeon-mapper-builtins-2026-09-30', license: 'AGPL-3.0-or-later',
+      source: 'https://github.com/evillollive/Dungeon-Mapper', notices: legacyNotices,
+    };
+    let legacy = await rewrite(result.files, 'ATTRIBUTION.json', object => ({ ...object, builtins: legacyBuiltins }));
+    legacy = await rewrite(legacy, 'map.json', object => ({ ...object, format: 'dungeon-mapper-creator-map' }));
+    legacy = await rewrite(legacy, 'manifest.json', object => ({
+      ...object, format: 'dungeon-mapper-creator-package', catalog: 'dungeon-mapper-builtins-2026-09-30',
+    }));
+    const imported = await inspectCreatorPackage(legacy, signal());
+    expect(imported.manifest).toMatchObject({
+      format: 'dungeon-mapper-creator-package', catalog: 'dungeon-mapper-builtins-2026-09-30',
+    });
+    expect(readCreatorPackageOrigin(imported.project.creatorPackageOrigin)!.catalog).toBe('dungeon-mapper-builtins-2026-09-30');
+
+    const mixed = await rewrite(legacy, 'ATTRIBUTION.json', object => ({
+      ...object, builtins: { ...legacyBuiltins, notices: (JSON.parse(new TextDecoder().decode(
+        result.files.find(file => file.path === 'ATTRIBUTION.json')!.bytes)) as { builtins: { notices: string[] } }).builtins.notices },
+    }));
+    await expect(inspectCreatorPackage(mixed, signal())).rejects.toThrow('notices');
+  });
+
+  it('makes new packages under the Mapper Keeper names', async () => {
+    const result = await prepareCreatorPackage(creatorPackageFixture(), options(), signal());
+    const read = (path: string) => JSON.parse(new TextDecoder().decode(result.files.find(file => file.path === path)!.bytes));
+    expect(read('manifest.json')).toMatchObject({ format: 'mapper-keeper-creator-package', catalog: 'mapper-keeper-builtins-2026-12-01' });
+    expect(read('map.json').format).toBe('mapper-keeper-creator-map');
+    expect(read('ATTRIBUTION.json').builtins.source).toBe('https://github.com/evillollive/Mapper-Keeper');
+  });
+
   it('keeps raw README text inert in generated markdown and never imports HTML from it', async () => {
     const settings = { ...options(), description: '<script>bad()</script> ![track](https://example.invalid/image)' };
     const result = await prepareCreatorPackage(creatorPackageFixture(), settings, signal());

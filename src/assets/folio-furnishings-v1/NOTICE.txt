@@ -1,8 +1,8 @@
 Dungeon Folio furnishings 1.1.1
-Copyright (C) 2026 Dungeon Mapper contributors
+Copyright (C) 2026 Mapper Keeper contributors
 SPDX-License-Identifier: AGPL-3.0-or-later
 
-Twenty-four original top-down SVG furnishings authored for Dungeon Mapper with
+Twenty-four original top-down SVG furnishings authored for Mapper Keeper with
 GitHub Copilot assistance: table, chair, bed, shelf, crate, barrel, altar,
 rubble, round table, bench, stool, writing desk, chest, wardrobe, weapon rack,
 brazier, sarcophagus, supply sacks, boulder, fern, shrub, campfire, bedroll,

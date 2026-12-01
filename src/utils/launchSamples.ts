@@ -183,8 +183,8 @@ export function buildLaunchSample(id: string): DungeonProject {
   map.creatorProvenance = {
       version: 1,
       mapSources: [{
-        title: summary.name, author: 'Dungeon Mapper contributors', license: 'AGPL-3.0-or-later',
-        url: 'https://github.com/evillollive/Dungeon-Mapper/blob/main/src/utils/launchSamples.ts',
+        title: summary.name, author: 'Mapper Keeper contributors', license: 'AGPL-3.0-or-later',
+        url: 'https://github.com/evillollive/Mapper-Keeper/blob/main/src/utils/launchSamples.ts',
         notice: 'Original launch encounter composition and text. Preserve its inherited license when adapting it.',
       }],
       assetCredits: [],

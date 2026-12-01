@@ -291,6 +291,6 @@ export function Prototype() {
         <p className="prototype-caveat">Layout study only. Bundled sample rendering is not an audience-safety implementation.</p>
       </section>}
     </main>
-    <footer className="folio-footer"><span>Dungeon Mapper / Workflow studies</span><span>UX-00 &middot; No production behavior changed</span></footer>
+    <footer className="folio-footer"><span>Mapper Keeper / Workflow studies</span><span>UX-00 &middot; No production behavior changed</span></footer>
   </div>;
 }

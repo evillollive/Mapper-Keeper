@@ -691,7 +691,7 @@ Based on this expanded competitor analysis, the following features represent rea
 
 **6.4 — Asset/Stamp Library** *(high impact, medium effort — broken into 6 sub-phases)*
 
-The stamp library is the single most impactful missing feature for visual map quality. Competitors: Dungeondraft has 1000+ objects, Inkarnate 10K+, DungeonFog 3K+; Dungeon Mapper currently has 30 token icons but zero placeable map objects. Each sub-phase is independently shippable.
+The stamp library is the single most impactful missing feature for visual map quality. Competitors: Dungeondraft has 1000+ objects, Inkarnate 10K+, DungeonFog 3K+; Mapper Keeper currently has 30 token icons but zero placeable map objects. Each sub-phase is independently shippable.
 
 **~~6.4.1 — Stamp Data Model & Placement Engine~~** ✅ COMPLETE *(foundation, low effort)*
 - ✅ Defined `StampDef` type (id, name, category, themeId, svgPath/paths, viewBox) in `types/map.ts`

@@ -1,6 +1,6 @@
 # Architecture
 
-The Dungeon Mapper editor remains a client-only React + TypeScript + Vite application.
+The Mapper Keeper editor remains a client-only React + TypeScript + Vite application.
 The planned [optional GitHub publisher](./GITHUB-PUBLISHER-DESIGN.md) is a separate
 first-party publishing page/service, not a move of this editor or its local
 storage. A loopback-only Node authentication and metadata-planning simulation

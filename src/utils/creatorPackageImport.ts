@@ -5,7 +5,11 @@ import {
   assertCreatorMembers, assertCreatorMemberPath, assertCreatorPackageId, canonicalCreatorJSON, creatorSHA256,
   CREATOR_MAP_FORMAT, CREATOR_PACKAGE_FORMAT, type CreatorPackageFile,
 } from './creatorPackageFormat';
-import { CREATOR_CATALOG_VERSION, creatorBuiltinAttribution, type CreatorPackageManifest } from './creatorPackage';
+import { CREATOR_CATALOG_VERSION, creatorBuiltinAttribution, legacyCreatorBuiltinAttribution, type CreatorPackageManifest } from './creatorPackage';
+import {
+  LEGACY_CREATOR_CATALOG_VERSION, LEGACY_CREATOR_MAP_FORMAT, LEGACY_CREATOR_PACKAGE_FORMAT,
+  type CreatorCatalogVersion, type CreatorPackageFormatName,
+} from './creatorPackageContract';
 import { normalizeCreatorCredit, mergeCreatorSources, type CreatorAssetCredit, type CreatorCredit, type CreatorLicense } from './creatorProvenance';
 import { inspectCreatorImage, creatorLevelImagePixels, type CreatorImageDecoder } from './creatorAssets';
 import { creatorMapImageURLs, inspectCreatorStampPaths } from './creatorPackageAssets';
@@ -79,8 +83,11 @@ export async function inspectCreatorPackage(input: readonly CreatorPackageFile[]
     'format', 'version', 'packageId', 'contentVersion', 'catalog', 'profile', 'title',
     'author', 'description', 'license', 'levelNames', 'members',
   ], 'manifest');
-  if (raw.format !== CREATOR_PACKAGE_FORMAT || raw.version !== 1) throw new Error('Unsupported creator package version. Keep the file and update Mapper Keeper.');
-  if (raw.catalog !== CREATOR_CATALOG_VERSION) throw new Error('This creator package requires a different built-in artwork catalog.');
+  if ((raw.format !== CREATOR_PACKAGE_FORMAT && raw.format !== LEGACY_CREATOR_PACKAGE_FORMAT) || raw.version !== 1) throw new Error('Unsupported creator package version. Keep the file and update Mapper Keeper.');
+  if (raw.catalog !== CREATOR_CATALOG_VERSION && raw.catalog !== LEGACY_CREATOR_CATALOG_VERSION) throw new Error('This creator package requires a different built-in artwork catalog.');
+  const format: CreatorPackageFormatName = raw.format;
+  const catalog: CreatorCatalogVersion = raw.catalog;
+  const expectedBuiltins = catalog === LEGACY_CREATOR_CATALOG_VERSION ? legacyCreatorBuiltinAttribution() : creatorBuiltinAttribution();
   const packageId = string(raw.packageId, 'package ID');
   assertCreatorPackageId(packageId);
   if (expectedPackageId !== undefined && packageId !== expectedPackageId) throw new Error('The archive folder and manifest identify different packages.');
@@ -106,7 +113,7 @@ export async function inspectCreatorPackage(input: readonly CreatorPackageFile[]
     members.push({ path, bytes: file.bytes.length, sha256: member.sha256 });
   }
   const manifest: CreatorPackageManifest = {
-    format: CREATOR_PACKAGE_FORMAT, version: 1, packageId, contentVersion, catalog: CREATOR_CATALOG_VERSION,
+    format, version: 1, packageId, contentVersion, catalog,
     profile: raw.profile, title: string(raw.title, 'title'), author: string(raw.author, 'author'),
     description: string(raw.description, 'description', true), license, levelNames, members,
   };
@@ -121,13 +128,13 @@ export async function inspectCreatorPackage(input: readonly CreatorPackageFile[]
   const sources = attribution.mapSources.map(value => normalizeCreatorCredit(value));
   const credits: CreatorAssetCredit[] = attribution.assetCredits.map(value => normalizeCreatorCredit(value, true));
   const builtin = record(attribution.builtins, ['catalog', 'license', 'source', 'notices'], 'built-in attribution');
-  if (builtin.catalog !== CREATOR_CATALOG_VERSION || builtin.license !== 'AGPL-3.0-or-later' ||
-      builtin.source !== 'https://github.com/evillollive/Dungeon-Mapper' ||
+  if (builtin.catalog !== catalog || builtin.license !== 'AGPL-3.0-or-later' ||
+      builtin.source !== expectedBuiltins.source ||
       !Array.isArray(builtin.notices) || builtin.notices.length !== 4 ||
       builtin.notices.some(notice => typeof notice !== 'string' || notice.length > 65_536)) throw new Error('Unsupported or missing built-in notices.');
-  if (!same(builtin, creatorBuiltinAttribution())) throw new Error('Built-in source notices must be retained unchanged for this catalog.');
+  if (!same(builtin, expectedBuiltins)) throw new Error('Built-in source notices must be retained unchanged for this catalog.');
   const envelope = record(json(get('map.json').bytes), ['format', 'version', 'project'], 'map envelope');
-  if (envelope.format !== CREATOR_MAP_FORMAT || envelope.version !== 1) throw new Error('Unsupported creator map format.');
+  if ((envelope.format !== CREATOR_MAP_FORMAT && envelope.format !== LEGACY_CREATOR_MAP_FORMAT) || envelope.version !== 1) throw new Error('Unsupported creator map format.');
   const projectObject = record(envelope.project,
     ['name', 'levels', 'activeLevelIndex', 'stairLinks', 'customThemes', 'customStamps'], 'project');
   if (!Array.isArray(projectObject.levels) || projectObject.levels.length !== levelNames.length) throw new Error('Manifest and map levels disagree.');

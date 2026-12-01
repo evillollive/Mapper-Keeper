@@ -521,7 +521,7 @@ describe('local simulated publication and durable metadata recovery', () => {
     expect(gitTree([{ path: 'a/child', mode: '100644', sha: blob }, { path: 'z', mode: '120000', sha: blob },
       { path: 'a.b', mode: '100755', sha: blob }])).toBe(root);
     const timestamp = 123, message = 'Synthetic Git encoding oracle\n';
-    const identity = `Dungeon Mapper simulation <publisher@local.invalid> ${timestamp} +0000`;
+    const identity = `Mapper Keeper simulation <publisher@local.invalid> ${timestamp} +0000`;
     const commit = Buffer.from(`tree ${root}\nparent ${'a'.repeat(40)}\nauthor ${identity}\ncommitter ${identity}\n\n${message}`);
     expect(gitCommit({ tree: root, parent: 'a'.repeat(40), timestamp, message })).toBe(gitHash('commit', commit));
   });

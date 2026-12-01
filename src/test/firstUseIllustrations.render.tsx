@@ -11,7 +11,7 @@ const scenes: { id: FirstUseScene; title: string; subtitle: string; placement: s
 ];
 
 export function showFirstUseReview() {
-  document.title = 'Dungeon Mapper / first-use illustrations';
+  document.title = 'Mapper Keeper / first-use illustrations';
   const style = document.createElement('style');
   style.textContent = `
     *{box-sizing:border-box}body{margin:0;background:#f2ede3;color:#413b35;font:16px/1.5 "Avenir Next",Avenir,sans-serif}
@@ -35,7 +35,7 @@ export function showFirstUseReview() {
   flushSync(() => createRoot(container).render(<main className="art-review">
     <section id="collection">
       <header className="review-head">
-        <p className="eyebrow">Dungeon Mapper / ART-07 / Original Folio illustrations</p>
+        <p className="eyebrow">Mapper Keeper / ART-07 / Original Folio illustrations</p>
         <h1>A little guidance.<br />A little adventure.</h1>
         <p className="intro">Three small companions for the quiet moments between maps. Warm paper, restrained color, and the same rounded linework as the interface.</p>
       </header>

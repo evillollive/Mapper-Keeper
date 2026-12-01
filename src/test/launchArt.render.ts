@@ -120,7 +120,7 @@ export function showLaunchArt() {
     @media(max-width:700px){body{padding:22px}h1{font-size:40px}.tiles{grid-template-columns:repeat(3,1fr)}.map-pair,.paper-pair{grid-template-columns:1fr}}
     @media print{body{background:white;padding:0}nav{display:none}section{break-before:page}}
   </style>`);
-  document.body.innerHTML = `<div class="eyebrow">DUNGEON MAPPER / LAUNCH ATLAS / 01</div>
+  document.body.innerHTML = `<div class="eyebrow">MAPPER KEEPER / LAUNCH ATLAS / 01</div>
     <h1>Three places. One printed language.</h1>
     <p>Original monochrome map companions and three editable encounters. Clear approaches,
     open encounter spaces and quieter detail let the important marks carry the map.</p>

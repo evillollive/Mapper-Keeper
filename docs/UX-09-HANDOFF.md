@@ -464,7 +464,7 @@ Diagnostics took 80-130 ms; focused lint and strict harness type-checking passed
 
 ### CI follow-up: clipped whole-atlas compositing
 
-Ubuntu run [`34702635983`](https://github.com/evillollive/Dungeon-Mapper/actions/runs/34702635983)
+Ubuntu run [`34702635983`](https://github.com/evillollive/Mapper-Keeper/actions/runs/34702635983)
 at `b110564` confirms the same PR-caused WebKit pixel failure: 54 small-map
 cases exceed the isolated 2/255 bound, with maximum 5/255. Direct-renderer
 maximum 6/255 and mean maximum 0.217/255 still pass. Browser qualification
@@ -871,7 +871,7 @@ application-version upgrade/recovery milestone.
 
 The September 16 result above is historical macOS evidence, not a passed
 Linux qualification. PR #185 is still open at `dbba27f`. In
-[run 35037146541](https://github.com/evillollive/Dungeon-Mapper/actions/runs/35037146541),
+[run 35037146541](https://github.com/evillollive/Mapper-Keeper/actions/runs/35037146541),
 Firefox passed 58 registered cases and failed the 200% inspector case at
 390x460: Apply was partly outside the sheet and viewport. Build/test,
 Chromium and WebKit passed on that revision. The Browser qualification
@@ -1043,7 +1043,7 @@ Only help/action wording changed in application code; action handlers,
 publication and serialized data did not.
 
 The prior source was identified read-only from successful Pages run
-[`35034579361`](https://github.com/evillollive/Dungeon-Mapper/actions/runs/35034579361):
+[`35034579361`](https://github.com/evillollive/Mapper-Keeper/actions/runs/35034579361):
 `72f32e16c30be85e92f48e13fccb1576f36ed35e`. It was exported with `git archive`
 into task-owned session artifacts, not another session or the main checkout.
 Both versions were built locally with Node 24.16.0 and the identical dependency
@@ -1627,7 +1627,7 @@ is worthwhile or that its original acceptance criterion still fits the product.
 #### Concrete example and limits of the evidence
 
 After the owner-approved full-redraw restoration at `3cb439b`, hosted
-[run 36920945164](https://github.com/evillollive/Dungeon-Mapper/actions/runs/36920945164)
+[run 36920945164](https://github.com/evillollive/Mapper-Keeper/actions/runs/36920945164)
 passed Build and test, Chromium and Firefox. Linux WebKit passed 62 cases and
 failed the specialized token-repaint comparison after 528 successful pixel
 observations. At DPR 3, one pixel out of 2,985,984 differed between two complete
@@ -1691,7 +1691,7 @@ local correction pending a separately authorized push and fresh hosted CI.
 #### Why it was withdrawn
 
 The WebKit job in
-[run 36914937106](https://github.com/evillollive/Dungeon-Mapper/actions/runs/36914937106/job/110547346896)
+[run 36914937106](https://github.com/evillollive/Mapper-Keeper/actions/runs/36914937106/job/110547346896)
 tested published source `96757fedaeb0afcf491216019e5d1ca61eba1a99` on
 `ubuntu-latest`. The required `token-only repaint matches the complete editor
 across movement and cancellation` case failed at `move-5-5`, DPR 1,
@@ -2191,7 +2191,7 @@ Local disk/compute were not metered; account-wide usage remains unknown.
 
 The accumulated branch was published once at
 `c87cc4b1ef9f58ec1c46042d1ff4ea267e5fe47f`. Read-only inspection of
-[run 36913680885](https://github.com/evillollive/Dungeon-Mapper/actions/runs/36913680885)
+[run 36913680885](https://github.com/evillollive/Mapper-Keeper/actions/runs/36913680885)
 found it completed with failure, not pending. This updates the preceding
 local-only publication status, but does not turn historical or local evidence
 into a hosted qualification receipt.
@@ -2269,7 +2269,7 @@ necessary authorization.
 The owner subsequently authorized one additional PR-update trigger within the
 same 200-minute task ceiling. The provenance correction was published as
 `96757fedaeb0afcf491216019e5d1ca61eba1a99`, consuming that authorization.
-[Run 36914937106](https://github.com/evillollive/Dungeon-Mapper/actions/runs/36914937106)
+[Run 36914937106](https://github.com/evillollive/Mapper-Keeper/actions/runs/36914937106)
 is a new run, not a rerun of either historical failure. Local HEAD, the remote
 branch and PR #185 all matched that revision, with a clean working tree, at
 the start of this investigation.

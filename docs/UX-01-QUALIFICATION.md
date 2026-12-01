@@ -2,7 +2,7 @@
 
 **Verdict: Ready with minor follow-ups for the tested UX-01 candidate.**
 
-The save/recovery foundations are merged in [PR #159](https://github.com/evillollive/Dungeon-Mapper/pull/159). Independent qualification found **98 scenario-engine passes**, **zero remaining failed data-integrity scenarios**, and **two explicitly unsupported environment probes**. This report integrates that evidence and the five reusable scripts, not another application implementation.
+The save/recovery foundations are merged in [PR #159](https://github.com/evillollive/Mapper-Keeper/pull/159). Independent qualification found **98 scenario-engine passes**, **zero remaining failed data-integrity scenarios**, and **two explicitly unsupported environment probes**. This report integrates that evidence and the five reusable scripts, not another application implementation.
 
 UX-00 research remains deferred with **zero participants**. This is not physical-device, participant, full accessibility, or UX-09 release certification. Later release gates remain open.
 

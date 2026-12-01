@@ -4,9 +4,9 @@ export const PRINT_COMPANION_MANIFEST = {
   packId: 'map-print-companion',
   version: '1.2.0',
   renderVersion: 3,
-  author: 'Dungeon Mapper contributors',
+  author: 'Mapper Keeper contributors',
   license: 'AGPL-3.0-or-later',
-  attribution: 'Original procedural vector artwork for Dungeon Mapper, 2026.',
+  attribution: 'Original procedural vector artwork for Mapper Keeper, 2026.',
   source: 'src/themes/print-companion-v1/art.ts',
   sourceHash: 'sha256:93fe45870d8d2e7054a02cb1f5f4717ccd724165b90636f257bd25a7feb547c0',
   delivery: 'bundled-procedural-vector',
@@ -23,5 +23,5 @@ export const PRINT_COMPANION_MANIFEST = {
   legacyTokens: 'src/utils/printTokenRender.ts',
   legacyTokenSourceHash: 'sha256:dae81fa1ee8b16280cf7d4077e7c32bebcb95ddc16e9790fdc189d1559665bfc',
   sampleSource: 'src/utils/launchSamples.ts',
-  sampleSourceHash: 'sha256:88dd81c171c83ad7ab5cf374a30940b4d50e8c0621a3dc0fe9c87b3393eb9190',
+  sampleSourceHash: 'sha256:c2f3e755b638627b440a8c8c12afc6803af6fcf7130f766bb67e08a52b3dd8a6',
 } as const;

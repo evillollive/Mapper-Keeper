@@ -72,6 +72,6 @@ export function gitCommit(value: GitCommit): string {
       typeof value.message !== 'string' || value.message.includes('\0') || Buffer.byteLength(value.message) > 4096) {
     throw new Error('Invalid simulated commit.');
   }
-  const identity = `Dungeon Mapper simulation <publisher@local.invalid> ${value.timestamp} +0000`;
+  const identity = `Mapper Keeper simulation <publisher@local.invalid> ${value.timestamp} +0000`;
   return gitObject('commit', Buffer.from(`tree ${value.tree}\n${value.parent ? `parent ${value.parent}\n` : ''}author ${identity}\ncommitter ${identity}\n\n${value.message}`));
 }
