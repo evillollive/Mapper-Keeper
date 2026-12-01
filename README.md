@@ -90,10 +90,14 @@ Pull requests run the unit tests plus browser tests in Chromium, Firefox, and We
 | Where it's headed | [Roadmap](docs/ROADMAP.md) and [user experience roadmap](docs/USER-EXPERIENCE-ROADMAP.md) |
 | What changed | [Changelog](CHANGELOG.md) |
 
+## Not affiliated
+
+Mapper Keeper is an independent open source project. It isn't affiliated with or endorsed by Mead, ACCO Brands or Trapper Keeper.
+
 ## Contributing
 
 Found a bug or have an idea for a tool? [Open an issue](https://github.com/evillollive/Mapper-Keeper/issues), or read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a pull request.
 
 ## License
 
-AGPL-3.0 © Alex Perrault
+AGPL-3.0-or-later © Alex Perrault. See [LICENSE](LICENSE).
