@@ -515,10 +515,10 @@ The existing App chunk-size advisory remains visible, not suppressed.
 
 No GitHub requests, background polling, publisher verification, remote merges,
 repository creation or hosted runs are part of this slice. Live upstream
-comparison and repository rename/deletion behavior still require the approved
-fixture and subsequent qualified integration. The fixture's separate
-24-minute ceiling remains unavailable for spending until allowance is confirmed;
-this application task has zero approved hosted minutes.
+comparison and repository rename/deletion behavior still require a small public
+test package and subsequent qualified integration. The separate fixture
+repository plan was dropped on December 1, 2026; this application task has zero
+approved hosted minutes.
 
 Final local source: `5fbd710e0b9fcbb315e49e8357e3d3ebed43bb70`.
 The current session retains:

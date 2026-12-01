@@ -9,9 +9,7 @@ unimplemented/unassessed.
 The owner requested a substantial GitHub integration plan, with non-Actions
 and Actions tasks separated. This approves roadmap work, not implementation,
 app registration, hosting, repository creation, publication or spending.
-The application/integration hosted budget remains **zero**. A separate
-fixture-repository task has an approved 24-minute ceiling but no currently
-spendable allowance; see the deferred fixture plan below.
+The application/integration hosted budget remains **zero**.
 
 **Execution update, September 30:** The owner subsequently authorized starting
 the local tasks, selected both Map layout and DM encounter profiles, and chose
@@ -35,8 +33,8 @@ unwired transport prototype in `src/utils/creatorGitHub.ts`. Thirty-six mocked
 tests cover explicit links, one resolved commit, tree/blob identities,
 regular-file admission, response/resource limits, rate-limit failures and
 cancellation/deadline behavior. No live GitHub API read was used to qualify it,
-and the UI does not offer GitHub import yet. An approved public package fixture
-is needed for GH-R03; the local archive has not been uploaded.
+and the UI does not offer GitHub import yet. GH-R03 needs a small public
+package repository, chosen when that task starts.
 
 **GH-N06 local comparison:** New creator imports retain bounded private package
 receipts. Your maps now offers **Manage > Compare creator package** to compare
@@ -333,7 +331,7 @@ activation or package publication is authorized.
 | GH-N12 | Design and locally exercise an optional map-repository validator/template. Local. | GH-N01, GH-N03 | Validate schema, references, hashes, licenses and resources without executing repository content. Template contains no tokens or implicit deployment. Enabling its workflow belongs to GH-A03. |
 | GH-R01 | Register the approved GitHub App and provision the approved service/callback domain. Remote. | GH-N07; owner approval of provider, permissions, cost and operations | Minimal permissions, explicit selected test repositories and verified configuration. No broad installation, production data or unapproved billing. CI-triggering deployment also needs GH-A00/GH-A02. |
 | GH-R02 | Exercise real login, installation scope, expiry, revocation and disconnect using disposable accounts/repositories approved by the owner. Remote. | GH-N08, GH-R01; applicable service qualification | Real permission-denied and lifecycle evidence without personal map data. Record limitations for organizations/SSO rather than assuming they work. Stop on unexpected access or cost. |
-| GH-R03 | Exercise public-link fetch/import against an approved small fixture repository. Remote read-only. | GH-N05; explicit fixture selection | All bytes resolve to one commit and local import preserves provenance and records. No crawling, repository mutation, private credentials or test-data upload. |
+| GH-R03 | Exercise public-link fetch/import against a small public package repository chosen when this task starts. Remote read-only. | GH-N05; explicit repository selection | All bytes resolve to one commit and local import preserves provenance and records. No crawling, repository mutation, private credentials or test-data upload. |
 | GH-R04 | Exercise publish, conflict recovery and readback in an approved disposable destination. Remote writes. | GH-N09, GH-R02; applicable app/service qualification; GH-A00 for possible triggers | Exact remote receipt, no unrelated path changes, no protection bypass, denied/revoked access and timeout reconciliation covered. Stop if workflow impact cannot be bounded. |
 | GH-R05 | Transfer approved release evidence, verify the received copy and record retention/access ownership. Remote operational work. | GH-N11; chosen destination and explicit upload permission; GH-A00 if triggered | Verified remote bytes, independent digest receipt and recovery instructions. For GitHub Releases, record repository/tag/asset identity and deletion/retention policy; never treat an upload as app release approval. |
 
@@ -344,9 +342,8 @@ portable workflow until an authentication service exists.
 
 ## 6. Actions and hosted qualification tasks
 
-No Actions task may start now. Application/service work is unbudgeted; the
-separate fixture-task ceiling cannot be used until available allowance is
-confirmed. Writing a proposed
+No Actions task may start now. Application/service work is unbudgeted.
+Writing a proposed
 workflow locally belongs to preparation; pushing, opening/updating a PR,
 creating a release/tag, merging, dispatching or rerunning may be the trigger.
 Do not infer permission from a task being present in this roadmap.
@@ -434,149 +431,13 @@ platform speculatively.
 
 ## 9. Primary references and current evidence
 
-### Public synthetic fixture repository plan
+### Dropped: public fixture repository
 
-The owner selected planning a small public fixture repository on September 30,
-with **creation/publication and CI-budget approval requested separately**.
-The owner subsequently approved the public scope and the 24-minute task ceiling,
-but explicitly reported **zero available minutes until tomorrow**. Creation,
-publication and runs remain paused until actual allowance is confirmed.
-No automatic schedule or provider reset date is assumed.
+A separate public test-data repository (`evillollive/Dungeon-Mapper-Fixtures`)
+was planned on September 30, 2026 but never created. The owner dropped it on
+December 1, 2026: nothing in the app, its tests or CI depends on it.
 
-Approved destination/scope: **`evillollive/Dungeon-Mapper-Fixtures`**, public,
-but not yet created. It is a test-data repository, not a
-community catalog, Pages deployment or destination for the private release
-evidence archive. Check name availability read-only before creation; do not
-substitute another owner/name without a decision.
-
-Initial scope:
-
-- One small synthetic, single-level creator package under `maps/public-vault/`,
-  with an explicitly selected DM note/hidden test token and one original static
-  image. Include all normal package files and notices so the public reader
-  exercises real Git trees, blob media types, hashes and native import.
-- No real campaigns, private notes, recovery files, browser profiles, source
-  checkout archives, logs or the 330 MiB release-evidence bundle. Review every
-  outgoing member and keep an independently recorded manifest/digest.
-- AGPL-3.0-or-later repository/validator licensing, consistent with the owner's
-  default. Preserve an explicit inherited AGPL declaration/source for the
-  synthetic map, rather than labeling bundled material CC. Keep source
-  data/generation instructions sufficient to understand/reproduce the fixture.
-  Actual bytes and public notices need review before any upload.
-- A dependency-free Node structural/integrity validator and focused negative
-  tests. Validate expected members, identities, schema/profile metadata,
-  referenced assets and required source notices without executing map content.
-  Full browser image/behavior qualification stays in Mapper Keeper; this
-  small repository must not install/build the entire application.
-- One standard Ubuntu job named **Validate creator fixtures**, Node 20,
-  five-minute job timeout, read-only token, superseded-run concurrency. Trigger
-  on PRs targeting `main` and pushes to `main`, not on both feature pushes and
-  their PRs. No matrix, scheduled crawling, dispatch/release automation, Pages,
-  deployment secrets, hosted agents, artifact uploads, caches or Git LFS.
-- After bootstrap qualification, apply a default-branch ruleset requiring a
-  PR and strict/up-to-date **Validate creator fixtures**, blocking deletion and
-  non-fast-forward changes. Public visibility supports server-side protection;
-  verify actual availability and success, not just the requested settings.
-
-Sequence after confirming available allowance:
-
-1. Create an empty public repository, then make one initial bootstrap commit/push
-   containing the license, README, validator/workflow and synthetic unit fixtures.
-   Do not auto-create a separate README commit: the workflow's bootstrap-only
-   branch applies only to GitHub's first push to the empty default branch.
-   It reports zero qualified public packages. All PRs and later main pushes
-   require the actual fixture. No production map path is present initially.
-   Confirm bootstrap self-tests before enabling the required-check ruleset.
-2. Prepare and locally validate the single public map package, batch it into
-   one branch/PR, and wait for its required validation. Inspect automatic
-   review/other integrations before creating the PR; do not trigger an unknown
-   hosted job or silently disable one.
-3. Merge only if separately authorized and qualified; retain the post-merge
-   validator receipt. Run the first approved live read against its pinned
-   package commit, then exercise those downloaded bytes locally. Record
-   repository ID, commit, paths, raw member hashes, API outcome and remaining
-   limits. Read-only requests consume API quota even without Actions minutes;
-   do not assume allowance is available or bypass throttling with credentials.
-
-The repository's absence of prior timing history is a real uncertainty.
-Read-only inspection of the application repository on September 30 found
-`CI` on PR-to-main, main pushes and manual dispatch, plus an independent
-main-push/manual Pages workflow and available hosted Copilot workflows.
-The existing ruleset requires strict **Build and test** and **Browser
-qualification**, with no hosted-review requirement observed in that ruleset.
-None of those app settings were changed and the app branch remains unpublished.
-
-Reference timings, not estimates for the new validator:
-
-| Existing app receipt | Build and test | Aggregate CI jobs | Rounded-per-job planning equivalent |
-| --- | --- | --- | --- |
-| [Successful main run 35034579302](https://github.com/evillollive/Mapper-Keeper/actions/runs/35034579302) | 1m 41s | 24m 22s | 27 minutes |
-| [Failed PR run 35037146541](https://github.com/evillollive/Mapper-Keeper/actions/runs/35037146541) | 1m 37s | 32m 30s | 35 minutes |
-
-These five-job totals exclude the independent Pages workflow and any hosted
-agent/review jobs. They explain why the fixture repository should use one small
-validator, not copy the app's browser matrix. Its actual hosted duration and
-account billing/quota remain unknown; do not run CI simply to measure them.
-
-**Approved ceiling, execution deferred:** three expected workflow
-triggers, one job each: bootstrap, fixture PR and required post-merge validation.
-Estimate **3 to 9 aggregate runner minutes** (1 to 3 per run), with substantial
-uncertainty because the new validator has never run on a hosted runner.
-The owner approved a **24 runner-minute task ceiling**, with planning room for
-up to six minutes per
-expected run for the five-minute timeout plus rounding/setup uncertainty and
-one additional full-workflow retry reservation. Diagnose before any retry and
-refresh actual use/reservations before each trigger. A timeout is not a billing
-cap, and this accounting is not a provider-enforced spending limit.
-
-This proposal does not cover publishing the application branch, its existing
-CI/Pages jobs, hosted reviews/agents, additional fixture PRs, service hosting or
-deployments. If target integrations could add jobs or usage cannot be bounded,
-stop and obtain revised approval before triggering them. No storage/cache
-add-ons are proposed: repository data uses ordinary Git storage, and the plan
-does not enable LFS, Actions artifact storage or paid runners. Provider-side
-usage, retention and billing still need confirmation; no account balance or
-zero-cost guarantee is claimed.
-
-**Current accounting:** 24 minutes approved as the task ceiling, zero currently
-spendable until allowance is confirmed, zero hosted use/triggers and zero
-reservations. No repository has been created, no PR opened, no data uploaded
-and no automatic future run scheduled. The owner's reported availability is
-not a verified provider balance or an exclusive reservation.
-
-#### Prepared local fixture draft
-
-Session `20233d90-7a79-4423-a564-f75af5b08662` retains the ready local draft under
-`files/github-public-fixture-draft/`:
-
-| Path | Purpose |
-| --- | --- |
-| `bootstrap/` | Intended initial repository files: license, README, one workflow, dependency-free validator, negative tests and their synthetic reference data |
-| `fixture-overlay/` | Intended protected PR payload: the public package and its synthetic source/regeneration guidance |
-| `generation-receipt.json` | Current application producer identity, original geometric image, actual local package roundtrip and member hashes |
-| `final-draft-receipt.json` | Final 24-file intended-public inventory, SHA-256 values, local check observations and conditional budget ledger |
-| `PUBLISHING-NOTES.txt` | Exact resume order, private/public boundary, required quota/integration checks and later PR/merge permission gates |
-| `ruleset-request.json` | Staged API request, not an applied or verified ruleset |
-
-The package has seven members totaling **37,937 bytes**. Its image is a new
-32x32 two-color Canvas drawing, not an imported photograph or campaign asset.
-The exact package roundtripped through the application locally. Fourteen local
-Node checks pass, including missing/changed data, duplicate keys, unsafe paths,
-links/executable files, copyright notices and bounded PNG CRC/raster structure.
-The staged workflow passed retained actionlint 1.7.12. These are local Node
-24 observations, not a Node 20 hosted receipt or a hosted-duration benchmark.
-
-Only `bootstrap/` and `fixture-overlay/` are intended for publication. The parent
-directory contains local generation scripts, machine paths, receipts and
-operation notes and must not be pushed. The release-evidence archive is not
-part of this draft. The rendered synthetic preview and outgoing text were
-reviewed; a supplementary path/token-pattern scan is not a general secret-free
-guarantee. Originals and earlier local receipts are retained.
-
-Fixture PR creation also needs a correctly scoped repository context or a
-user-driven PR. This application session's PR tool targets Mapper Keeper;
-do not create the fixture PR against that repository. Any new project session
-requires separate approval, and merge remains separately authorized.
+### References
 
 Reviewed September 30, 2026. Recheck live API limits and authorization behavior
 before implementation; pin the supported API version deliberately.
