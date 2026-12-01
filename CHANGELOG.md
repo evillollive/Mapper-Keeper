@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- Dialogs, panels, fields and buttons that still used the old navy colors now use the app's purple theme colors, so every screen matches. Map art and exports are unchanged.
+- The README now notes that Mapper Keeper isn't affiliated with Trapper Keeper or its makers.
+
 ## [Version 1.1] - 2026-12-01
 
 - Renamed the app from Dungeon Mapper to **Mapper Keeper**, because another map tool already uses the old name. The repository is now `evillollive/Mapper-Keeper`. Maps saved in your browser carry over, and shared map packages from earlier versions still import, because their storage keys and package formats are unchanged.
