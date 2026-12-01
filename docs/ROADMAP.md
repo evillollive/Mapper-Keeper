@@ -1,4 +1,4 @@
-# Dungeon-Mapper Competitive Analysis & Feature Roadmap
+# Mapper Keeper Competitive Analysis & Feature Roadmap
 
 > **End-user redesign plan (2026-09-07):** Use
 > [USER-EXPERIENCE-ROADMAP.md](./USER-EXPERIENCE-ROADMAP.md) as the primary execution
@@ -33,7 +33,7 @@
 
 ## Part 1: Current Feature Inventory
 
-Dungeon-Mapper is a React + TypeScript + Vite single-page app with Canvas-based rendering. It currently offers:
+Mapper Keeper is a React + TypeScript + Vite single-page app with Canvas-based rendering. It currently offers:
 
 - Square grid maps (8×8 to 128×128 tiles, **20 built-in tile types** plus project-scoped custom tiles)
 - 4 procedural generators: Rooms & Corridors, Open Terrain, Cavern, **Village** (all seeded/deterministic)
@@ -315,7 +315,7 @@ proposal, including substantial local-first work that does not require a backend
 | Progressive enhancement for mobile | 2026-04-29 | Single codebase with responsive breakpoints rather than a separate mobile app — follows Inkarnate/DungeonFog pattern; responsive CSS + pointer events + PWA achieves tablet support without maintaining two apps |
 | Refactoring before features | 2026-04-29 | Splitting MapCanvas (1,925 lines) and useMapState (1,177 lines) before adding new features prevents merge conflicts, enables testing, and makes parallel development possible — every Sprint 2–4 phase touches these files |
 | Tabbed toolbar over accordion | 2026-04-29 | Tabs (Draw/Tactical/Generate/Advanced) provide clearer mental model than accordion sections — user sees exactly 4 categories, each tab shows only relevant controls; accordion still shows all section headers creating visual noise |
-| Asset/stamp library as top new feature | 2026-04-29 | Biggest competitive gap: Dungeondraft has 1000+ objects, Inkarnate 10K+, DungeonFog 3K+; Dungeon Mapper has 30 token icons but zero placeable map objects (furniture, vegetation, dungeon dressing) |
+| Asset/stamp library as top new feature | 2026-04-29 | Biggest competitive gap: Dungeondraft has 1000+ objects, Inkarnate 10K+, DungeonFog 3K+; Mapper Keeper had 30 token icons but zero placeable map objects (furniture, vegetation, dungeon dressing) |
 | Phase 6.4 split into 6 sub-phases | 2026-04-30 | 200+ stamps + data model + UI + transforms + custom upload is too large for a single phase; splitting into 6.4.1 (data model) → 6.4.2 (canvas) → 6.4.3 (picker + 40 stamps) → 6.4.4 (transforms) → 6.4.5 (160+ theme stamps) → 6.4.6 (custom upload) makes each chunk independently shippable, enables incremental commits, and allows 6.4.4/6.4.5/6.4.6 to proceed in parallel |
 | CSS media queries over container queries | 2026-04-29 | Media queries have universal browser support and are simpler to reason about for the 4-breakpoint strategy (>1024, 768–1024, 480–768, <480px); container queries would be useful for component-level responsive behavior but add complexity without clear benefit at the app shell level |
 | Right panel as overlay drawer | 2026-04-29 | At tablet widths the right panel (initiative + notes) becomes an overlay drawer rather than being hidden entirely — preserves quick access to game state while giving the canvas maximum screen area; toggle button at canvas edge is discoverable without being intrusive |

@@ -250,7 +250,7 @@ See [UX-09 scope, results and remaining gates](./UX-09-HANDOFF.md).
 
 ## 1. Product direction
 
-Dungeon Mapper should help a DM **prepare a beautiful, readable encounter, run it without exposing secrets, and pick up next time without losing work**. A player should immediately understand **where they are, what they can see, and what they can do**.
+Mapper Keeper should help a DM **prepare a beautiful, readable encounter, run it without exposing secrets, and pick up next time without losing work**. A player should immediately understand **where they are, what they can see, and what they can do**.
 
 The app already has substantial capability. Its main problem is that its interface is organized around implementation categories rather than user goals. A longer feature list will not fix that.
 

@@ -82,7 +82,7 @@ repeats writes. See
 Let a creator publish an intentionally shareable, editable map in a repository
 they control. Another DM can inspect its preview and license, make an independent
 local copy, remix it and credit the original. GitHub supplies durable repository
-identity, version history, forks and optional contribution review. Dungeon Mapper
+identity, version history, forks and optional contribution review. Mapper Keeper
 remains useful offline and without a GitHub account.
 
 The useful scope is **publishing and reuse**, not continuous synchronization or
@@ -239,7 +239,7 @@ requested. Pull-request write is needed only if integrated PR creation is
 subsequently approved. Do not request Actions administration, workflow editing,
 organization administration or access to every repository.
 
-Logging into github.com does not authorize Dungeon Mapper. Installation,
+Logging into github.com does not authorize Mapper Keeper. Installation,
 user authorization and repository write access are separate checks. Verify the
 authenticated user, app installation and repository identity server-side;
 repository names can change. Client UI restrictions are not authorization.
@@ -466,7 +466,7 @@ Initial scope:
 - A dependency-free Node structural/integrity validator and focused negative
   tests. Validate expected members, identities, schema/profile metadata,
   referenced assets and required source notices without executing map content.
-  Full browser image/behavior qualification stays in Dungeon Mapper; this
+  Full browser image/behavior qualification stays in Mapper Keeper; this
   small repository must not install/build the entire application.
 - One standard Ubuntu job named **Validate creator fixtures**, Node 20,
   five-minute job timeout, read-only token, superseded-run concurrency. Trigger
@@ -574,7 +574,7 @@ reviewed; a supplementary path/token-pattern scan is not a general secret-free
 guarantee. Originals and earlier local receipts are retained.
 
 Fixture PR creation also needs a correctly scoped repository context or a
-user-driven PR. This application session's PR tool targets Dungeon Mapper;
+user-driven PR. This application session's PR tool targets Mapper Keeper;
 do not create the fixture PR against that repository. Any new project session
 requires separate approval, and merge remains separately authorized.
 

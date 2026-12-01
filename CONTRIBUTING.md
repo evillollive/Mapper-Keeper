@@ -1,4 +1,4 @@
-# Contributing to Dungeon Mapper
+# Contributing to Mapper Keeper
 
 Thanks for contributing.
 
