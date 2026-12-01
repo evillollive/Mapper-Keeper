@@ -56,14 +56,14 @@
 .welcome-plain-only { display: none; }
 .welcome-shelf { --fog-x: 205px; --fog-y: 210px; --fog-r: 200px; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .welcome-tile { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
-.welcome-tile:nth-child(2) .welcome-tab { margin-left: 26%; }
-.welcome-tile:nth-child(3) { align-items: flex-end; }
+/* Tabs step along like binder dividers, each starting inside the left edge of its own map. */
+.welcome-tile:nth-child(2) .welcome-tab { margin-left: 8%; }
+.welcome-tile:nth-child(3) .welcome-tab { margin-left: 16%; }
 .welcome-tile:disabled { cursor: not-allowed; }
 .welcome-tab { position: relative; z-index: 2; display: flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius-panel) var(--radius-panel) 0 0; background: var(--surface-raised); font-size: 17px; font-weight: 600; transition: background-color .15s ease; }
 .welcome-tile:hover:not(:disabled) .welcome-tab, .welcome-tile:focus-visible .welcome-tab { background: var(--surface-active); }
 .welcome-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-panel); }
 .welcome-tile:nth-child(1) img { border-top-left-radius: 0; }
-.welcome-tile:nth-child(3) img { border-top-right-radius: 0; }
 .welcome-fog { display: none; position: absolute; inset: 44px 0 0; overflow: hidden; pointer-events: none; }
 .welcome-fog::before {
   content: ''; position: absolute; inset: 0;
@@ -116,9 +116,8 @@
   .welcome-plain-only { display: inline; }
   .welcome-shelf { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .welcome-tile { flex: 0 0 78%; scroll-snap-align: center; }
-  .welcome-tile:nth-child(2) .welcome-tab { margin-left: 0; }
-  .welcome-tile:nth-child(3) { align-items: flex-start; }
-  .welcome-tile img, .welcome-tile:nth-child(3) img { border-radius: 0 var(--radius-panel) var(--radius-panel) var(--radius-panel); }
+  .welcome-tile:nth-child(2) .welcome-tab, .welcome-tile:nth-child(3) .welcome-tab { margin-left: 0; }
+  .welcome-tile img { border-radius: 0 var(--radius-panel) var(--radius-panel) var(--radius-panel); }
   .welcome-how { gap: 40px; padding-top: 72px; }
   .welcome-catch { padding-top: 72px; }
   .welcome-start { margin-top: 72px; padding: 32px 20px; }
