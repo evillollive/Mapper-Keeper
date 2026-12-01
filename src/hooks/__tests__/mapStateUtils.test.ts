@@ -8,6 +8,7 @@ import {
   restoreHistorySnapshot,
   resizeMapContent,
   withDefaults,
+  withUniqueIds,
   nextIdAfter,
   updateActiveLevel,
   DEFAULT_WIDTH,
@@ -158,6 +159,40 @@ describe('withDefaults', () => {
     expect(filled.lightSources).toEqual([]);
     expect(filled.annotations).toEqual([]);
     expect(filled.markers).toEqual([]);
+  });
+});
+
+describe('withUniqueIds (#208 repair)', () => {
+  it('keeps the first item with an ID and renumbers later duplicates past the highest ID', () => {
+    const items = [{ id: 35, name: 'a' }, { id: 35, name: 'b' }, { id: 36, name: 'c' }, { id: 35, name: 'd' }];
+    expect(withUniqueIds(items)).toEqual([
+      { id: 35, name: 'a' }, { id: 37, name: 'b' }, { id: 36, name: 'c' }, { id: 38, name: 'd' },
+    ]);
+    expect(items[1].id).toBe(35);
+  });
+
+  it('returns the same array when IDs are already unique', () => {
+    const items = [{ id: 1 }, { id: 2 }];
+    expect(withUniqueIds(items)).toBe(items);
+  });
+
+  it('repairs duplicate stamp, marker and light IDs when a level is loaded', () => {
+    const bed = { stampId: 'bed', y: 1, rotation: 0, scale: 1, flipX: false, flipY: false, opacity: 1, locked: false };
+    const map = createDefaultMap();
+    map.stamps = [{ ...bed, id: 35, x: 1 }, { ...bed, id: 35, x: 2 }, { ...bed, id: 36, x: 3 }];
+    map.markers = [
+      { id: 1, x: 0, y: 0, shape: 'circle', color: '#ff0000', size: 1 },
+      { id: 1, x: 1, y: 0, shape: 'circle', color: '#ff0000', size: 1 },
+    ];
+    map.lightSources = [
+      { id: 2, x: 0, y: 0, radius: 3, color: '#ffcc00', label: 'Torch' },
+      { id: 2, x: 1, y: 0, radius: 3, color: '#ffcc00', label: 'Torch' },
+    ];
+    const loaded = withDefaults(map);
+    expect(loaded.stamps?.map(stamp => stamp.id)).toEqual([35, 37, 36]);
+    expect(loaded.stamps?.map(stamp => stamp.x)).toEqual([1, 2, 3]);
+    expect(loaded.markers?.map(marker => marker.id)).toEqual([1, 2]);
+    expect(loaded.lightSources?.map(light => light.id)).toEqual([2, 3]);
   });
 });
 
