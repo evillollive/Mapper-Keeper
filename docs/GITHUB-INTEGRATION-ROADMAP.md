@@ -510,8 +510,8 @@ Reference timings, not estimates for the new validator:
 
 | Existing app receipt | Build and test | Aggregate CI jobs | Rounded-per-job planning equivalent |
 | --- | --- | --- | --- |
-| [Successful main run 35034579302](https://github.com/evillollive/Dungeon-Mapper/actions/runs/35034579302) | 1m 41s | 24m 22s | 27 minutes |
-| [Failed PR run 35037146541](https://github.com/evillollive/Dungeon-Mapper/actions/runs/35037146541) | 1m 37s | 32m 30s | 35 minutes |
+| [Successful main run 35034579302](https://github.com/evillollive/Mapper-Keeper/actions/runs/35034579302) | 1m 41s | 24m 22s | 27 minutes |
+| [Failed PR run 35037146541](https://github.com/evillollive/Mapper-Keeper/actions/runs/35037146541) | 1m 37s | 32m 30s | 35 minutes |
 
 These five-job totals exclude the independent Pages workflow and any hosted
 agent/review jobs. They explain why the fixture repository should use one small

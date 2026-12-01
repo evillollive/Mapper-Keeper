@@ -23,7 +23,7 @@ const labels: Record<IconName, string> = {
 };
 
 export function showIconReview() {
-  document.title = 'Dungeon Mapper / interface icon review';
+  document.title = 'Mapper Keeper / interface icon review';
   const style = document.createElement('style');
   style.textContent = `
     *{box-sizing:border-box}body{margin:0;background:#efeadf;color:#292821;font:16px/1.5 "Avenir Next",Avenir,sans-serif}
@@ -54,7 +54,7 @@ export function showIconReview() {
   flushSync(() => createRoot(container).render(<main className="icon-review">
     <section id="catalog">
       <header className="review-heading">
-        <div><p className="review-kicker">Dungeon Mapper / ART-01 / Original vector artwork</p>
+        <div><p className="review-kicker">Mapper Keeper / ART-01 / Original vector artwork</p>
           <h1>Small marks.<br />Clear intentions.</h1>
           <p className="review-note">One rounded line family for making maps, running sessions and keeping work safe. Always paired with a control name.</p>
         </div>
@@ -70,7 +70,7 @@ export function showIconReview() {
         </article>)}</div>
       </section>)}
       <p className="review-footer">24-unit viewBox / 1.6-unit stroke / currentColor / no fonts, image requests or animation.
-        <br />Original Dungeon Mapper artwork, AGPL-3.0-or-later. Family approved; requested player-display P revision shown for review.</p>
+        <br />Original Mapper Keeper artwork, AGPL-3.0-or-later. Family approved; requested player-display P revision shown for review.</p>
     </section>
     <section id="states" className="review-states" aria-label="Icon control states">
       <h2>Same artwork. Every state.</h2>

@@ -1,5 +1,5 @@
 Map Print Companion v1
-Copyright 2026 Dungeon Mapper contributors
+Copyright 2026 Mapper Keeper contributors
 License: AGPL-3.0-or-later, as distributed with this repository.
 
 Original monochrome 32-unit line drawings in art.ts. No external artwork,

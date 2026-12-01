@@ -206,7 +206,7 @@ async function favorites(page) {
     window.restoreEditingPreferences = () => { Storage.prototype.setItem = setItem; };
     window.editingPreferenceFaults = 0;
     Storage.prototype.setItem = function (key, value) {
-      if (this === localStorage && key === 'dungeon-mapper:favorites:stamps') {
+      if (this === localStorage && key === 'mapper-keeper:favorites:stamps') {
         window.editingPreferenceFaults++;
         throw new DOMException('Injected editing preference failure', 'QuotaExceededError');
       }

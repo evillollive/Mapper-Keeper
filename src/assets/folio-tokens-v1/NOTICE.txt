@@ -1,5 +1,5 @@
 Dungeon Folio token catalog, version 1.0.0, render version 1
-Original artwork by Dungeon Mapper contributors, 2026.
+Original artwork by Mapper Keeper contributors, 2026.
 SPDX-License-Identifier: AGPL-3.0-or-later
 
 Twelve original silhouettes: Warden, Wayfinder, Drake, Ranger, Duelist,

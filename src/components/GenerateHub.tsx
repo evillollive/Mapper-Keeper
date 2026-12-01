@@ -33,6 +33,7 @@ import {
 } from '../utils/generators/shapeMask';
 import { themeSupportsRoomLabels } from '../utils/generators/roomKinds';
 import { supportsGeneratedRivers } from '../utils/generators/riverGenerator';
+import { preferenceKey, readPreference } from '../utils/preferenceKeys';
 import {
   PREMADE_MAP_SUMMARIES,
   buildPremadeProject,
@@ -66,12 +67,13 @@ const DIM_STEP = 8;
 
 const DIALOG_SCALE_OPTIONS = [0.85, 1, 1.15, 1.3, 1.5] as const;
 const DEFAULT_DIALOG_SCALE = 1;
-const DIALOG_SCALE_STORAGE_KEY = 'dungeon-mapper:generate-hub-scale';
+const DIALOG_SCALE_PREFERENCE = 'generate-hub-scale';
+const DIALOG_SCALE_STORAGE_KEY = preferenceKey(DIALOG_SCALE_PREFERENCE);
 
 const loadInitialDialogScale = (): number => {
   if (typeof window === 'undefined') return DEFAULT_DIALOG_SCALE;
   try {
-    const raw = window.localStorage.getItem(DIALOG_SCALE_STORAGE_KEY);
+    const raw = readPreference(window.localStorage, DIALOG_SCALE_PREFERENCE);
     if (!raw) return DEFAULT_DIALOG_SCALE;
     const n = Number(raw);
     if (!Number.isFinite(n)) return DEFAULT_DIALOG_SCALE;
@@ -90,12 +92,13 @@ const loadInitialDialogScale = (): number => {
 const MIN_SELECTION_DIM = 6;
 const ALL_FILTER = 'all';
 
-const HUB_TAB_STORAGE_KEY = 'dungeon-mapper:generate-hub-tab';
+const HUB_TAB_PREFERENCE = 'generate-hub-tab';
+const HUB_TAB_STORAGE_KEY = preferenceKey(HUB_TAB_PREFERENCE);
 
 const loadInitialTab = (): HubTab => {
   if (typeof window === 'undefined') return 'generate';
   try {
-    const stored = window.localStorage.getItem(HUB_TAB_STORAGE_KEY);
+    const stored = readPreference(window.localStorage, HUB_TAB_PREFERENCE);
     if (stored === 'generate' || stored === 'samples') return stored;
   } catch { /* ignore */ }
   return 'generate';

@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { preferenceKey, readPreference } from '../utils/preferenceKeys';
 
 export function useAssetFavorites(kind: 'stamps' | 'materials') {
-  const key = `dungeon-mapper:favorites:${kind}`;
+  const key = preferenceKey(`favorites:${kind}`);
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
-      const value = JSON.parse(localStorage.getItem(key) ?? '[]');
+      const value = JSON.parse(readPreference(localStorage, `favorites:${kind}`) ?? '[]');
       return Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : [];
     } catch {
       console.warn('Favorites could not be read. Project saving is unaffected.');

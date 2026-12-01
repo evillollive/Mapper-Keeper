@@ -149,7 +149,7 @@ applicability and hosted release qualification remain unaccepted. See
 
 **Local-only follow-up, September 28, 2026:** Hosted budget is **zero**.
 PR #185 remains open at `dbba27f`; its Linux Firefox run
-[`35037146541`](https://github.com/evillollive/Dungeon-Mapper/actions/runs/35037146541)
+[`35037146541`](https://github.com/evillollive/Mapper-Keeper/actions/runs/35037146541)
 failed the 200% editing-inspector focus case. Browser qualification correctly
 failed with it. Earlier local passes below retain their recorded platform and
 revision, not an all-platform acceptance claim. The local correction is
@@ -575,7 +575,7 @@ Use original commissioned art or assets with explicitly compatible permissions. 
 
 Retain IndexedDB; introduce a repository interface rather than coupling each screen to object-store calls.
 
-**UX-01 follow-up closeout:** local UUID project records, atomic migration of the former autosave, per-project CAS/serialized saves, URL-scoped tab selection, and a minimal chooser/recovery manager are merged in [#159](https://github.com/evillollive/Dungeon-Mapper/pull/159). Independent browser/storage qualification is **Ready with minor follow-ups**, with 98 scenario-engine passes and no remaining failed data-integrity scenarios. This is not the UX-02 Library or UX-09 release certification. The owner approved pausing named destructive actions for explicit cleanup at 20 durable checkpoints per project while ordinary edits continue saving. Legacy originals are outside checkpoint cleanup. See [UX-01 handoff](./UX-01-HANDOFF.md) for keys/APIs and [qualification](./UX-01-QUALIFICATION.md) for exact candidate/merge provenance, evidence and remaining limitations.
+**UX-01 follow-up closeout:** local UUID project records, atomic migration of the former autosave, per-project CAS/serialized saves, URL-scoped tab selection, and a minimal chooser/recovery manager are merged in [#159](https://github.com/evillollive/Mapper-Keeper/pull/159). Independent browser/storage qualification is **Ready with minor follow-ups**, with 98 scenario-engine passes and no remaining failed data-integrity scenarios. This is not the UX-02 Library or UX-09 release certification. The owner approved pausing named destructive actions for explicit cleanup at 20 durable checkpoints per project while ordinary edits continue saving. Legacy originals are outside checkpoint cleanup. See [UX-01 handoff](./UX-01-HANDOFF.md) for keys/APIs and [qualification](./UX-01-QUALIFICATION.md) for exact candidate/merge provenance, evidence and remaining limitations.
 
 Proposed records:
 

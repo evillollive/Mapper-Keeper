@@ -1,4 +1,4 @@
-// Original Dungeon Mapper artwork. SPDX-License-Identifier: AGPL-3.0-or-later
+// Original Mapper Keeper artwork. SPDX-License-Identifier: AGPL-3.0-or-later
 // Editable 240 x 144 SVG scenes. Decorative only; never derived from project data.
 interface IllustrationLayer {
   d: string;

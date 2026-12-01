@@ -15,7 +15,14 @@ import folioNotice from '../themes/folio-v1/NOTICE.txt?raw';
 import furnishingNotice from '../assets/folio-furnishings-v1/NOTICE.txt?raw';
 import tokenNotice from '../assets/folio-tokens-v1/NOTICE.txt?raw';
 import printNotice from '../themes/print-companion-v1/NOTICE.txt?raw';
-import { CREATOR_CATALOG_VERSION, isCreatorContentVersion } from './creatorPackageContract';
+import legacyFolioNotice from './legacyCreatorNotices/folio-v1.txt?raw';
+import legacyFurnishingNotice from './legacyCreatorNotices/folio-furnishings-v1.txt?raw';
+import legacyTokenNotice from './legacyCreatorNotices/folio-tokens-v1.txt?raw';
+import legacyPrintNotice from './legacyCreatorNotices/print-companion-v1.txt?raw';
+import {
+  CREATOR_BUILTIN_SOURCE, CREATOR_CATALOG_VERSION, LEGACY_CREATOR_BUILTIN_SOURCE, LEGACY_CREATOR_CATALOG_VERSION,
+  isCreatorContentVersion, type CreatorCatalogVersion, type CreatorPackageFormatName,
+} from './creatorPackageContract';
 
 export { CREATOR_CATALOG_VERSION } from './creatorPackageContract';
 export interface CreatorPackageOptions extends CreatorProjectOptions {
@@ -25,11 +32,11 @@ export interface CreatorPackageOptions extends CreatorProjectOptions {
   rightsConfirmed: boolean;
 }
 export interface CreatorPackageManifest {
-  format: typeof CREATOR_PACKAGE_FORMAT;
+  format: CreatorPackageFormatName;
   version: 1;
   packageId: string;
   contentVersion: string;
-  catalog: typeof CREATOR_CATALOG_VERSION;
+  catalog: CreatorCatalogVersion;
   profile: CreatorProjectOptions['profile'];
   title: string;
   author: string;
@@ -66,8 +73,17 @@ const licenseLink: Record<CreatorLicense, string> = {
 export function creatorBuiltinAttribution(): CreatorPackageAttribution['builtins'] {
   return {
     catalog: CREATOR_CATALOG_VERSION, license: 'AGPL-3.0-or-later',
-    source: 'https://github.com/evillollive/Dungeon-Mapper',
+    source: CREATOR_BUILTIN_SOURCE,
     notices: [folioNotice, furnishingNotice, tokenNotice, printNotice],
+  };
+}
+
+/** Built-in attribution exactly as packages made before the rename carry it. */
+export function legacyCreatorBuiltinAttribution(): CreatorPackageAttribution['builtins'] {
+  return {
+    catalog: LEGACY_CREATOR_CATALOG_VERSION, license: 'AGPL-3.0-or-later',
+    source: LEGACY_CREATOR_BUILTIN_SOURCE,
+    notices: [legacyFolioNotice, legacyFurnishingNotice, legacyTokenNotice, legacyPrintNotice],
   };
 }
 

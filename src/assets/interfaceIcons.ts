@@ -1,4 +1,4 @@
-// Original Dungeon Mapper interface artwork. SPDX-License-Identifier: AGPL-3.0-or-later
+// Original Mapper Keeper interface artwork. SPDX-License-Identifier: AGPL-3.0-or-later
 // Editable SVG paths share a 24-unit canvas and a 1.6-unit rounded stroke.
 export const INTERFACE_ICON_PATHS = {
   build: 'M3 21 5 14 16 3 21 8 10 19 3 21ZM13 6l5 5M5 14l5 5',
