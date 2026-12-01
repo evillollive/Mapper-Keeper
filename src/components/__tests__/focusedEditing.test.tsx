@@ -169,7 +169,7 @@ describe('focused editing contracts', () => {
     writeEditorViewport('project:0', { zoom: 0.1, pan: { x: 20, y: -50 } });
     expect(readEditorViewport('project:0')).toEqual({ zoom: 0.1, pan: { x: 20, y: -50 } });
     expect(readEditorViewport('other:0')).toBeNull();
-    sessionStorage.setItem('dungeon-mapper:viewport:project:0', '{"zoom":100}');
+    sessionStorage.setItem('mapper-keeper:viewport:project:0', '{"zoom":100}');
     expect(readEditorViewport('project:0')).toBeNull();
   });
   it('groups token placement with its icon and provides independent move, edit and delete undo', () => {

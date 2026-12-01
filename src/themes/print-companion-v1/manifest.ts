@@ -23,5 +23,5 @@ export const PRINT_COMPANION_MANIFEST = {
   legacyTokens: 'src/utils/printTokenRender.ts',
   legacyTokenSourceHash: 'sha256:dae81fa1ee8b16280cf7d4077e7c32bebcb95ddc16e9790fdc189d1559665bfc',
   sampleSource: 'src/utils/launchSamples.ts',
-  sampleSourceHash: 'sha256:88dd81c171c83ad7ab5cf374a30940b4d50e8c0621a3dc0fe9c87b3393eb9190',
+  sampleSourceHash: 'sha256:c2f3e755b638627b440a8c8c12afc6803af6fcf7130f766bb67e08a52b3dd8a6',
 } as const;
