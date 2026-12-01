@@ -268,8 +268,8 @@ workflow or service-worker navigation routes.
 
 The editor's GitHub connection is not enabled by approving this document.
 GH-R01 provisioning and GH-A02 service qualification remain blocked by the
-unresolved operating decisions and their separate budgets. The fixture-only
-24-minute ceiling cannot fund this service and is itself on an availability hold.
+unresolved operating decisions and their separate budgets. (The fixture
+repository plan and its separate ceiling were dropped on December 1, 2026.)
 
 ## 9. Local qualification and rollout boundaries
 
