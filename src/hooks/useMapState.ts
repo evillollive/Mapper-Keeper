@@ -569,12 +569,13 @@ export function useMapState() {
   // ── Markers ───────────────────────────────────────────────────────────
 
   const addMarker = useCallback((shape: MarkerShape, x: number, y: number, color: string, size: number): number | null => {
-    const newId = nextMarkerIdRef.current;
-    let placed = false;
+    if (x < 0 || y < 0 || x >= map.meta.width || y >= map.meta.height) return null;
+    // Reserve identity before dispatch: React can defer or replay the updater (#208).
+    const newId = Math.max(nextMarkerIdRef.current, nextIdAfter(map.markers));
+    nextMarkerIdRef.current = newId + 1;
     setProject(prev => {
       const prevMap = prev.levels[activeLevelIndex];
-      if (x < 0 || y < 0 || x >= prevMap.meta.width || y >= prevMap.meta.height) return prev;
-      placed = true;
+      if (x >= prevMap.meta.width || y >= prevMap.meta.height) return prev;
       const marker: ShapeMarker = { id: newId, x, y, shape, color, size: Math.max(1, Math.floor(size)) };
       pushHistory(prevMap, activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
@@ -583,9 +584,8 @@ export function useMapState() {
       debouncedSave(updated);
       return updated;
     });
-    if (placed) { nextMarkerIdRef.current = newId + 1; return newId; }
-    return null;
-  }, [setProject, activeLevelIndex, pushHistory, debouncedSave]);
+    return newId;
+  }, [setProject, activeLevelIndex, pushHistory, debouncedSave, map.meta.width, map.meta.height, map.markers]);
 
   const removeMarker = useCallback((id: number) => {
     setProject(prev => {
@@ -611,12 +611,13 @@ export function useMapState() {
   // ── Light sources ─────────────────────────────────────────────────────
 
   const addLightSource = useCallback((x: number, y: number, radius: number, color: string, label: string): number | null => {
-    const newId = nextLightIdRef.current;
-    let placed = false;
+    if (x < 0 || y < 0 || x >= map.meta.width || y >= map.meta.height) return null;
+    // Reserve identity before dispatch: React can defer or replay the updater (#208).
+    const newId = Math.max(nextLightIdRef.current, nextIdAfter(map.lightSources));
+    nextLightIdRef.current = newId + 1;
     setProject(prev => {
       const prevMap = prev.levels[activeLevelIndex];
-      if (x < 0 || y < 0 || x >= prevMap.meta.width || y >= prevMap.meta.height) return prev;
-      placed = true;
+      if (x >= prevMap.meta.width || y >= prevMap.meta.height) return prev;
       const ls: LightSource = { id: newId, x, y, radius, color, label };
       pushHistory(prevMap, activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
@@ -625,9 +626,8 @@ export function useMapState() {
       debouncedSave(updated);
       return updated;
     });
-    if (placed) { nextLightIdRef.current = newId + 1; return newId; }
-    return null;
-  }, [setProject, activeLevelIndex, pushHistory, debouncedSave]);
+    return newId;
+  }, [setProject, activeLevelIndex, pushHistory, debouncedSave, map.meta.width, map.meta.height, map.lightSources]);
 
   const removeLightSource = useCallback((id: number) => {
     setProject(prev => {
@@ -655,13 +655,15 @@ export function useMapState() {
   const addStamp = useCallback((stampId: string, x: number, y: number, options: StampPlacementOptions = {}): number | null => {
     const trimmedStampId = stampId.trim();
     if (!trimmedStampId) return null;
-    const newId = nextStampIdRef.current;
-    let placed = false;
+    if (x < 0 || y < 0 || x >= map.meta.width || y >= map.meta.height) return null;
+    // Reserve identity before dispatch: React can defer or replay the updater,
+    // so advancing the counter from inside it let back-to-back stamps share an ID (#208).
+    const newId = Math.max(nextStampIdRef.current, nextIdAfter(map.stamps));
+    nextStampIdRef.current = newId + 1;
     setProject(prev => {
       const prevMap = prev.levels[activeLevelIndex];
-      if (x < 0 || y < 0 || x >= prevMap.meta.width || y >= prevMap.meta.height) return prev;
+      if (x >= prevMap.meta.width || y >= prevMap.meta.height) return prev;
       pushHistory(prevMap, activeLevelIndex);
-      placed = true;
       const stamp: PlacedStamp = {
         id: newId,
         stampId: trimmedStampId,
@@ -681,12 +683,8 @@ export function useMapState() {
       debouncedSave(updated);
       return updated;
     });
-    if (placed) {
-      nextStampIdRef.current = newId + 1;
-      return newId;
-    }
-    return null;
-  }, [setProject, debouncedSave, activeLevelIndex, pushHistory]);
+    return newId;
+  }, [setProject, debouncedSave, activeLevelIndex, pushHistory, map.meta.width, map.meta.height, map.stamps]);
 
   const moveStamp = useCallback((id: number, x: number, y: number) => {
     setProject(prev => {
