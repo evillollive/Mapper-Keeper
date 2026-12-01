@@ -10,6 +10,7 @@ All notable changes to this project are documented in this file.
 - The app now lives at its own address, `https://mapperkeeper.com/`, served from the site root. The old `evilolive.com` addresses are no longer used.
 - Art credits, notices and new creator packages now use the Mapper Keeper name. Your settings and creator packages made with earlier versions keep working.
 - New logo: the same map pin, now holding an orange key with a d20 bow in place of the D-shaped door. It replaces the browser tab icon, the installed-app and phone icons, and the README logo.
+- Fixed: two stamps placed back to back after opening a backup could get the same ID, so selecting or removing one affected the other (#208).
 
 ## [Version 1] - 2026-11-14
 
