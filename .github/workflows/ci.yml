@@ -74,7 +74,27 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # The browser needs system packages that are slow to download on some days.
+      # They are kept between runs. Without a saved copy the install works as before.
+      - name: Restore saved system packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/apt-archives
+          key: apt-${{ matrix.engine }}-ubuntu-24.04-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            apt-${{ matrix.engine }}-ubuntu-24.04-
+      - name: Reuse saved system packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/apt-archives"
+          if compgen -G "$RUNNER_TEMP/apt-archives/*.deb" > /dev/null; then
+            sudo cp "$RUNNER_TEMP"/apt-archives/*.deb /var/cache/apt/archives/
+          fi
       - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Keep system packages for the next run
+        run: |
+          if compgen -G "/var/cache/apt/archives/*.deb" > /dev/null; then
+            cp /var/cache/apt/archives/*.deb "$RUNNER_TEMP/apt-archives/"
+          fi
       - uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ needs.build-and-test.outputs.artifact-id }}
