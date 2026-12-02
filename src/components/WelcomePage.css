@@ -39,9 +39,8 @@
 .welcome-actions button {
   min-height: 52px; padding: 0 16px; border-radius: var(--radius-control); cursor: pointer;
   border: 1px solid var(--border); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-size: 17px; font-weight: 600;
-  transition: transform .15s ease, background-color .15s ease;
 }
-.welcome-actions button:hover:not(:disabled) { transform: translateY(-2px); background: var(--surface-active); }
+.welcome-actions button:hover:not(:disabled) { background: var(--surface-active); }
 .welcome-actions .welcome-primary { border-color: var(--action-primary); background: var(--action-primary); color: var(--action-ink); }
 .welcome-actions .welcome-primary:hover:not(:disabled) { border-color: color-mix(in srgb, var(--action-primary) 78%, white); background: color-mix(in srgb, var(--action-primary) 78%, white); }
 .welcome-actions button:disabled { opacity: .55; cursor: not-allowed; }
@@ -132,6 +131,5 @@
   .welcome-plain-only { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .welcome a, .welcome-link, .welcome-actions button, .welcome-tab { transition: none; }
-  .welcome-actions button:hover:not(:disabled) { transform: none; }
+  .welcome a, .welcome-link, .welcome-tab { transition: none; }
 }

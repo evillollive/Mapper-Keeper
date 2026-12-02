@@ -1,0 +1,22 @@
+/* GUI Joe's "Set down" feel for Mapper Keeper: a button lifts a little on hover, dips when pressed and comes
+   back with a small bounce, like setting a token on the table. It is for pages only (Welcome and Your maps),
+   on their main actions. The editor's tool buttons stay still. */
+.welcome-actions button,
+.project-library .library-primary {
+  transition: transform var(--duration-settle) var(--ease-release), background-color var(--duration-hover) var(--ease-standard),
+    border-color var(--duration-hover) var(--ease-standard);
+}
+.welcome-actions button:hover:not(:disabled),
+.project-library .library-primary:hover:not(:disabled) { transform: translateY(-2px); }
+.welcome-actions button:active:not(:disabled),
+.project-library .library-primary:active:not(:disabled) {
+  transform: translateY(1px) scale(.97);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-press);
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-actions button,
+  .project-library .library-primary { transition: none; }
+  .welcome-actions button:hover:not(:disabled), .welcome-actions button:active:not(:disabled),
+  .project-library .library-primary:hover:not(:disabled), .project-library .library-primary:active:not(:disabled) { transform: none; }
+}
