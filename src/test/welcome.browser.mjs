@@ -43,6 +43,13 @@ export default async function welcome(page, { output, engine }) {
   await expect(page.getByRole('button', { name: 'Choose a sample', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
   await expect(explore).toBeFocused();
+  // The start buttons lift a little on hover, and stay put when reduced motion is on.
+  await explore.hover();
+  await expect.poll(() => explore.evaluate(element => getComputedStyle(element).transform)).toBe('matrix(1, 0, 0, 1, 0, -2)');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => explore.evaluate(element => getComputedStyle(element).transform)).toBe('none');
+  await page.emulateMedia({ reducedMotion: null });
+  await page.mouse.move(0, 0);
   await page.getByRole('button', { name: 'Create a map' }).first().click();
   await expect(page.getByRole('button', { name: 'Start blank', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
