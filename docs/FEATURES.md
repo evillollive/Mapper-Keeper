@@ -46,7 +46,7 @@ If you want the full tour in one place, this is it. Mapper Keeper starts fast, t
 - **Stamps** - the original 196-stamp catalog plus 24 versioned Dungeon Folio furnishings and custom stamp upload (PNG/SVG/JPEG/WebP, 2 MB limit); place, move, rotate, flip, scale, adjust opacity, lock, and z-order stamps on the canvas (see [Stamps](#stamps) below)
 - **Wall, path & river drawing** - free-form wall segments snapped to grid edges (`W`), smooth path/road lines (`Shift+W`), and editable flowing river vectors (`U`) with erase modes; independent of tile grid until rivers rasterize to water (see [Wall, Path & River Tools](#wall-path--river-tools) below)
 - **Scene/room templates** - save a selection of tiles, notes, and stamps as a reusable template; apply templates to stamp pre-built rooms onto any map (see [Scene Templates](#scene-templates) below)
-- **Drawing tools** - Paint `P`, Erase `E`, Flood Fill `F`, Add Note `N`, Line `L`, Rectangle `R`, Select `S`, Line-of-Sight / FOV `O`, Measure `M`, Light Source `I`, GM Draw `D`, Wall `W`, Path `Shift+W`
+- **Drawing tools** - Paint `P`, Erase `E`, Flood Fill `F`, Add note `N`, Line `L`, Rectangle `R`, Select `S`, Line-of-Sight / FOV `O`, Measure `M`, Light Source `I`, GM Draw `D`, Wall `W`, Path `Shift+W`
 - **GM drawing tools** - private freehand annotations with dashed rendering; excluded from player projections and player-audience exports (`D` shortcut)
 - **Copy / Paste / Cut** - drag a region with the Select tool (a drag always selects tiles, even across rooms, tokens and stamps; a click picks the object under the pointer), then `Ctrl+C` to copy, `Ctrl+X` to cut, `Ctrl+V` to paste tiles and notes at the selection origin with a live preview overlay
 - **Procedural map generation** - the **Generate Hub** (`G`) opens a unified window with four algorithms (Rooms & Corridors, Open Terrain, Cavern, Village), a deterministic seed, a density slider, per-generator tile-mix sliders, corridor strategy and shape controls, optional theme room labels with procedural names, and an opt-in **Generate into selection** mode that stamps a generated map into an active selection rectangle without disturbing the rest of the map (see [Map Generation](#map-generation) below)
@@ -139,7 +139,7 @@ Some maps want to sprawl. Multi-level support keeps those bigger projects manage
 - **Keyboard shortcuts** - `PageUp` / `PageDown` to cycle between levels; `K` to activate the Stair Link tool.
 - **Full round-trip** - multi-level projects export/import as JSON with all stair links preserved. IndexedDB auto-save handles legacy single-map migration automatically.
 
-## Sample Maps
+## Sample maps
 
 Choose **Your maps > Open a sample** to preview an encounter before creating
 a fresh editable project. The launch trio is **The Lantern Crypt**, **Alder
@@ -150,7 +150,7 @@ includes the private encounter. Existing generated samples and Folio art
 references remain available, including through Generate Hub.
 
 Every one of the 35 bundled samples states its role, purpose and usage in both
-the guided **Choose a sample** path and Generate Hub's **Sample Maps** gallery.
+the guided **Choose a sample** path and Generate Hub's **Sample maps** gallery.
 The 26 generated examples are adaptable starting points, not completed
 adventures. Six art references demonstrate materials, furnishings or tokens,
 not encounter balance. The three launch encounters have authored goals and
@@ -536,7 +536,7 @@ Once you spend a few minutes with Mapper Keeper, shortcuts start doing a lot of 
 | `P` | Paint tool |
 | `E` | Erase tool |
 | `F` | Flood Fill tool |
-| `N` | Add Note tool |
+| `N` | Add note tool |
 | `L` | Line tool |
 | `R` | Rectangle tool |
 | `S` | Select tool |

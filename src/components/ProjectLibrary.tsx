@@ -269,7 +269,7 @@ export default function ProjectLibrary({ projectId, disabled, onOpen, onCreate, 
         <p>{item.tags.join(' / ') || 'No tags yet'}</p>
         {item.diagnostic && <p role="alert">{item.diagnostic}</p>}
         <div className="library-actions">
-          {status === 'active' && <button className="library-primary" disabled={locked || !!item.diagnostic} onClick={() => void run(async () => {
+          {status === 'active' && <button disabled={locked || !!item.diagnostic} onClick={() => void run(async () => {
             await recordProjectOpened(item.id); await onOpen(item.id);
           })}>{item.id === projectId ? 'Continue' : 'Open'} {item.name}</button>}
           {status !== 'active' && <button disabled={locked || !!item.diagnostic} onClick={() => void change(item, { status: 'active' })}>Restore {item.name}</button>}

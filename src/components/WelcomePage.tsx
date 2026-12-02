@@ -20,7 +20,7 @@ const SHELF = [
 function StartButtons({ disabled, onCreate }: { disabled: boolean; onCreate: (sampleFirst?: boolean) => void }) {
   return <div className="welcome-actions">
     <button className="welcome-primary" disabled={disabled} onClick={() => onCreate(true)}>Explore a sample map</button>
-    <button disabled={disabled} onClick={() => onCreate()}>Create a map</button>
+    <button disabled={disabled} onClick={() => onCreate()}>Create map</button>
   </div>;
 }
 

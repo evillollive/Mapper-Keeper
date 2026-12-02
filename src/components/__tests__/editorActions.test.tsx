@@ -186,7 +186,7 @@ describe('UX-03 shared action parity', () => {
     expect(screen.getByRole('button')).toHaveFocus();
     render(<NotesPanel readOnly notes={[{ id: 1, x: 0, y: 0, label: 'Room', description: 'Retained note' }]}
       selectedNoteId={null} onSelectNote={vi.fn()} onUpdateNote={vi.fn()} onDeleteNote={vi.fn()} onActivateNoteTool={vi.fn()} />);
-    expect(screen.queryByRole('button', { name: /Add Note|Edit note|Delete note/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Add note|Edit note|Delete note/ })).not.toBeInTheDocument();
     expect(screen.getByText('Retained note')).toBeInTheDocument();
   });
 });

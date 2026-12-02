@@ -188,7 +188,7 @@ const GenerateHub: React.FC<GenerateHubProps> = ({
             aria-selected={activeTab === 'samples'}
             aria-controls="generate-hub-panel-samples"
           >
-            <Icon name="image" /> Sample Maps
+            <Icon name="image" /> Sample maps
           </button>
         </div>
 
@@ -391,7 +391,7 @@ const GeneratePanel: React.FC<GeneratePanelProps> = ({
     <div className="generate-dialog-buttons">
       <button onClick={onCancel}>Cancel</button>
       <button onClick={() => { setPreview(null); setError(null); }}>Back to options</button>
-      <button disabled={!!error} onClick={() => onGenerate(preview.result, preview.name, preview.target)}>Use this map</button>
+      <button className="primary" disabled={!!error} onClick={() => onGenerate(preview.result, preview.name, preview.target)}>Use this map</button>
     </div>
   </section>;
 
