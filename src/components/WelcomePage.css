@@ -1,70 +1,137 @@
 /*
- * Welcome page type: one family and three styles.
- *   Title   56px (smaller on phones), 600
- *   Heading 36px, 600
- *   Body    18px, 400, or 600 for emphasis
+ * Welcome page type: one family, two weights.
+ *   Display  up to 68px, 600 (the title, the four figures, the catch)
+ *   Heading  44px, 600 (32px on phones)
+ *   Subhead  28px, 600
+ *   Body     20px, 400, or 600 for emphasis
+ *   Small    17px for the bars, tabs and buttons
  */
 .welcome {
   flex: 1;
   overflow: auto;
   background: var(--surface-base);
   color: var(--text-primary);
-  font: 400 18px/1.5 var(--font-ui);
+  font: 400 20px/1.5 var(--font-ui);
 }
-.welcome-inner { max-width: 1280px; margin: 0 auto; padding: 0 5%; box-sizing: border-box; }
+.welcome-inner { position: relative; max-width: 1280px; margin: 0 auto; padding: 0 5%; box-sizing: content-box; }
 .welcome h1, .welcome h2, .welcome h3, .welcome p, .welcome ul, .welcome ol { margin: 0; }
-.welcome h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; }
+.welcome h1, .welcome-figure, .welcome .welcome-catch h2 { font-size: clamp(40px, 4.7vw, 68px); font-weight: 600; line-height: 1.04; letter-spacing: -.02em; }
 .welcome h1:focus { outline: none; }
-.welcome h2, .welcome-heading { font-size: 36px; font-weight: 600; line-height: 1.1; letter-spacing: -.03em; }
-.welcome h3, .welcome-strong { font-size: 18px; font-weight: 600; }
+.welcome h2 { font-size: 44px; font-weight: 600; line-height: 1.14; letter-spacing: -.01em; }
+.welcome h3 { font-size: 28px; font-weight: 600; line-height: 1.2; }
+.welcome strong { font-weight: 600; color: var(--text-primary); }
 .welcome-muted { color: var(--text-secondary); }
-.welcome a { color: var(--text-primary); }
+.welcome a, .welcome-link { color: var(--text-primary); text-underline-offset: 3px; transition: color .15s ease, text-underline-offset .15s ease; }
+.welcome a:hover, .welcome-link:hover { color: var(--accent); text-underline-offset: 6px; }
 .welcome :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-.welcome-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 0; border-bottom: 1px solid var(--surface-active); }
+.welcome-skip { position: absolute; left: 5%; top: 8px; z-index: 5; padding: 10px 16px; border-radius: var(--radius-control); background: var(--surface-raised); transform: translateY(-200%); }
+.welcome-skip:focus { transform: none; }
+
+.welcome-bar { font-size: 17px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 0; }
 .welcome-bar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .welcome-bar nav > a, .welcome-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
-.welcome-link { border: 0; background: none; color: var(--text-primary); font: inherit; text-decoration: underline; cursor: pointer; }
-.welcome .welcome-cta { padding: 0 16px; border-radius: var(--radius-control); background: var(--action-primary); color: var(--action-ink); font-weight: 600; text-decoration: none; }
-.welcome-footer { border-top: 1px solid var(--surface-active); border-bottom: 0; padding-bottom: 40px; color: var(--text-secondary); }
+.welcome-link { border: 0; background: none; font: inherit; text-decoration: underline; cursor: pointer; }
+.welcome-brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; }
+.welcome-footer { margin-top: 96px; border-top: 1px solid var(--surface-active); padding-bottom: 40px; color: var(--text-secondary); }
 
-.welcome-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.welcome-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .welcome-actions button {
-  min-height: 52px; padding: 0 24px; border-radius: var(--radius-control); cursor: pointer;
-  border: 1px solid var(--border); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-weight: 600;
+  min-height: 52px; padding: 0 16px; border-radius: var(--radius-control); cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-size: 17px; font-weight: 600;
+  transition: transform .15s ease, background-color .15s ease;
 }
+.welcome-actions button:hover:not(:disabled) { transform: translateY(-2px); background: var(--surface-active); }
 .welcome-actions .welcome-primary { border-color: var(--action-primary); background: var(--action-primary); color: var(--action-ink); }
+.welcome-actions .welcome-primary:hover:not(:disabled) { border-color: color-mix(in srgb, var(--action-primary) 78%, white); background: color-mix(in srgb, var(--action-primary) 78%, white); }
 .welcome-actions button:disabled { opacity: .55; cursor: not-allowed; }
 
-.welcome-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 72px 0 56px; }
-.welcome-hero-copy { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-.welcome-hero-media { flex: 1.35 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.welcome-hero { display: flex; flex-direction: column; gap: 24px; padding: 24px 0 32px; }
+.welcome-hero-copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 64px; }
+.welcome-hero-copy p { flex: 1 1 360px; max-width: 640px; min-width: 0; font-size: 20px; }
+.welcome-hero-copy .welcome-actions { flex: 0 1 480px; }
+
+/* The shelf: three sample maps with index tabs. With a mouse they sit under fog and the pointer lights them. */
+.welcome-samples { display: flex; flex-direction: column; gap: 24px; font-size: 20px; }
+.welcome-plain-only { display: none; }
+.welcome-shelf { --fog-x: 205px; --fog-y: 210px; --fog-r: 200px; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.welcome-tile { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
+/* Tabs step along like binder dividers, each starting inside the left edge of its own map. */
+.welcome-tile:nth-child(2) .welcome-tab { margin-left: 8%; }
+.welcome-tile:nth-child(3) .welcome-tab { margin-left: 16%; }
+.welcome-tile:disabled { cursor: not-allowed; }
+.welcome-tab { position: relative; z-index: 2; display: flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius-panel) var(--radius-panel) 0 0; background: var(--surface-raised); font-size: 17px; font-weight: 600; transition: background-color .15s ease; }
+.welcome-tile:hover:not(:disabled) .welcome-tab, .welcome-tile:focus-visible .welcome-tab { background: var(--surface-active); }
+.welcome-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-panel); }
+.welcome-tile:nth-child(1) img { border-top-left-radius: 0; }
+.welcome-fog { display: none; position: absolute; inset: 44px 0 0; overflow: hidden; pointer-events: none; }
+.welcome-fog::before {
+  content: ''; position: absolute; inset: 0;
+  background-color: color-mix(in srgb, var(--surface-base) 86%, transparent);
+  background-image: linear-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(circle var(--fog-r) at var(--fog-x) calc(var(--fog-y) - 44px), transparent 0, transparent 68%, #000 100%);
+  mask-image: radial-gradient(circle var(--fog-r) at var(--fog-x) calc(var(--fog-y) - 44px), transparent 0, transparent 68%, #000 100%);
+}
+.welcome-fog-ring { position: absolute; left: calc(var(--fog-x) - var(--fog-r)); top: calc(var(--fog-y) - 44px - var(--fog-r)); width: calc(var(--fog-r) * 2); height: calc(var(--fog-r) * 2); box-sizing: border-box; border: 2px solid color-mix(in srgb, var(--accent) 75%, transparent); border-radius: 50%; }
+@media (hover: hover) and (pointer: fine) and (min-width: 701px) {
+  .welcome-fog { display: block; }
+}
+
 .welcome-frame { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: var(--radius-panel); overflow: hidden; background: var(--surface-canvas); }
 .welcome-frame img, .welcome-frame iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.welcome-media-link { align-self: flex-end; display: inline-flex; align-items: center; min-height: 44px; }
 
-.welcome-facts { display: flex; flex-wrap: wrap; gap: 32px; padding: 32px 0; list-style: none; border-top: 1px solid var(--surface-active); border-bottom: 1px solid var(--surface-active); }
+.welcome-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 72px; padding: 48px 0; list-style: none; font-size: 20px; border-top: 1px solid var(--surface-active); border-bottom: 1px solid var(--surface-active); }
 .welcome .welcome-facts { padding-left: 0; }
-.welcome-facts li { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.welcome-facts li { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .welcome-facts span { color: var(--text-secondary); }
 
-.welcome-start { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 56px; padding: 56px 24px; text-align: center; background: var(--surface-panel); border: 1px solid var(--surface-active); border-radius: var(--radius-panel); }
-.welcome-start p { max-width: 620px; }
-.welcome-start .welcome-actions { justify-content: center; }
-
-.welcome-how { display: flex; flex-direction: column; gap: 32px; padding: 88px 0 72px; }
-.welcome-section-head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
-.welcome-steps { display: flex; flex-wrap: wrap; gap: 32px; list-style: none; padding: 0; }
+.welcome-how { display: flex; flex-direction: column; gap: 72px; padding-top: 120px; font-size: 20px; }
+.welcome-section-head { display: flex; flex-direction: column; gap: 12px; }
+.welcome-steps { display: flex; flex-direction: column; gap: 72px; list-style: none; padding: 0; }
 .welcome .welcome-steps { padding-left: 0; }
-.welcome-steps li { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.welcome-steps img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--surface-active); border-radius: var(--radius-panel); margin-bottom: 4px; }
+.welcome-steps li { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+.welcome-steps li:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+.welcome-steps li:nth-child(even) img { order: 2; }
+.welcome-steps li > div { display: flex; flex-direction: column; gap: 16px; }
+.welcome-steps img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--border); border-radius: var(--radius-panel); }
 
-.welcome-catch { display: flex; flex-direction: column; gap: 32px; padding-bottom: 88px; }
-.welcome-catch ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; padding: 0; }
-.welcome-catch li { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--surface-panel); border: 1px solid var(--surface-active); border-radius: var(--radius-panel); }
+.welcome-catch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; align-items: start; padding-top: 140px; font-size: 20px; }
+.welcome-catch ul { list-style: none; padding: 0; border-bottom: 1px solid var(--surface-active); }
+.welcome-catch li { display: flex; flex-direction: column; gap: 8px; padding: 28px 0; border-top: 1px solid var(--surface-active); }
 
+.welcome-start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 64px; margin-top: 140px; padding: 64px; font-size: 20px; background: var(--surface-panel); border: 1px solid var(--surface-active); border-radius: var(--radius-panel); }
+.welcome-start > div:first-child { flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
+.welcome-start .welcome-actions { flex: 0 1 480px; }
+
+@media (max-width: 900px) {
+  .welcome-steps li, .welcome-steps li:nth-child(even), .welcome-catch { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .welcome-steps li:nth-child(even) img { order: 0; }
+  .welcome-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 700px) {
-  .welcome-hero { padding: 40px 0; gap: 32px; }
-  .welcome h2, .welcome-heading { font-size: 28px; }
-  .welcome-how { padding: 56px 0 48px; }
+  .welcome h2 { font-size: 32px; }
+  .welcome h3 { font-size: 24px; }
+  .welcome-fog-only { display: none; }
+  .welcome-plain-only { display: inline; }
+  .welcome-shelf { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .welcome-tile { flex: 0 0 78%; scroll-snap-align: center; }
+  .welcome-tile:nth-child(2) .welcome-tab, .welcome-tile:nth-child(3) .welcome-tab { margin-left: 0; }
+  .welcome-tile img { border-radius: 0 var(--radius-panel) var(--radius-panel) var(--radius-panel); }
+  .welcome-how { gap: 40px; padding-top: 72px; }
+  .welcome-catch { padding-top: 72px; }
+  .welcome-start { margin-top: 72px; padding: 32px 20px; }
+  .welcome-facts { margin-top: 48px; padding: 32px 0; }
+}
+@media (max-width: 480px) {
+  .welcome-actions { grid-template-columns: minmax(0, 1fr); }
+  .welcome-hero-copy .welcome-actions, .welcome-start .welcome-actions { flex-basis: 100%; }
+}
+@media (hover: none), (pointer: coarse) {
+  .welcome-fog-only { display: none; }
+  .welcome-plain-only { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome a, .welcome-link, .welcome-actions button, .welcome-tab { transition: none; }
+  .welcome-actions button:hover:not(:disabled) { transform: none; }
 }

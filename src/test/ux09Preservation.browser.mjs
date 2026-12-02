@@ -251,7 +251,7 @@ async function deletionTombstone(page) {
   await verify();
   // With every map deleted, the bare address opens the Welcome page; Your maps shows the empty collection.
   await page.goto(url);
-  await page.getByRole('heading', { level: 1, name: 'Make the map tonight, and run it tomorrow.' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Map it today, play it tonight.' }).waitFor();
   await verify();
   await landing(page, new URL('./?view=library', url).href);
   await page.getByRole('heading', { name: 'A new adventure starts here', exact: true }).waitFor();

@@ -6,18 +6,18 @@ import { records } from './ux02Creation.browser.mjs';
 // The runner opens ?view=library for other journeys. This one starts where a new visitor does.
 export default async function welcome(page, { output, engine }) {
   const base = page.url().split('?')[0];
-  // The Welcome page embeds the trailer and walkthrough from YouTube. Keep the journey offline
+  // The Welcome page embeds the walkthrough from YouTube. Keep the journey offline
   // and deterministic: a streaming player would also keep 'networkidle' from ever settling.
   await page.route(/(youtube\.com|youtube-nocookie\.com|ytimg\.com|googlevideo\.com)/, route => route.abort());
   await page.goto(base);
   await page.waitForLoadState('networkidle');
-  const title = page.getByRole('heading', { level: 1, name: 'Make the map tonight, and run it tomorrow.' });
+  const title = page.getByRole('heading', { level: 1, name: 'Map it today, play it tonight.' });
   await expect(title).toBeVisible();
   await expect(title).toBeFocused();
   await expect(page.getByText(/free map builder for tabletop RPGs/)).toBeVisible();
   await expect(page.locator('.welcome .offline-status')).toHaveCount(1);
   assert.deepEqual(await page.locator('.welcome iframe').evaluateAll(frames => frames.map(frame => new URL(frame.src).pathname)),
-    ['/embed/3z4Ox1cGvMU', '/embed/ieW1ExdmjQs'], 'Trailer and walkthrough are embedded');
+    ['/embed/ieW1ExdmjQs'], 'The walkthrough is embedded');
   for (const image of await page.locator('.welcome img').all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
@@ -32,7 +32,8 @@ export default async function welcome(page, { output, engine }) {
     await page.screenshot({ path: join(output, `${engine}-welcome-${width}.png`), fullPage: true });
   }
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.getByRole('navigation', { name: 'Welcome' }).getByRole('link', { name: 'Get started' }).click();
+  await page.getByRole('link', { name: 'Skip to Get started' }).focus();
+  await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Get started', exact: true })).toBeInViewport();
   await page.getByRole('link', { name: 'See how it works' }).click();
   await expect(page.getByRole('heading', { name: 'From blank grid to game night in three steps.' })).toBeInViewport();
