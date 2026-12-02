@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- The **Export** dialog now uses the app's own colors, with an orange main button and its two bottom buttons at the same width. The preview keeps its paper look, since it shows what will be printed or shared.
 - Buttons are being brought in line with one written guide. In **Generate**, the bottom buttons are now full height and the same width, with the main one in orange. In **Your maps**, only **Continue last map** and **Create map** are orange; the button on each map card is a standard one.
 - Wording: the Welcome page button now reads **Create map** like the rest of the app, **+ Add Note** is now **Add note**, and the **Sample Maps** tab is now **Sample maps**.
 - The main buttons on the **Welcome** page and **Your maps** now dip when pressed and come back with a small bounce, and lift a little on hover. Nothing moves when reduced motion is on, and the editor's tool buttons are unchanged.

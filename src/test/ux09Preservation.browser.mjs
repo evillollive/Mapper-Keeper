@@ -250,6 +250,9 @@ async function deletionTombstone(page) {
   await expect(page.getByRole('button', { name: 'Refresh library', exact: true })).toBeEnabled();
   await verify();
   // With every map deleted, the bare address opens the Welcome page; Your maps shows the empty collection.
+  // The Welcome page embeds a walkthrough from YouTube. Keep it off the network: in Firefox, leaving the page
+  // while the player is still loading reports page errors.
+  await page.route(/(youtube\.com|youtube-nocookie\.com|ytimg\.com|googlevideo\.com)/, route => route.abort());
   await page.goto(url);
   await page.getByRole('heading', { level: 1, name: 'Map it today, play it tonight.' }).waitFor();
   await verify();
