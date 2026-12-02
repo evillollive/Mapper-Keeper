@@ -34,9 +34,32 @@ export default function WelcomePage({ disabled, onCreate, onShowLibrary, offline
 }) {
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
+  const shelf = useRef<HTMLDivElement>(null);
+  const drifting = useRef(true);
+  // Until the visitor moves a mouse over the maps, the light drifts slowly across them so the fog reads as something to play with.
+  // It stays still for anyone who asks for reduced motion, and wherever the fog is not shown.
+  useEffect(() => {
+    const el = shelf.current;
+    if (!el || typeof window.matchMedia !== 'function') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 701px)').matches) return;
+    const started = performance.now();
+    let frame = 0;
+    const step = (now: number) => {
+      if (!drifting.current) return;
+      const t = (now - started) / 1000;
+      const { width, height } = el.getBoundingClientRect();
+      el.style.setProperty('--fog-x', `${Math.round(width * (0.5 + 0.36 * Math.sin(t * Math.PI * 2 / 24 - 1)))}px`);
+      el.style.setProperty('--fog-y', `${Math.round(height * (0.55 + 0.1 * Math.sin(t * Math.PI * 2 / 9)))}px`);
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   // The fog's light follows the pointer. It is written straight to the element so the page does not redraw on every move.
   const lightFog = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse') return;
+    drifting.current = false;
     const box = event.currentTarget.getBoundingClientRect();
     event.currentTarget.style.setProperty('--fog-x', `${Math.round(event.clientX - box.left)}px`);
     event.currentTarget.style.setProperty('--fog-y', `${Math.round(event.clientY - box.top)}px`);
@@ -65,7 +88,7 @@ export default function WelcomePage({ disabled, onCreate, onShowLibrary, offline
       <section className="welcome-samples" aria-label="Sample maps">
         <p className="welcome-muted"><span className="welcome-fog-only">Move your pointer across the maps to lift the fog, then open</span><span
           className="welcome-plain-only">Open</span> any of the <strong>35 samples</strong>.</p>
-        <div className="welcome-shelf" onPointerMove={lightFog}>
+        <div className="welcome-shelf" ref={shelf} onPointerMove={lightFog}>
           {SHELF.map(map => <button key={map.name} className="welcome-tile" disabled={disabled} onClick={() => onCreate(true)}>
             <span className="welcome-tab">{map.name}</span>
             <img src={map.image} width="576" height="576" alt={map.alt} fetchPriority="high" />
