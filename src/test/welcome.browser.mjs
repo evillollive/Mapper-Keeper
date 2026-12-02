@@ -50,7 +50,7 @@ export default async function welcome(page, { output, engine }) {
   await expect.poll(() => explore.evaluate(element => getComputedStyle(element).transform)).toBe('none');
   await page.emulateMedia({ reducedMotion: null });
   await page.mouse.move(0, 0);
-  await page.getByRole('button', { name: 'Create a map' }).first().click();
+  await page.getByRole('button', { name: 'Create map' }).first().click();
   await expect(page.getByRole('button', { name: 'Start blank', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
   assert.deepEqual(await records(page), before, 'Exploring and cancelling must leave stored projects intact');

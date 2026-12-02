@@ -55,14 +55,14 @@ const NotesPanel: React.FC<NotesPanelProps> = ({
           onClick={onActivateNoteTool}
           title="Select Note tool then click on map"
         >
-          + Add Note
+          Add note
         </button>}
       </div>
 
       {notes.length === 0 && (
         <div className="notes-empty">
           No notes yet.<br />
-          {!readOnly && <>Click "+ Add Note" then<br />click on the map.</>}
+          {!readOnly && <>Click "Add note" then<br />click on the map.</>}
         </div>
       )}
 

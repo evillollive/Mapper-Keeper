@@ -126,7 +126,7 @@ export function buildKeyBindings(actions: ShortcutActions): KeyBinding[] {
     tool('tool.paint',  'p', 'Paint tool',     'paint'),
     tool('tool.erase',  'e', 'Erase tool',     'erase'),
     tool('tool.fill',   'f', 'Flood Fill tool','fill'),
-    tool('tool.note',   'n', 'Add Note tool',  'note'),
+    tool('tool.note',   'n', 'Add note tool',  'note'),
     tool('tool.line',   'l', 'Line tool',      'line'),
     tool('tool.rect',   'r', 'Rectangle tool', 'rect'),
     tool('tool.roomRect', 'q', 'Room Rectangle tool', 'room-rect'),

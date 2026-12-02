@@ -127,7 +127,7 @@ describe('GenerateHub behavior', () => {
     const onLoadProject = vi.fn();
     render(<GenerateHub themeId="dungeon" initialWidth={16} initialHeight={16}
       hasExistingContent={false} onCancel={vi.fn()} onGenerate={vi.fn()} onLoadProject={onLoadProject} />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Sample Maps' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Sample maps' }));
     const guide = screen.getByRole('region', { name: 'Sample purpose and use' });
     expect(guide).toHaveTextContent('Generated example');
     expect(guide).toHaveTextContent('Purpose:');

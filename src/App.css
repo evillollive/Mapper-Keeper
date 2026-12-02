@@ -1628,10 +1628,15 @@
   cursor: not-allowed;
 }
 .generate-dialog-buttons {
-  display: flex;
-  justify-content: flex-end;
+  /* GUI Joe controls guide: one row at the bottom right, the safe choice first and the action last, all the same width. */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: max-content;
+  max-width: 100%;
+  margin-left: auto;
   gap: 8px;
-  margin-top: 6px;
+  margin-top: 16px;
 }
 .generate-dialog-mix {
   border: 1px solid var(--border);
@@ -1675,20 +1680,34 @@
   margin-top: -2px;
 }
 .generate-dialog-buttons button {
+  min-height: var(--target);
   background: var(--surface-raised);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 6px 14px;
+  border-radius: var(--radius-control);
+  padding: 9px 16px;
   cursor: pointer;
   font: inherit;
+  font-weight: 600;
+}
+.generate-dialog-buttons button:hover:not(:disabled) {
+  background: var(--surface-active);
 }
 .generate-dialog-buttons button.primary {
-  background: var(--surface-active);
-  border-color: var(--accent);
+  background: var(--action-primary);
+  color: var(--action-ink);
+  border-color: var(--action-primary);
 }
-.generate-dialog-buttons button:hover {
-  filter: brightness(1.15);
+.generate-dialog-buttons button.primary:hover:not(:disabled) {
+  background: #ffb593;
+}
+.generate-dialog-buttons button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+@media (max-width: 480px) {
+  .generate-dialog-buttons { grid-auto-flow: row; width: 100%; }
+  .generate-dialog-buttons button.primary { order: -1; }
 }
 
 .generate-dialog-actions {

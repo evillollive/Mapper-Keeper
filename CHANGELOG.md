@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- Buttons are being brought in line with one written guide. In **Generate**, the bottom buttons are now full height and the same width, with the main one in orange. In **Your maps**, only **Continue last map** and **Create map** are orange; the button on each map card is a standard one.
+- Wording: the Welcome page button now reads **Create map** like the rest of the app, **+ Add Note** is now **Add note**, and the **Sample Maps** tab is now **Sample maps**.
 - The main buttons on the **Welcome** page and **Your maps** now dip when pressed and come back with a small bounce, and lift a little on hover. Nothing moves when reduced motion is on, and the editor's tool buttons are unchanged.
 - Redesigned the **Welcome** page. Three sample maps now sit on a shelf under fog, and moving the pointer across them lights them the way players see a map. Until then the light drifts slowly across the maps, and it stays still when reduced motion is on (phones and touch screens show the maps without fog). The headline is now "Map it today, play it tonight."
 - The Welcome page no longer embeds the trailer. The walkthrough video stays under See how it works, and the footer still links to the trailer on YouTube.

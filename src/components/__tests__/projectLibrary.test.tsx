@@ -34,7 +34,7 @@ describe('Welcome page', () => {
     const [explore] = screen.getAllByRole('button', { name: 'Explore a sample map' });
     fireEvent.click(explore);
     expect(handlers.onCreate).toHaveBeenLastCalledWith(true);
-    fireEvent.click(screen.getAllByRole('button', { name: 'Create a map' })[1]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Create map' })[1]);
     expect(handlers.onCreate).toHaveBeenLastCalledWith();
     expect(screen.getByRole('heading', { name: 'Get started', exact: true })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Skip to Get started' })).toHaveAttribute('href', '#welcome-start');
