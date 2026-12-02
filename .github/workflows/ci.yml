@@ -83,6 +83,19 @@ jobs:
           key: apt-${{ matrix.engine }}-ubuntu-24.04-${{ hashFiles('package-lock.json') }}
           restore-keys: |
             apt-${{ matrix.engine }}-ubuntu-24.04-
+      # Runners in some regions download system packages from a regional Ubuntu server.
+      # On 1 December that server was slow enough to use up the whole job. The main
+      # Ubuntu server goes first instead. If the runner is set up differently, nothing changes.
+      - name: Use the main Ubuntu package server
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ] && grep -q 'ec2\.archive\.ubuntu\.com' /etc/apt/apt-mirrors.txt; then
+            printf 'http://archive.ubuntu.com/ubuntu/\tpriority:1\nhttp://azure.archive.ubuntu.com/ubuntu/\tpriority:2\nhttp://security.ubuntu.com/ubuntu/\tpriority:3\n' | sudo tee /etc/apt/apt-mirrors.txt
+          fi
+          for list in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            if [ -f "$list" ] && grep -q 'ec2\.archive\.ubuntu\.com' "$list"; then
+              sudo sed -i -E 's#https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com#http://archive.ubuntu.com#g' "$list"
+            fi
+          done
       - name: Reuse saved system packages
         run: |
           mkdir -p "$RUNNER_TEMP/apt-archives"
