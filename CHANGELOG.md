@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- More buttons brought in line with the written guide. Every button is now at least 44px tall and wide: the stamp filter tabs, the measurement and marker shape buttons, **Add note**, the add level tab, and the text size, seed and **Reset** buttons in **Generate**. Button labels are one weight and two sizes across the editor, **Your maps**, the create dialog and the session screens. The reorder buttons in **Encounter** use the app's colors, **Clear** there now looks like the destructive action it is, and the selected starting point in the create dialog uses the app's selected color.
+- On **Your maps**, buttons that sit side by side are now the same width.
+- Wording: **Clear All** is now **Clear all**, **Open Fog setup** is now **Open fog setup**, and the **Theme** stamp tab no longer has an emoji in its name.
 - The **Export** dialog now uses the app's own colors, with an orange main button and its two bottom buttons at the same width. The preview keeps its paper look, since it shows what will be printed or shared.
 - Buttons are being brought in line with one written guide. In **Generate**, the bottom buttons are now full height and the same width, with the main one in orange. In **Your maps**, only **Continue last map** and **Create map** are orange; the button on each map card is a standard one.
 - Wording: the Welcome page button now reads **Create map** like the rest of the app, **+ Add Note** is now **Add note**, and the **Sample Maps** tab is now **Sample maps**.

@@ -33,7 +33,12 @@
 .library-intro > div:first-child { max-width: 700px; }
 .library-eyebrow { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .12em; }
 .library-muted { color: var(--library-muted); font-size: 14px; margin: 8px 0; }
-.library-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+/* Buttons that sit side by side are the same width: equal columns, wrapping to more rows when they don't fit. */
+.library-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; align-items: stretch; }
+.library-actions > button, .library-actions > .library-file { width: 100%; justify-content: center; text-align: center; }
+.library-intro > .library-actions { flex: 1 1 440px; min-width: 0; max-width: 660px; }
+.project-library details .library-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.library-filters > .library-actions { grid-template-columns: repeat(3, 1fr); }
 .library-continue { display: grid; gap: 5px; width: 100%; }
 .library-continue span { color: var(--text-secondary); overflow-wrap: anywhere; }
 .library-masthead .library-continue { width: auto; max-width: 300px; letter-spacing: normal; }
@@ -85,6 +90,7 @@
   .library-empty { flex-direction: column; align-items: flex-start; gap: 12px; }
   .library-empty .first-use-illustration { width: 140px; }
   .library-intro, .library-filters { flex-direction: column; align-items: stretch; }
+  .library-intro > .library-actions { flex: none; max-width: none; }
   .library-masthead { align-items: flex-start; flex-wrap: wrap; }
   .library-intro { padding: 28px 0; }
 }

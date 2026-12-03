@@ -17,7 +17,7 @@
   font: inherit;
   max-width: 100%;
 }
-.session-workspace button, .display-neutral button { cursor: pointer; }
+.session-workspace button, .display-neutral button { cursor: pointer; font-weight: 600; }
 .session-workspace button:disabled { opacity: .5; cursor: not-allowed; }
 .session-workspace :focus-visible, .display-neutral :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .session-heading, .session-actions, .session-display-bar, .session-save-line, .session-inspection, .session-saved-row {

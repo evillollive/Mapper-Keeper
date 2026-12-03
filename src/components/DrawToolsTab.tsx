@@ -275,7 +275,7 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
           </button>
           <button type="button" className="tool-btn" onClick={onClearWalls} title="Remove all wall segments">
             <span className="tool-icon" aria-hidden="true">🗑️</span>
-            <span className="tool-name">Clear All</span>
+            <span className="tool-name">Clear all</span>
           </button>
         </div>
       )}
@@ -322,7 +322,7 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
           </button>
           <button type="button" className="tool-btn" onClick={onClearPaths} title="Remove all path segments">
             <span className="tool-icon" aria-hidden="true">🗑️</span>
-            <span className="tool-name">Clear All</span>
+            <span className="tool-name">Clear all</span>
           </button>
         </div>
       )}
@@ -383,7 +383,7 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
           </button>
           <button type="button" className="tool-btn" onClick={onClearRivers} title="Remove all river segments">
             <span className="tool-icon" aria-hidden="true">🗑️</span>
-            <span className="tool-name">Clear All</span>
+            <span className="tool-name">Clear all</span>
           </button>
         </div>
       )}

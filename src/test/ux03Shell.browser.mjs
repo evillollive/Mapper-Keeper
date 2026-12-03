@@ -113,6 +113,8 @@ export default async function shell(page, { output, engine }) {
     assert.equal(await button.getAttribute('aria-pressed'), 'true');
   }
   await page.getByRole('button', { name: 'Circle measurement shape', exact: true }).click();
+  const shapeBox = await page.getByRole('button', { name: 'Circle measurement shape', exact: true }).boundingBox();
+  assert(shapeBox.width >= 44 && shapeBox.height >= 44, 'Measurement shape button is smaller than 44 CSS pixels');
   await capture('phone-dm-parameters');
   await page.getByRole('button', { name: 'Collapse toolbar', exact: true }).click();
   await command('view.viewMode').click();

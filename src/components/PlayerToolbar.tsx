@@ -187,7 +187,7 @@ const PlayerToolbar: React.FC<PlayerToolbarProps> = ({
           aria-label="Clear all player drawings"
         >
           <span className="tool-icon" aria-hidden="true">🗑</span>
-          <span className="tool-name">Clear All</span>
+          <span className="tool-name">Clear all</span>
         </button>
       </div>
 

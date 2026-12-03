@@ -1,0 +1,60 @@
+/* GUI Joe's Controls guide, applied to the editor. One place for the rules every control shares, so the
+   component styles above don't each have to repeat them. Loaded last, after App.css and editor-shell.css.
+
+   1. Every control has a pressable area of at least 44 by 44px.
+   2. Corners are 7px for a control that stands alone. Square is for tiles packed in a grid and tabs joined
+      to a panel.
+   3. Labels are weight 600, in two sizes: body, and small in packed tool areas.
+   4. Controls take every color from the tokens. Selected is surface-active with a focus colored border.
+   5. An action that can't be undone looks like danger and asks first. */
+
+/* 3. Labels */
+.editor-shell button, .editor-shell summary { font-weight: 600; }
+.editor-shell .tool-shortcut, .editor-shell .tile-btn-label, .editor-shell .stamp-grid-item-label { font-weight: 400; }
+.editor-shell .tile-btn, .editor-shell .note-select-btn, .editor-shell .note-edit-btn, .editor-shell .note-delete-btn,
+.editor-shell .initiative-select-btn, .editor-shell .initiative-edit-btn, .editor-shell .initiative-reorder-btn,
+.editor-shell .add-note-btn, .editor-shell .initiative-clear-btn, .editor-shell .stamp-category-tab,
+.editor-shell .palette-close { font-size: var(--text-small); }
+
+/* 1. Pressable area, and 2. corners, for the controls that had neither */
+.editor-shell .stamp-category-tabs { gap: var(--space-1); }
+.editor-shell .stamp-category-tab {
+  min-width: var(--target); min-height: var(--target); padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+}
+.editor-shell .add-note-btn, .editor-shell .initiative-clear-btn {
+  min-height: var(--target); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control);
+}
+.editor-shell .level-tab--add { min-width: var(--target); }
+.editor-shell .shape-choices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--target), 1fr); gap: var(--space-1); }
+.editor-shell .shape-choices .tile-btn { justify-content: center; text-align: center; min-width: var(--target); padding: var(--space-1); }
+.editor-shell .note-edit-btn, .editor-shell .note-delete-btn, .editor-shell .initiative-edit-btn,
+.editor-shell .initiative-reorder-btn, .editor-shell .palette-close, .editor-shell .zoom-controls button {
+  border-radius: var(--radius-control);
+}
+
+/* The Generate dialog keeps its own text-size control, so its sizes stay relative to the dialog. */
+.generate-dialog-scale button { min-width: var(--target); min-height: var(--target); border-radius: var(--radius-control); }
+.generate-dialog-mix > summary { min-height: var(--target); }
+.generate-dialog-mix-reset { min-height: var(--target); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); font-size: 1em; }
+
+/* 4. Token colors. The Encounter reorder arrows had the browser's default gray. */
+.editor-shell .initiative-reorder-btn { color: var(--text-primary); background: var(--surface-raised); border: 1px solid var(--border); }
+.editor-shell .initiative-reorder-btn:hover:not(:disabled) { background: var(--surface-active); }
+
+/* 5. Clearing the initiative list can't be undone and already asks first, so it looks like danger. */
+.editor-shell .initiative-clear-btn { color: var(--danger); background: var(--surface-error); border: 1px solid var(--danger); }
+.editor-shell .initiative-clear-btn:hover { color: var(--danger); background: var(--surface-error); filter: brightness(1.15); }
+.editor-shell .zoom-controls button { padding: 0 var(--space-3); }
+.editor-shell .initiative-reorder-btn { padding: 0 var(--space-2); }
+.generate-dialog-seed-row button { min-width: var(--target); min-height: var(--target); border-radius: var(--radius-control); }
+
+/* The same label rules outside the editor: Your maps and the create dialog. The session screens load their
+   own styles later, so their label weight is set in session-workspace.css and player-preview.css. */
+.project-library button, .project-library summary, .creation-dialog button,
+.offline-status summary, .offline-status button { font-weight: 600; }
+.library-masthead button, .library-masthead summary, .offline-status summary, .offline-status button {
+  font-size: var(--text-small); letter-spacing: normal;
+}
+/* The summary got larger text, so its padding gives the height back: the editor's header must stay 64px. */
+.offline-status summary { padding-block: var(--space-2); }

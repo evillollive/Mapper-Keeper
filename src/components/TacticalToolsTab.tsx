@@ -47,7 +47,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
   return (
     <>
       {section !== 'decorate' && <>
-      {section === 'tactical' && <ActionButton id="view.viewMode">Open Fog setup</ActionButton>}
+      {section === 'tactical' && <ActionButton id="view.viewMode">Open fog setup</ActionButton>}
       <div className="toolbar-section">
         <div className="toolbar-label">FOG OF WAR</div>
         {section === 'tactical' && <label
@@ -56,7 +56,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           title={
             fogEnabled
               ? 'Show Fog previews hidden cells with a translucent overlay. The map stays visible to you. Fog controls are in Fog setup.'
-              : 'Show Fog has no effect until fog-of-war is enabled. Open Fog setup to turn fog on and reveal or hide cells.'
+              : 'Show Fog has no effect until fog-of-war is enabled. Open fog setup to turn fog on and reveal or hide cells.'
           }
         >
           <span className="tool-icon" aria-hidden="true">🌫</span>
@@ -101,7 +101,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           <span className="tool-shortcut" aria-hidden="true">[M]</span>
         </button>
         <div className="toolbar-sub-label">Shape</div>
-        <div style={{ display: 'flex', gap: 4 }}>
+        <div className="shape-choices">
           {MEASURE_SHAPES.map(s => (
             <button
               key={s}
@@ -111,7 +111,6 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
               title={MEASURE_SHAPE_LABELS[s]}
               aria-label={`${MEASURE_SHAPE_LABELS[s]} measurement shape`}
               aria-pressed={measureShape === s}
-              style={{ padding: 2, width: 'auto' }}
             >
               <span className="tile-btn-label">{MEASURE_SHAPE_LABELS[s]}</span>
             </button>
@@ -179,10 +178,10 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           aria-label="Clear all markers"
         >
           <span className="tool-icon" aria-hidden="true">🗑</span>
-          <span className="tool-name">Clear All</span>
+          <span className="tool-name">Clear all</span>
         </button>
         <div className="toolbar-sub-label">Shape</div>
-        <div style={{ display: 'flex', gap: 4 }}>
+        <div className="shape-choices">
           {MARKER_SHAPES.map(s => (
             <button
               key={s}
@@ -192,7 +191,6 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
               title={MARKER_SHAPE_LABELS[s]}
               aria-label={`${MARKER_SHAPE_LABELS[s]} marker shape`}
               aria-pressed={markerShape === s}
-              style={{ padding: 2, width: 'auto' }}
             >
               <span aria-hidden="true" style={{ fontSize: 16 }}>
                 {s === 'circle' ? '●' : s === 'square' ? '■' : '◆'}
@@ -279,7 +277,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           aria-label="Clear all light sources"
         >
           <span className="tool-icon" aria-hidden="true">🗑</span>
-          <span className="tool-name">Clear All</span>
+          <span className="tool-name">Clear all</span>
         </button>
         <div className="toolbar-sub-label">Preset</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>

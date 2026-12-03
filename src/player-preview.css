@@ -1,7 +1,7 @@
 .player-preview-host { height: 100dvh; overflow: auto; background: var(--surface-base); color: var(--text-primary); }
 .player-preview-host > .preview-host-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border); }
 .preview-host-controls p { flex: 1; font-size: var(--text-small); color: var(--text-secondary); }
-.player-preview-host button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-raised); color: var(--text-primary); font: inherit; }
+.player-preview-host button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-weight: 600; }
 .player-preview-host button:hover { background: var(--surface-active); }
 .player-preview-host button:focus-visible, .player-map-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .player-preview { padding: 20px; }

@@ -2447,7 +2447,7 @@ BUILT_IN_STAMPS.push(...FOLIO_FURNISHINGS);
 /** All stamp categories with display labels. */
 export const STAMP_CATEGORY_LABELS: Record<string, string> = {
   'all': 'All',
-  'theme': '🎨 Theme',
+  'theme': 'Theme',
   'furniture': 'Furniture',
   'dungeon-dressing': 'Dungeon',
   'nature': 'Nature',
