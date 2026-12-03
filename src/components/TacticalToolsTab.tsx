@@ -47,7 +47,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
   return (
     <>
       {section !== 'decorate' && <>
-      {section === 'tactical' && <ActionButton id="view.viewMode">Open Fog setup</ActionButton>}
+      {section === 'tactical' && <ActionButton id="view.viewMode">Open fog setup</ActionButton>}
       <div className="toolbar-section">
         <div className="toolbar-label">FOG OF WAR</div>
         {section === 'tactical' && <label
@@ -56,7 +56,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           title={
             fogEnabled
               ? 'Show Fog previews hidden cells with a translucent overlay. The map stays visible to you. Fog controls are in Fog setup.'
-              : 'Show Fog has no effect until fog-of-war is enabled. Open Fog setup to turn fog on and reveal or hide cells.'
+              : 'Show Fog has no effect until fog-of-war is enabled. Open fog setup to turn fog on and reveal or hide cells.'
           }
         >
           <span className="tool-icon" aria-hidden="true">🌫</span>
@@ -178,7 +178,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           aria-label="Clear all markers"
         >
           <span className="tool-icon" aria-hidden="true">🗑</span>
-          <span className="tool-name">Clear All</span>
+          <span className="tool-name">Clear all</span>
         </button>
         <div className="toolbar-sub-label">Shape</div>
         <div className="shape-choices">
@@ -277,7 +277,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           aria-label="Clear all light sources"
         >
           <span className="tool-icon" aria-hidden="true">🗑</span>
-          <span className="tool-name">Clear All</span>
+          <span className="tool-name">Clear all</span>
         </button>
         <div className="toolbar-sub-label">Preset</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>

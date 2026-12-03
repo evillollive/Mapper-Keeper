@@ -58,7 +58,7 @@ If you want the full tour in one place, this is it. Mapper Keeper starts fast, t
 - **Measure tool** - measure distances between cells in four shapes (ruler, circle, cone, line) with configurable feet-per-cell scale (default 5 ft); overlays are drawn in cyan with a distance readout pill (see [Measure](#measure) below)
 - **Light sources** - place light sources on the map from preset profiles (torch, lantern, magical, custom) with adjustable radius and color; integrates with dynamic fog to illuminate cells within range (see [Light Sources](#light-sources) below)
 - **Background image import** - import a PNG/JPG as a background layer behind the tile grid for tracing existing battlemaps; adjustable opacity, scale, and position (see [Background Image](#background-image) below)
-- **Player annotations** - freehand pen with eight color swatches and Thin / Medium / Thick brush widths; per-stroke eraser and a Clear All button
+- **Player annotations** - freehand pen with eight color swatches and Thin / Medium / Thick brush widths; per-stroke eraser and a Clear all button
 - **Zoom & pan** - `+` / `-` / `Reset` / `Fit` controls along the bottom of the map; right-click drag (or long-press on touch) to pan; mouse-wheel zoom while holding `Shift` (or with Caps Lock on); pinch-to-zoom and two-finger pan on touch devices; on-canvas HUD displays current zoom level and cursor coordinates
 - **Undo / Redo** - up to 50 steps per level (`Ctrl+Z` / `Ctrl+Y` or `Ctrl+Shift+Z`)
 - **Room notes** - numbered annotations with keyboard-editable labels and multiline descriptions. Player preview uses explicitly published public fields in known geography, not the DM's private text.
@@ -249,7 +249,7 @@ The separate player display is read-only and does not expose drawing controls.
 - **Draw** / **Erase** - sketch over the map with the pen, or click an individual stroke to remove it.
 - **Pen colors** - eight preset swatches (red, orange, yellow, green, blue, purple, near-black, white).
 - **Brush widths** - Thin, Medium, and Thick.
-- **Clear All** - remove every player-drawn stroke from the map at once.
+- **Clear all** - remove every player-drawn stroke from the map at once.
 
 ### Tokens
 
@@ -289,7 +289,7 @@ Markers are the quick visual language for everything temporary: spell areas, dan
 
 - **Place** - click on the map to drop a colored shape marker at the cursor position.
 - **Remove** - click an existing marker to delete it.
-- **Clear All** - remove every marker from the map.
+- **Clear all** - remove every marker from the map.
 - **Shape** - choose between Circle, Square, and Diamond shapes.
 - **Color** - pick from 8 preset colors (red, orange, yellow, green, blue, purple, pink, dark grey).
 - **Radius** - adjust the marker size from 1 to 10 tiles using the slider.
@@ -391,7 +391,7 @@ These tools sit in a sweet spot between strict grid editing and freeform drawing
 - **Path Erase** - click near a path segment to remove it.
 - **River tool** (`U`) - drag across the canvas to draw a flowing vector river. Rivers stay editable via their control points, then rasterize to water tiles with flow direction metadata.
 - **River settings** - choose stroke color, width (stream/river/wide/broad), and semantic type (water, lava, or underground stream). River polish adds theme-aware bank tiles plus source and mouth markers.
-- **River editing** - drag control points to reshape a river, right-click a control point to remove it, use **Erase Rivers** to delete a whole river vector, or **Clear All** to remove every river from the level.
+- **River editing** - drag control points to reshape a river, right-click a control point to remove it, use **Erase Rivers** to delete a whole river vector, or **Clear all** to remove every river from the level.
 - **Contextual settings** - Build provides wall, path and river controls; the Selection inspector edits placed room/river geometry.
 - **Clear all** - buttons clear wall segments, path segments, or river vectors from the current level.
 

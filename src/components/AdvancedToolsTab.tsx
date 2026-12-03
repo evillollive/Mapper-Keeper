@@ -235,7 +235,7 @@ const AdvancedToolsTab: React.FC<AdvancedToolsTabProps> = ({
           aria-label="Clear all GM drawings"
         >
           <span className="tool-icon" aria-hidden="true">🗑</span>
-          <span className="tool-name">Clear All</span>
+          <span className="tool-name">Clear all</span>
         </button>
 
         {/* Color swatches */}
