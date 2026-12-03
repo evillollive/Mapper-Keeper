@@ -52,7 +52,7 @@
 .creation-dialog .creation-step { font-size: 15px; color: var(--text-secondary); margin: 24px 0 12px; }
 .creation-paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .creation-paths button { display: flex; flex-direction: column; text-align: left; gap: 8px; padding: 18px; background: var(--surface-panel); }
-.creation-paths button[aria-pressed="true"] { background: #1d3154; border: 2px solid var(--focus); padding: 17px; }
+.creation-paths button[aria-pressed="true"] { background: var(--surface-active); border: 2px solid var(--focus); padding: 17px; }
 .creation-paths strong { font-size: 18px; }
 .creation-paths span:last-child { font-size: 14px; color: #d3cde0; font-weight: 400; }
 .creation-path-number { color: var(--focus); font-size: 13px; font-weight: 700; letter-spacing: .12em; }

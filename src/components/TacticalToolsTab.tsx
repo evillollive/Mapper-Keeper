@@ -101,7 +101,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           <span className="tool-shortcut" aria-hidden="true">[M]</span>
         </button>
         <div className="toolbar-sub-label">Shape</div>
-        <div style={{ display: 'flex', gap: 4 }}>
+        <div className="shape-choices">
           {MEASURE_SHAPES.map(s => (
             <button
               key={s}
@@ -111,7 +111,6 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
               title={MEASURE_SHAPE_LABELS[s]}
               aria-label={`${MEASURE_SHAPE_LABELS[s]} measurement shape`}
               aria-pressed={measureShape === s}
-              style={{ padding: 2, width: 'auto' }}
             >
               <span className="tile-btn-label">{MEASURE_SHAPE_LABELS[s]}</span>
             </button>
@@ -182,7 +181,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           <span className="tool-name">Clear All</span>
         </button>
         <div className="toolbar-sub-label">Shape</div>
-        <div style={{ display: 'flex', gap: 4 }}>
+        <div className="shape-choices">
           {MARKER_SHAPES.map(s => (
             <button
               key={s}
@@ -192,7 +191,6 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
               title={MARKER_SHAPE_LABELS[s]}
               aria-label={`${MARKER_SHAPE_LABELS[s]} marker shape`}
               aria-pressed={markerShape === s}
-              style={{ padding: 2, width: 'auto' }}
             >
               <span aria-hidden="true" style={{ fontSize: 16 }}>
                 {s === 'circle' ? '●' : s === 'square' ? '■' : '◆'}

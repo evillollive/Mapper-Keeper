@@ -59,6 +59,7 @@ import { ActionContext, type ActionContextValue } from './contexts/ActionContext
 import './App.css';
 import './editor-shell.css';
 import './player-preview.css';
+import './controls.css';
 
 const UI_SCALE_PREFERENCE = 'ui-scale';
 const UI_SCALE_STORAGE_KEY = preferenceKey(UI_SCALE_PREFERENCE);
