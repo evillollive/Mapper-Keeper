@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- The editor's styles use the app's shared color names instead of typed-in colors, the first step toward a light theme. Visible changes: the zoom readout on the map lost a stray white frame, the command palette and the Generate dialog's current tab dropped leftover blue for the app's colors, and the Generate dialog's warnings match the other dialogs. Styles for parts of the editor that no longer exist were removed, and so was the UX-00 research prototype, which nothing in the app used (it is still in the history at commit 604bf10).
 - Added `DESIGN.md`: the app's colors, type, spacing, button rules and motion in one file that design tools can read. It is generated from the GUI Joe design system.
 - More buttons brought in line with the written guide. Every button is now at least 44px tall and wide: the stamp filter tabs, the measurement and marker shape buttons, **Add note**, the add level tab, and the text size, seed and **Reset** buttons in **Generate**. Button labels are one weight and two sizes across the editor, **Your maps**, the create dialog and the session screens. The reorder buttons in **Encounter** use the app's colors, **Clear** there now looks like the destructive action it is, and the selected starting point in the create dialog uses the app's selected color.
 - On **Your maps**, buttons that sit side by side are now the same width.
