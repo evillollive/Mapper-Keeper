@@ -86,6 +86,7 @@ Pull requests run the unit tests plus browser tests in Chromium, Firefox, and We
 | --- | --- |
 | Every tool, explained | [Feature reference](docs/FEATURES.md) |
 | How the code fits together | [Architecture](docs/ARCHITECTURE.md) |
+| Colors, type, buttons and motion | [Design file](DESIGN.md), generated from the GUI Joe design system. Don't edit it by hand |
 | Setup, scripts, and tests | [Development guide](docs/DEVELOPMENT.md) |
 | Where it's headed | [Roadmap](docs/ROADMAP.md) and [user experience roadmap](docs/USER-EXPERIENCE-ROADMAP.md) |
 | What changed | [Changelog](CHANGELOG.md) |

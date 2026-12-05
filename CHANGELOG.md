@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- Added `DESIGN.md`: the app's colors, type, spacing, button rules and motion in one file that design tools can read. It is generated from the GUI Joe design system.
 - More buttons brought in line with the written guide. Every button is now at least 44px tall and wide: the stamp filter tabs, the measurement and marker shape buttons, **Add note**, the add level tab, and the text size, seed and **Reset** buttons in **Generate**. Button labels are one weight and two sizes across the editor, **Your maps**, the create dialog and the session screens. The reorder buttons in **Encounter** use the app's colors, **Clear** there now looks like the destructive action it is, and the selected starting point in the create dialog uses the app's selected color.
 - On **Your maps**, buttons that sit side by side are now the same width.
 - Wording: **Clear All** is now **Clear all**, **Open Fog setup** is now **Open fog setup**, and the **Theme** stamp tab no longer has an emoji in its name.
