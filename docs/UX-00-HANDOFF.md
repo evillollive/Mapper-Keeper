@@ -24,7 +24,9 @@ Approval of a decision is not evidence that its implementation exists.
 
 ## Open the prototype
 
-From this worktree:
+**Removed on 2026-12-05.** The prototype was deleted from the repo during the light theme color cleanup, since nothing in the app used it. To open it, check out commit `604bf10` (the last one that has it) and follow the steps below. The screenshots under `media/ux-00/` are kept.
+
+From that commit:
 
 ```sh
 npm run dev -- --host 127.0.0.1 --port 5187 --strictPort
@@ -34,7 +36,7 @@ Open `http://127.0.0.1:5187/Dungeon-Mapper/docs/prototypes/ux-00/`.
 
 The Screen selector exposes Library, Edit, Run, and Player display. Scenario exposes Normal, Empty, and Error for each. Append `?study=1#library` or `?study=1#player` to hide facilitator selectors while keeping the honesty banner. Use browser Back or the facilitator selector to return from the player surface; no DM navigation is embedded inside that surface.
 
-Entry: [prototype HTML](./prototypes/ux-00/index.html). UI: `src/prototypes/ux-00/Prototype.tsx` and `prototype.css`. No production entry, router, dependency, storage schema, or service-worker configuration was changed. The normal production build does not include this entry. Do not deploy it as a real player display.
+Entry: `docs/prototypes/ux-00/index.html` at commit `604bf10`. UI: `src/prototypes/ux-00/Prototype.tsx` and `prototype.css`. No production entry, router, dependency, storage schema, or service-worker configuration was changed. The normal production build does not include this entry. Do not deploy it as a real player display.
 
 ### Interactive scope
 
@@ -83,7 +85,7 @@ Original references remain untouched in [ux-review](./media/ux-review/). For fut
 
 ### Before/after timings
 
-Reproducible capture function: [capture.js](./prototypes/ux-00/capture.js). Execute through Playwright MCP `browser_run_code_unsafe` with its absolute filename while the server runs on 5187; the browser server's working directory must be this worktree because screenshot paths are relative. The function creates and closes its own context, never clears a user's storage, and returns timings and layout results.
+Reproducible capture function: `docs/prototypes/ux-00/capture.js` at commit `604bf10`. Execute through Playwright MCP `browser_run_code_unsafe` with its absolute filename while the server runs on 5187; the browser server's working directory must be this worktree because screenshot paths are relative. The function creates and closes its own context, never clears a user's storage, and returns timings and layout results.
 
 The webapp-testing skill's Python helper was unavailable at its advertised path and Python Playwright was not installed. Existing Playwright MCP was used instead; no testing dependency was added.
 

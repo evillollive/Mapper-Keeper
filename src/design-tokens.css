@@ -22,6 +22,7 @@
   --space-6: 24px;
   --radius-control: 7px;
   --radius-panel: 12px;
+  --shadow-dialog: 0 10px 40px rgba(0, 0, 0, 0.6);
   --text-small: calc(0.875rem * var(--ui-scale, 1));
   --text-body: calc(1rem * var(--ui-scale, 1));
   --text-heading: calc(1.25rem * var(--ui-scale, 1));
