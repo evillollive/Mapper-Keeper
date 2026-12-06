@@ -153,7 +153,10 @@ export default function ProjectLibrary({ projectId, disabled, onOpen, onCreate, 
     saveTimer.current = window.setTimeout(() => {
       setSaveState('idle');
       setEdit(current => current?.id === item.id ? null : current);
-      heading.current?.focus();
+      // Move focus out of the closing form only if it is still there. If the person has moved on
+      // during the hold (opened a comparison, say), leave their focus where it is.
+      const active = document.activeElement;
+      if (!active || active === document.body || active.closest('[data-library-edit]')) heading.current?.focus();
     }, SAVED_HOLD_MS);
   };
   const change = (item: ProjectSummary, change: LibraryChange) => run(async () => {
@@ -330,7 +333,7 @@ export default function ProjectLibrary({ projectId, disabled, onOpen, onCreate, 
             if (window.confirm(`Permanently delete "${item.name}" and its previous save and all recovery checkpoints? This cannot be undone. Export a backup first. Legacy migration originals, if any, are retained separately.`)) void change(item, { delete: true });
           }}>Delete permanently</button>}
         </div></details>}
-        {edit?.id === item.id && <form onSubmit={event => { event.preventDefault(); void saveDetails(item, { name, tags: tags.split(',') }); }}>
+        {edit?.id === item.id && <form data-library-edit onSubmit={event => { event.preventDefault(); void saveDetails(item, { name, tags: tags.split(',') }); }}>
           <label>Project title<input value={name} onChange={event => setName(event.target.value)} required /></label>
           <label>Tags, separated by commas<input value={tags} onChange={event => setTags(event.target.value)} /></label>
           <StatefulButton state={saveState} disabled={(locked && saveState !== 'loading') || !name.trim()}
