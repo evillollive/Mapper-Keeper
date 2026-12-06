@@ -51,14 +51,14 @@ jobs:
     needs: build-and-test
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    continue-on-error: ${{ matrix.engine == 'firefox' }}
     concurrency:
       group: ${{ github.workflow }}-browser-${{ github.ref }}-${{ matrix.engine }}
       cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, firefox, webkit]
+        # Firefox runs locally before every push, not on GitHub (owner decision, Dec 2026).
+        engine: [chromium, webkit]
     env:
       QA_OUTPUT: ${{ github.workspace }}/qualification-artifacts
       QA_ENGINES: ${{ matrix.engine }}
@@ -147,7 +147,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Require Chromium and WebKit (Firefox is informational)
+      - name: Require Chromium and WebKit
         env:
           RESULT: ${{ needs.browser-journeys.result }}
         run: test "$RESULT" = success
