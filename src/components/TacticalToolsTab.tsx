@@ -62,6 +62,8 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           <span className="tool-icon" aria-hidden="true">🌫</span>
           <span className="tool-name">Show Fog</span>
           <input
+            role="switch"
+            className="toggle"
             type="checkbox"
             checked={gmShowFog}
             onChange={onToggleGmShowFog}
@@ -69,6 +71,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
             aria-label="Show fog preview overlay"
             style={{ margin: 0 }}
           />
+          <span className="toggle-word" aria-hidden="true">{gmShowFog ? 'On' : 'Off'}</span>
         </label>}
         <button
           type="button"

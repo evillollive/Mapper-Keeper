@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- Settings that take effect at once are now switches that say **On** or **Off**: paper texture, edge blending, hand-drawn style, lighting, keeping painted tiles on a theme change, fog preview, fog of war and dynamic fog. Options that wait for **Apply** or a main action (the inspector, Export, Generate, sharing) stay checkboxes.
+- The level tabs, stamp categories and Generate tabs share one look: the current tab is a filled chip with an accent ring, at least 44px tall.
 - The Export button and **Save name and tags** in **Your maps** now show their progress on the button: a spinner and **Exporting**, **Downloading** or **Saving** while they work, then a check and **Downloaded** or **Saved**. After a save, the form closes a moment later so the word can be read. The words change too, so nothing depends on motion, and with reduced motion on nothing moves.
 - The main buttons on the Welcome page and Your maps still lift on hover and dip when pressed, but no longer bounce on release. The bounce was never seen, because those buttons open a dialog or leave the page.
 - GitHub checks now run the browser journeys in Chromium and WebKit only. Firefox, which never blocked a merge, runs locally before every push instead.

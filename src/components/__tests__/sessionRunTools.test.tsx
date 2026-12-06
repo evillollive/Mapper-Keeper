@@ -160,18 +160,22 @@ describe('Run table tools', () => {
 
   it('turns dynamic fog on and off and forgets explored areas', async () => {
     await renderRun();
-    const toggle = screen.getByRole('checkbox', { name: /^Dynamic fog/ });
+    const toggle = screen.getByRole('switch', { name: /^Dynamic fog/ });
     expect(toggle).not.toBeChecked();
+    // The switch always says On or Off beside it, and the word stays out of its name.
+    expect(toggle.nextElementSibling).toHaveTextContent('Off');
+    expect(toggle).toHaveAccessibleName('Dynamic fog: party sight reveals the map');
     expect(screen.queryByRole('button', { name: 'Forget explored areas' })).not.toBeInTheDocument();
     fireEvent.click(toggle);
     const on = await savedLevel(1);
     expect(on.dynamicFogEnabled).toBe(true);
     expect(on.explored![2][2]).toBe(true);
     expect(on.explored![2][9]).toBe(false);
-    expect(screen.getByRole('checkbox', { name: /^Dynamic fog/ })).toBeChecked();
+    expect(screen.getByRole('switch', { name: /^Dynamic fog/ })).toBeChecked();
+    expect(screen.getByRole('switch', { name: /^Dynamic fog/ }).nextElementSibling).toHaveTextContent('On');
     fireEvent.click(screen.getByRole('button', { name: 'Forget explored areas' }));
     await savedLevel(2);
-    fireEvent.click(screen.getByRole('checkbox', { name: /^Dynamic fog/ }));
+    fireEvent.click(screen.getByRole('switch', { name: /^Dynamic fog/ }));
     expect((await savedLevel(3)).dynamicFogEnabled).toBe(false);
     notice('Dynamic fog off');
   });

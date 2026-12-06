@@ -58,3 +58,47 @@
 }
 /* The summary got larger text, so its padding gives the height back: the editor's header must stay 64px. */
 .offline-status summary { padding-block: var(--space-2); }
+
+/* Toggle (GUI Joe's lamp switch, Boss's pick for Mapper Keeper, Dec 6, 2026). For settings that take effect
+   the moment they are flipped. A native checkbox with role="switch", drawn as a pill track and a round knob,
+   followed by a .toggle-word that says On or Off. Lists you tick, and options that wait for an Apply or a
+   main action, stay checkboxes. */
+input.toggle[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none; cursor: pointer;
+  width: 46px; height: 26px; box-sizing: border-box; border-radius: 13px;
+  border: 2px solid var(--border); background-color: var(--surface-raised);
+  background-image: radial-gradient(circle, var(--text-secondary) 0 7px, transparent 7.5px);
+  background-size: 22px 22px; background-repeat: no-repeat; background-position: 0 50%;
+  transition: background-color var(--duration-hover) var(--ease-standard), border-color var(--duration-hover) var(--ease-standard), background-position var(--duration-hover) var(--ease-press);
+}
+input.toggle[type="checkbox"]:checked {
+  border-color: var(--accent); background-color: var(--accent);
+  background-image: radial-gradient(circle, var(--surface-panel) 0 7px, transparent 7.5px);
+  background-position: 100% 50%;
+}
+input.toggle[type="checkbox"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+input.toggle[type="checkbox"]:disabled { cursor: not-allowed; opacity: .55; }
+.toggle-word { min-width: 2.2em; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--text-primary); }
+input.toggle:disabled + .toggle-word { color: var(--text-secondary); }
+.session-switch { display: flex; align-items: center; gap: var(--space-2); min-height: var(--target); }
+@media (prefers-reduced-motion: reduce) { input.toggle[type="checkbox"] { transition: none; } }
+
+/* Tabs (GUI Joe's filled chip, Boss's pick, Dec 6, 2026): the row sits on surface-base and the current tab is
+   a surface-active chip with a 2px accent ring, so it reads by shape and outline as well as color. */
+.level-tabs, .stamp-category-tabs, .generate-hub-tabs {
+  gap: var(--space-1); padding: var(--space-1); background: var(--surface-base); border: 0; border-radius: var(--radius-control);
+}
+.level-tabs { border-radius: 0; border-bottom: 1px solid var(--border); box-shadow: none; }
+.generate-hub-tabs { margin: 0 0 var(--space-3); }
+.level-tab, .editor-shell .stamp-category-tab, .stamp-category-tab, .generate-hub-tab {
+  min-height: var(--target); padding: 0 var(--space-3); border: 0; margin: 0; border-radius: var(--radius-control);
+  background: transparent; color: var(--text-secondary); font-weight: 600; font-size: var(--text-small);
+  transition: background-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
+}
+.level-tab:hover, .stamp-category-tab:hover, .generate-hub-tab:hover { background: var(--surface-raised); color: var(--text-primary); border-color: transparent; }
+.level-tab--active, .level-tab--active:hover, .stamp-category-tab.active, .stamp-category-tab.active:hover, .generate-hub-tab.active, .generate-hub-tab.active:hover {
+  background: var(--surface-active); color: var(--text-primary); box-shadow: inset 0 0 0 2px var(--accent); border: 0;
+}
+.level-tab--add { color: var(--accent); }
+.level-tab--drop-target { box-shadow: inset 2px 0 0 var(--accent); }
+@media (prefers-reduced-motion: reduce) { .level-tab, .stamp-category-tab, .generate-hub-tab { transition: none; } }

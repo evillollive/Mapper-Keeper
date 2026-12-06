@@ -174,6 +174,18 @@ describe('Your maps library', () => {
     expect(screen.getByLabelText('Project title')).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByLabelText('Project title')).not.toBeInTheDocument(), { timeout: 2500 });
   });
+  it('leaves focus alone if the person moved on while Saved shows', async () => {
+    render(<ProjectLibrary {...props()} />);
+    const crypt = await screen.findByRole('article', { name: 'Crypt' });
+    fireEvent.click(within(crypt).getByRole('button', { name: 'Rename and tags' }));
+    fireEvent.change(screen.getByLabelText('Project title'), { target: { value: 'Deep Crypt' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save name and tags' }));
+    await screen.findByRole('button', { name: 'Saved' });
+    const refresh = screen.getByRole('button', { name: 'Refresh library' });
+    refresh.focus();
+    await waitFor(() => expect(screen.queryByLabelText('Project title')).not.toBeInTheDocument(), { timeout: 2500 });
+    expect(refresh).toHaveFocus();
+  });
   it('keeps a failed thumbnail visible without blocking open', async () => {
     vi.mocked(renderMapToCanvas).mockImplementation(() => { throw new Error('Canvas unavailable'); });
     render(<ProjectLibrary {...props()} />);

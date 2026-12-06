@@ -288,6 +288,8 @@ One primary action per screen. Everything else is a quieter raised or outlined c
 
 The focus ring uses `focus` and is never removed.
 
+Settings that take effect the moment they are flipped use the lamp switch: a pill track and round knob (`accent` when on) with the word On or Off beside it. Lists you tick, and options that wait for an Apply or a main action, stay checkboxes. Tab rows use the filled chip: the row on `surface-base`, the current tab `surface-active` with a 2px `accent` ring.
+
 The full rules for choosing, shaping, wording and placing controls are in GUI Joe's `controls.md`.
 
 - Primary button: filled `action-primary`, label in `action-ink`, 7px corners, 44px tall or more.
@@ -344,7 +346,7 @@ These are decisions, not accidents. A design tool reading this file should not r
 
 ## Open items
 
-- Toggle switch and tabs are being designed in GUI Joe for this app.
+- None right now.
 
 ## Source
 

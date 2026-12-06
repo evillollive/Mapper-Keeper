@@ -449,12 +449,15 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
           <span className="tool-icon" aria-hidden="true">🎨</span>
           <span className="tool-name">Preserve</span>
           <input
+            role="switch"
+            className="toggle"
             type="checkbox"
             checked={preserveOnThemeSwitch}
             onChange={onTogglePreserveOnThemeSwitch}
             aria-label="Preserve existing tiles when switching themes"
             style={{ margin: 0 }}
           />
+          <span className="toggle-word" aria-hidden="true">{preserveOnThemeSwitch ? 'On' : 'Off'}</span>
         </label>
       </div>}
 
@@ -526,6 +529,8 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
           <span className="tool-icon" aria-hidden="true">📜</span>
           <span className="tool-name">Enable</span>
           <input
+            role="switch"
+            className="toggle"
             type="checkbox"
             checked={paperTexture?.enabled ?? false}
             onChange={() => {
@@ -538,6 +543,7 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
             aria-label="Enable paper texture"
             style={{ margin: 0 }}
           />
+          <span className="toggle-word" aria-hidden="true">{paperTexture?.enabled ? 'On' : 'Off'}</span>
         </label>
         {paperTexture?.enabled && (
           <>
@@ -636,6 +642,8 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
           <span className="tool-icon" aria-hidden="true">🌊</span>
           <span className="tool-name">Enable</span>
           <input
+            role="switch"
+            className="toggle"
             type="checkbox"
             checked={edgeBlend?.enabled ?? false}
             onChange={() => {
@@ -648,6 +656,7 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
             aria-label="Enable edge blending"
             style={{ margin: 0 }}
           />
+          <span className="toggle-word" aria-hidden="true">{edgeBlend?.enabled ? 'On' : 'Off'}</span>
         </label>
         {edgeBlend?.enabled && (
           <>
@@ -708,6 +717,8 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
           <span className="tool-icon" aria-hidden="true">✍️</span>
           <span className="tool-name">Enable</span>
           <input
+            role="switch"
+            className="toggle"
             type="checkbox"
             checked={handDrawn?.enabled ?? false}
             onChange={() => {
@@ -720,6 +731,7 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
             aria-label="Enable hand-drawn mode"
             style={{ margin: 0 }}
           />
+          <span className="toggle-word" aria-hidden="true">{handDrawn?.enabled ? 'On' : 'Off'}</span>
         </label>
         {handDrawn?.enabled && (
           <>
@@ -794,6 +806,8 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
           <span className="tool-icon" aria-hidden="true">🔆</span>
           <span className="tool-name">Enable</span>
           <input
+            role="switch"
+            className="toggle"
             type="checkbox"
             checked={lightingAtmosphere?.enabled ?? false}
             onChange={() => {
@@ -806,6 +820,7 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
             aria-label="Enable lighting & atmosphere"
             style={{ margin: 0 }}
           />
+          <span className="toggle-word" aria-hidden="true">{lightingAtmosphere?.enabled ? 'On' : 'Off'}</span>
         </label>
         {lightingAtmosphere?.enabled && (
           <>

@@ -71,12 +71,15 @@ const PlayerToolbar: React.FC<PlayerToolbarProps> = ({
           <span className="tool-icon" aria-hidden="true">🌫</span>
           <span className="tool-name">Enabled</span>
           <input
+            role="switch"
+            className="toggle"
             type="checkbox"
             checked={fogEnabled}
             onChange={onToggleFogEnabled}
             aria-label="Enable fog-of-war"
             style={{ margin: 0 }}
           />
+          <span className="toggle-word" aria-hidden="true">{fogEnabled ? 'On' : 'Off'}</span>
         </label>
         {fogEnabled && (
           <>
@@ -137,12 +140,15 @@ const PlayerToolbar: React.FC<PlayerToolbarProps> = ({
               <span className="tool-icon" aria-hidden="true">👁</span>
               <span className="tool-name">Dynamic</span>
               <input
+            role="switch"
+            className="toggle"
                 type="checkbox"
                 checked={dynamicFogEnabled}
                 onChange={onToggleDynamicFog}
                 aria-label="Enable dynamic fog of war"
                 style={{ margin: 0 }}
               />
+          <span className="toggle-word" aria-hidden="true">{dynamicFogEnabled ? 'On' : 'Off'}</span>
             </label>
             {dynamicFogEnabled && (
               <button
