@@ -5,6 +5,7 @@ import { decodeProject } from '../utils/projectSchema';
 import { downloadRecoveryData } from '../utils/storage';
 import { exportProjectJSON, importProjectJSON } from '../utils/export';
 import { renderMapToCanvas } from '../utils/renderMap';
+import StatefulButton, { type ButtonState } from './StatefulButton';
 import './ProjectLibrary.css';
 import OfflineStatus from './OfflineStatus';
 import Icon from './Icon';
@@ -15,6 +16,9 @@ import { CREATOR_PACKAGE_LIMITS } from '../utils/creatorProject';
 import { compareCreatorPackageOrigins, readCreatorPackageOrigin,
   type CreatorPackageOrigin, type CreatorPackageComparison as PackageComparison } from '../utils/creatorPackageOrigin';
 import CreatorPackageComparison from './CreatorPackageComparison';
+
+// Long enough to read "Saved" before the form closes.
+const SAVED_HOLD_MS = 1000;
 
 const CreatorShareDialog = lazy(() => import('./CreatorShareDialog'));
 const CreatorPreviewImages = lazy(() => import('./CreatorShareDialog').then(module => ({ default: module.CreatorPreviewImages })));
@@ -126,11 +130,31 @@ export default function ProjectLibrary({ projectId, disabled, onOpen, onCreate, 
   // A save or recovery problem always shows Your maps, where its controls live.
   const mode = saveNeedsAttention ? 'library' : chosenMode;
   useEffect(() => { if (mode === 'library') entryHeading.current?.focus({ preventScroll: true }); }, [mode]);
-  const run = async (action: () => Promise<void>) => {
+  const run = async (action: () => Promise<void>): Promise<boolean> => {
     setBusy(true); setError('');
-    try { await action(); }
-    catch (error) { setError(error instanceof Error ? error.message : 'The library action failed. Your source is retained.'); }
+    try { await action(); return true; }
+    catch (error) { setError(error instanceof Error ? error.message : 'The library action failed. Your source is retained.'); return false; }
     finally { setBusy(false); }
+  };
+  // "Save name and tags" shows Saving, then Saved with a check, then the form closes.
+  const [saveState, setSaveState] = useState<ButtonState>('idle');
+  const saveTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(saveTimer.current), []);
+  const saveDetails = async (item: ProjectSummary, change: LibraryChange) => {
+    if (saveState !== 'idle') return;
+    setSaveState('loading');
+    const saved = await run(async () => {
+      await changeLibraryProject(item, change);
+      await refresh();
+      if (item.id === projectId) await onChangedActive(item.id);
+    });
+    if (!saved) { setSaveState('idle'); return; }
+    setSaveState('success');
+    saveTimer.current = window.setTimeout(() => {
+      setSaveState('idle');
+      setEdit(current => current?.id === item.id ? null : current);
+      heading.current?.focus();
+    }, SAVED_HOLD_MS);
   };
   const change = (item: ProjectSummary, change: LibraryChange) => run(async () => {
     await changeLibraryProject(item, change);
@@ -306,10 +330,12 @@ export default function ProjectLibrary({ projectId, disabled, onOpen, onCreate, 
             if (window.confirm(`Permanently delete "${item.name}" and its previous save and all recovery checkpoints? This cannot be undone. Export a backup first. Legacy migration originals, if any, are retained separately.`)) void change(item, { delete: true });
           }}>Delete permanently</button>}
         </div></details>}
-        {edit?.id === item.id && <form onSubmit={event => { event.preventDefault(); void change(item, { name, tags: tags.split(',') }); }}>
+        {edit?.id === item.id && <form onSubmit={event => { event.preventDefault(); void saveDetails(item, { name, tags: tags.split(',') }); }}>
           <label>Project title<input value={name} onChange={event => setName(event.target.value)} required /></label>
           <label>Tags, separated by commas<input value={tags} onChange={event => setTags(event.target.value)} /></label>
-          <button disabled={locked || !name.trim()}>Save name and tags</button><button type="button" onClick={() => setEdit(null)}>Cancel changes</button>
+          <StatefulButton state={saveState} disabled={(locked && saveState !== 'loading') || !name.trim()}
+            idle="Save name and tags" loading="Saving" success="Saved" />
+          <button type="button" disabled={saveState !== 'idle'} onClick={() => setEdit(null)}>Cancel changes</button>
         </form>}
       </div>
     </article>)}</div>
