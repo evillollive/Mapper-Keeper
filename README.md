@@ -78,7 +78,7 @@ npm run lint      # run ESLint
 npm test          # run the unit tests once
 ```
 
-Pull requests run the unit tests plus browser tests in Chromium, Firefox, and WebKit, and the app deploys only after those pass. The [development guide](docs/DEVELOPMENT.md) covers project structure and tests.
+Pull requests run the unit tests plus browser tests in Chromium and WebKit, and the app deploys only after those pass. Firefox runs locally before every push. The [development guide](docs/DEVELOPMENT.md) covers project structure and tests.
 
 ## Documentation
 
