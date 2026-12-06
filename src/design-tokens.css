@@ -60,14 +60,10 @@
   /* Motion, from GUI Joe. Only position, scale and opacity move, and reduced motion always wins. */
   --duration-press: 80ms;
   --duration-hover: 150ms;
-  --duration-settle: 450ms;
+  --duration-label: 120ms;
+  --duration-spin: 800ms;
   --ease-standard: ease;
   --ease-press: ease-out;
-  --ease-spring: linear(0, 0.069, 0.234, 0.443, 0.653, 0.838, 0.981, 1.079, 1.133, 1.153, 1.146, 1.122, 1.091, 1.059, 1.029, 1.006, 0.99, 0.981, 0.977, 0.977, 0.981, 0.985, 1);
-  --ease-release: var(--ease-press);
-}
-@supports (transition-timing-function: linear(0, 1)) {
-  :root { --ease-release: var(--ease-spring); }
 }
 
 /* Set for two frames while the theme changes, so every color switches at once (src/utils/theme.ts). */

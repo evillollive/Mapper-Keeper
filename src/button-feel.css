@@ -1,9 +1,9 @@
-/* GUI Joe's "Set down" feel for Mapper Keeper: a button lifts a little on hover, dips when pressed and comes
-   back with a small bounce, like setting a token on the table. It is for pages only (Welcome and Your maps),
-   on their main actions. The editor's tool buttons stay still. */
+/* GUI Joe's "Set down" feel for Mapper Keeper: a button lifts a little on hover and dips when pressed. It
+   comes straight back up with no bounce (Boss, Dec 5, 2026: the bounce stays in GUI Joe, not in this app).
+   It is for pages only (Welcome and Your maps), on their main actions. The editor's tool buttons stay still. */
 .welcome-actions button,
 .project-library .library-primary {
-  transition: transform var(--duration-settle) var(--ease-release), background-color var(--duration-hover) var(--ease-standard),
+  transition: transform var(--duration-hover) var(--ease-press), background-color var(--duration-hover) var(--ease-standard),
     border-color var(--duration-hover) var(--ease-standard);
 }
 .welcome-actions button:hover:not(:disabled),
@@ -19,4 +19,25 @@
   .project-library .library-primary { transition: none; }
   .welcome-actions button:hover:not(:disabled), .welcome-actions button:active:not(:disabled),
   .project-library .library-primary:hover:not(:disabled), .project-library .library-primary:active:not(:disabled) { transform: none; }
+}
+
+/* Button states (GUI Joe): idle, loading and success, on the Export button and "Save name and tags".
+   Loading shows a spinner and its word; success shows a check and its word. The words always change, so
+   motion is never the only signal. */
+.stateful-button { display: inline-grid; place-items: center; }
+.stateful-label { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  opacity: 0; visibility: hidden; transition: opacity var(--duration-label) var(--ease-standard), visibility var(--duration-label); }
+.stateful-button[data-state="idle"] .stateful-label--idle,
+.stateful-button[data-state="loading"] .stateful-label--loading,
+.stateful-button[data-state="success"] .stateful-label--success { opacity: 1; visibility: visible; }
+.stateful-button[data-state="loading"]:disabled { opacity: 1; cursor: progress; }
+.stateful-spinner { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; animation: stateful-spin var(--duration-spin) linear infinite; }
+.stateful-check { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.stateful-button[data-state="success"] .stateful-check { animation: stateful-check-in var(--duration-hover) var(--ease-press); }
+@keyframes stateful-spin { to { transform: rotate(360deg); } }
+@keyframes stateful-check-in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .stateful-label, .stateful-check { transition: none; animation: none; }
+  .stateful-spinner { display: none; }
 }

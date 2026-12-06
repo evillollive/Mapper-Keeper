@@ -9,6 +9,7 @@ import { loadExportAssets } from '../utils/exportAssets';
 import ExportPreview from './ExportPreview';
 import Icon, { type IconName } from './Icon';
 import FirstUseIllustration from './FirstUseIllustration';
+import StatefulButton, { SUCCESS_HOLD_MS, type ButtonState } from './StatefulButton';
 import './ExportDialog.css';
 const CreatorShareDialog = lazy(() => import('./CreatorShareDialog'));
 
@@ -54,6 +55,8 @@ export default function ExportDialog({ map, project, themeId, printMode,
   const [progress, setProgress] = useState<{ completed: number; total: number } | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [message, setMessage] = useState('');
+  const [primaryState, setPrimaryState] = useState<ButtonState>('idle');
+  const successTimer = useRef<number | undefined>(undefined);
   const [error, setError] = useState('');
   const [creatorSharing, setCreatorSharing] = useState(false);
   const controller = useRef<AbortController | null>(null);
@@ -80,7 +83,12 @@ export default function ExportDialog({ map, project, themeId, printMode,
     setCancelling(true);
   };
   const close = () => { controller.current?.abort(); onClose(); };
-  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => () => { controller.current?.abort(); window.clearTimeout(successTimer.current); }, []);
+  const showSuccess = () => {
+    setPrimaryState('success');
+    window.clearTimeout(successTimer.current);
+    successTimer.current = window.setTimeout(() => setPrimaryState('idle'), SUCCESS_HOLD_MS);
+  };
 
   async function download(allPages: boolean) {
     if (controller.current) return;
@@ -90,6 +98,9 @@ export default function ExportDialog({ map, project, themeId, printMode,
     setMessage('');
     setCancelling(false);
     setProgress({ completed: 0, total: 1 });
+    window.clearTimeout(successTimer.current);
+    setPrimaryState(allPages ? 'idle' : 'loading');
+    let succeeded = false;
     try {
       if (isBackup) {
         if (!project) throw new Error('The full project is unavailable. Open this dialog from the project editor.');
@@ -108,6 +119,7 @@ export default function ExportDialog({ map, project, themeId, printMode,
           onProgress: (completed, total) => setProgress({ completed, total }) });
       }
       setMessage('Download requested. Your project is unchanged. Check your browser downloads.');
+      succeeded = true;
     } catch (error) {
       if (job.signal.aborted) setMessage('Export cancelled. Completed downloads are kept; your project is unchanged.');
       else setError(error instanceof Error ? error.message : 'Export failed. Your project is unchanged.');
@@ -115,6 +127,8 @@ export default function ExportDialog({ map, project, themeId, printMode,
       controller.current = null;
       setProgress(null);
       setCancelling(false);
+      if (succeeded && !allPages) showSuccess();
+      else setPrimaryState('idle');
     }
   }
 
@@ -225,10 +239,11 @@ export default function ExportDialog({ map, project, themeId, printMode,
           <button type="button" disabled={cancelling} onClick={requestCancellation}>
             {cancelling ? 'Cancellation requested' : 'Cancel export'}</button></>
           : <><button type="button" onClick={close}>Cancel</button>
-            {isPrint && plan && plan.pages > 1 && <button type="button" onClick={() => void download(true)}>Download all {plan.pages} pages</button>}
-            <button type="button" className="export-primary" disabled={isBackup ? !project : !plan} onClick={() => void download(false)}>
-              {isBackup ? 'Download private backup' : isPrint ? `Download page ${selectedPage + 1}` : `Export ${outputFormat.toUpperCase()}`}
-            </button></>}
+            {isPrint && plan && plan.pages > 1 && <button type="button" onClick={() => void download(true)}>Download all {plan.pages} pages</button>}</>}
+        {(!busy || primaryState === 'loading') && <StatefulButton type="button" className="export-primary" state={primaryState}
+          disabled={isBackup ? !project : !plan} onClick={() => { if (primaryState === 'idle') void download(false); }}
+          idle={isBackup ? 'Download private backup' : isPrint ? `Download page ${selectedPage + 1}` : `Export ${outputFormat.toUpperCase()}`}
+          loading={isBackup || isPrint ? 'Downloading' : 'Exporting'} success="Downloaded" />}
       </footer>
     </div>
   </div>;
