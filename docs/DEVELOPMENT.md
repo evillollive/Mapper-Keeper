@@ -240,8 +240,10 @@ different IDs, unchanged labels with changed bytes, cancellation and focus
 return. The receipt is created from validated imported files, not accepted
 from an incoming package or inferred from local edits.
 
-CI runs every registered journey plus UX-08 for Chromium, Firefox and WebKit, with
+CI runs every registered journey plus UX-08 for Chromium and WebKit, with
 independent engine jobs, no fail-fast cancellation and fourteen-day artifacts.
+Firefox is not run on GitHub: run the full suite in Firefox locally before
+pushing (`npx playwright test --project firefox`).
 The checked-in workflow now creates the production distribution once in Build
 and test and materializes that canonical artifact in each engine job. Engines
 still install their own test/browser dependencies. Artifact identity and every
