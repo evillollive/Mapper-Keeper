@@ -1,11 +1,17 @@
-:root {
+/* Colors, from GUI Joe's mk-dark and mk-light themes. Dark is the default. The <html> element carries
+   data-theme when a person picks a theme (see src/utils/theme.ts). Two things stay dark in both themes on
+   purpose: the area around the map (surface-canvas), because maps are art made for a dark surround, and the
+   Welcome page (.theme-dark), whose fog and pointer light were designed for dark. Text on the map surround
+   uses text-on-canvas, which is the same light color in both themes. */
+:root, [data-theme="mk-dark"], .theme-dark {
   color-scheme: dark;
-  --font-ui: 'Nunito Sans', system-ui, sans-serif;
   --surface-base: #100d19;
   --surface-panel: #1e1930;
   --surface-raised: #272344;
   --surface-active: #34294f;
   --surface-canvas: #09070d;
+  --text-on-canvas: #c4bdd7;
+  --surface-error: #42232c;
   --text-primary: #f6f3ff;
   --text-secondary: #c4bdd7;
   --accent: #b9a0ff;
@@ -14,7 +20,31 @@
   --border: #817696;
   --focus: #8dbbff;
   --danger: #ffadad;
-  --surface-error: #42232c;
+  --status-warning: #fcd34d;
+  --status-approved: #34d399;
+}
+[data-theme="mk-light"] {
+  color-scheme: light;
+  --surface-base: #f7f5fb;
+  --surface-panel: #ffffff;
+  --surface-raised: #efebf7;
+  --surface-active: #e3dcf2;
+  --surface-canvas: #09070d;
+  --text-on-canvas: #c4bdd7;
+  --surface-error: #fbe4e6;
+  --text-primary: #1e1930;
+  --text-secondary: #4f4766;
+  --accent: #6248b8;
+  --action-primary: #d9652f;
+  --action-ink: #201018;
+  --border: #857a9a;
+  --focus: #2f6fd6;
+  --danger: #b3261e;
+  --status-warning: #92400e;
+  --status-approved: #047857;
+}
+:root {
+  --font-ui: 'Nunito Sans', system-ui, sans-serif;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -39,3 +69,6 @@
 @supports (transition-timing-function: linear(0, 1)) {
   :root { --ease-release: var(--ease-spring); }
 }
+
+/* Set for two frames while the theme changes, so every color switches at once (src/utils/theme.ts). */
+.theme-switching, .theme-switching * { transition: none !important; }

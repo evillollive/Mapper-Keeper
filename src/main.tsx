@@ -3,6 +3,12 @@ import { createRoot } from 'react-dom/client'
 import './fonts.css'
 import './index.css'
 import WorkspaceRouter from './WorkspaceRouter'
+import { applyInterfaceTheme, loadInterfaceTheme, resolveInterfaceTheme, watchDeviceTheme } from './utils/theme'
+
+// index.html already set the colors before first paint. Follow the device
+// when it switches between light and dark, for people on Match device.
+applyInterfaceTheme(resolveInterfaceTheme(loadInterfaceTheme()))
+watchDeviceTheme(prefersLight => applyInterfaceTheme(resolveInterfaceTheme(loadInterfaceTheme(), prefersLight)))
 
 // Map labels are drawn on canvas, which cannot swap fonts after drawing. Load
 // both weights first; the files are bundled and precached, so this is quick.

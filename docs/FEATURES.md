@@ -66,6 +66,7 @@ If you want the full tour in one place, this is it. Mapper Keeper starts fast, t
 - **Line-of-Sight / FOV** - click any cell to visualize which cells are visible from that point, with walls blocking the view; click the same cell again to clear (`O` shortcut)
 - **Export / Import** - one intent-first dialog for private project backups, player-safe PNG/SVG images, bounded print pages and grid-aligned images for other tools
 - **Interface text size** - Project menu > Project settings offers 75%, 100%, 125%, 150% and 200%; this changes controls, not geometry, export resolution or native browser zoom
+- **Interface colors** - Project menu > Project settings offers Match device, Dark and Light. Dark is the default, the choice is saved on this device, and Match device follows the device as it switches. The area around the map and the Welcome page stay dark in both
 - **Preserve-tiles toggle** - when enabled (toolbar **🎨 Preserve**), switching themes keeps already-painted tiles in their original style so you can mix terrain styles from multiple themes on a single map
 - **Art style presets** - 5 built-in visual presets (Classic, Hand-Drawn, Painted, Minimal, Print) that configure all four art layers in one click; tweak individual layers to create a Custom style (see [Art System](#art-system) below)
 - **Paper texture** - procedural background texture with 5 patterns (parchment, linen, canvas, watercolor, marble), per-theme tints, adjustable opacity/grain/vignette

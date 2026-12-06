@@ -40,7 +40,7 @@
 /* GUI Joe controls guide: the safe choice first and the action last, the same width. */
 .export-footer:not(:has(> p)) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; width: max-content; max-width: 100%; margin-left: auto; border-top: 0; padding-top: 0; }
 .export-dialog .export-primary { background: var(--action-primary); color: var(--action-ink); border-color: var(--action-primary); }
-.export-dialog .export-primary:hover:not(:disabled) { background: #ffb593; }
+.export-dialog .export-primary:hover:not(:disabled) { background: var(--action-primary); filter: brightness(1.08); }
 @media (max-width: 760px) { .export-intents { grid-template-columns: repeat(2, minmax(0, 1fr)); } .export-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .export-intents, .export-fields { grid-template-columns: minmax(0, 1fr); } .export-heading { gap: 10px; } .export-footer { align-items: stretch; flex-direction: column; }
   .export-footer:not(:has(> p)) { grid-auto-flow: row; width: 100%; } .export-footer .export-primary { order: -1; } }
