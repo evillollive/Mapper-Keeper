@@ -3,13 +3,13 @@
 .creator-dialog * { box-sizing: border-box; }
 .creator-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
 .creator-heading h2 { font-size: clamp(24px, 4vw, 36px); margin: 4px 0; letter-spacing: -.025em; }
-.creator-eyebrow { font-size: 12px; letter-spacing: .12em; color: #d1b6ff; font-weight: 700; }
-.creator-warning { border-left: 4px solid var(--action-primary); padding: 12px 16px; background: #302338; }
+.creator-eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--accent); font-weight: 700; }
+.creator-warning { border-left: 4px solid var(--action-primary); padding: 12px 16px; background: var(--surface-raised); }
 .creator-dialog button, .creator-dialog input, .creator-dialog select, .creator-dialog textarea, .creator-dialog summary { font: inherit; color: inherit; border: 1px solid var(--border); border-radius: 6px; min-height: 44px; padding: 8px 12px; background: var(--surface-raised); }
 .creator-dialog button, .creator-dialog summary { cursor: pointer; }
 .creator-dialog button:hover:not(:disabled), .creator-dialog summary:hover { background: var(--surface-active); }
 .creator-dialog .creator-primary { color: var(--action-ink); background: var(--action-primary); border-color: var(--action-primary); font-weight: 700; }
-.creator-dialog .creator-primary:hover:not(:disabled) { background: #ffb593; }
+.creator-dialog .creator-primary:hover:not(:disabled) { background: var(--action-primary); filter: brightness(1.08); }
 .creator-dialog :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .creator-dialog button:disabled, .creator-dialog fieldset:disabled { opacity: .65; }
 .creator-dialog label { display: grid; gap: 5px; margin: 12px 0; }
@@ -20,14 +20,14 @@
 .creator-dialog .creator-check input { width: 22px; height: 22px; min-height: 22px; flex: 0 0 22px; margin-top: 3px; accent-color: var(--action-primary); }
 .creator-dialog fieldset { border: 0; padding: 0; min-width: 0; margin: 18px 0; }
 .creator-dialog legend { font-weight: 700; padding: 8px 0; }
-.creator-dialog .creator-level, .creator-dialog .creator-credit { border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; background: #161322; }
+.creator-dialog .creator-level, .creator-dialog .creator-credit { border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; background: var(--surface-base); }
 .creator-two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
 .creator-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
 .creator-dialog details { margin: 12px 0; }
 .creator-dialog pre, .creator-dialog code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
 .creator-dialog pre { max-height: 300px; overflow: auto; border: 1px solid var(--border); padding: 12px; }
 .creator-dialog li { overflow-wrap: anywhere; margin: 8px 0; }
-.creator-error { background: var(--surface-error); color: #ffb9b9; border: 1px solid var(--danger); padding: 12px; border-radius: 6px; }
+.creator-error { background: var(--surface-error); color: var(--danger); border: 1px solid var(--danger); padding: 12px; border-radius: 6px; }
 .creator-message { padding: 12px; border: 1px solid var(--focus); overflow-wrap: anywhere; }
 .creator-previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin: 18px 0; }
 .creator-previews figure { margin: 0; background: var(--surface-base); padding: 12px; border: 1px solid var(--border); border-radius: 8px; }

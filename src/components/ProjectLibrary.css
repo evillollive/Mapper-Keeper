@@ -43,7 +43,7 @@
 .library-continue span { color: var(--text-secondary); overflow-wrap: anywhere; }
 .library-masthead .library-continue { width: auto; max-width: 300px; letter-spacing: normal; }
 .project-library .library-primary { background: var(--action-primary); color: var(--action-ink); font-weight: 700; border-color: var(--action-primary); }
-.project-library .library-primary:hover:not(:disabled) { background: #ffb593; }
+.project-library .library-primary:hover:not(:disabled) { background: var(--action-primary); filter: brightness(1.08); }
 .library-file { position: relative; overflow: hidden; display: inline-flex; align-items: center; cursor: pointer; }
 .library-file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
 .library-file:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
@@ -55,11 +55,11 @@
 .project-library [aria-pressed="true"] { background: var(--surface-active); border-color: var(--focus); }
 .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 315px), 1fr)); gap: 24px; margin-top: 20px; }
 .library-card { background: var(--library-panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; min-width: 0; }
-.library-thumbnail { height: 210px; background: #09070d; display: grid; place-items: center; padding: 10px; overflow: auto; }
+.library-thumbnail { height: 210px; background: var(--surface-canvas); color: var(--text-on-canvas); display: grid; place-items: center; padding: 10px; overflow: auto; }
 .library-thumbnail img { max-width: 100%; max-height: 190px; object-fit: contain; }
 .library-thumbnail figure { text-align: center; }
 .library-thumbnail figure img { max-height: 155px; }
-.library-thumbnail figcaption { font-size: 12px; color: var(--text-secondary); }
+.library-thumbnail figcaption { font-size: 12px; color: var(--text-on-canvas); }
 .library-thumbnail small { display: block; }
 .library-card-body { padding: 22px; }
 .project-library details { margin-top: 18px; }
@@ -72,7 +72,7 @@
 .library-import button { margin: 12px 12px 0 0; }
 .library-error { background: var(--surface-error); color: var(--danger); padding: 16px; border: 1px solid var(--danger); border-radius: 7px; }
 .project-library .library-danger { color: var(--danger); }
-.library-package-comparison { border-left: 4px solid var(--action-primary); padding: 4px 18px 12px; margin: 20px 0; background: #161322; }
+.library-package-comparison { border-left: 4px solid var(--action-primary); padding: 4px 18px 12px; margin: 20px 0; background: var(--surface-base); }
 /* Keep the focused heading fully inside the scrollport when its position is fractional. */
 .library-package-comparison h3 { scroll-margin-block: 4px; }
 .library-package-comparison dl { display: grid; grid-template-columns: minmax(120px, auto) 1fr; gap: 8px 18px; }
@@ -80,7 +80,7 @@
 .library-package-comparison dd { margin: 0; overflow-wrap: anywhere; }
 .library-package-comparison li { margin: 10px 0; overflow-wrap: anywhere; }
 .library-package-comparison li span { display: block; color: var(--library-muted); }
-.library-package-warning { color: #ffd0b5; }
+.library-package-warning { color: var(--status-warning); }
 .library-entry { display: flex; flex-direction: column; }
 .library-save-attention { order: -1; margin-top: 18px; }
 .library-save { margin-top: 24px; }

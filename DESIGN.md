@@ -144,6 +144,8 @@ Every color has a dark and a light value under the same name. Dark is the defaul
 
 Status always shows a word, never color alone.
 
+In the app, people choose Match device, Dark or Light in Project settings, and it starts on Dark. Two places stay dark in both themes on purpose: the area around the map, which uses the dark `surface-canvas` value because maps are art made for a dark surround, and the Welcome page, whose fog and pointer light were designed for dark. Text on the map surround uses the app's `text-on-canvas` color (#c4bdd7), the same in both themes.
+
 | Token | Dark | Light | Used for |
 |---|---|---|---|
 | `surface-base` | #100d19 | #f7f5fb | Page background behind everything. |
@@ -341,7 +343,6 @@ These are decisions, not accidents. A design tool reading this file should not r
 ## Open items
 
 - Loading and success button states exist in GUI Joe but are in no app screen yet.
-- The light theme exists in GUI Joe but is not in the app yet.
 
 ## Source
 

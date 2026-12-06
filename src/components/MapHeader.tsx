@@ -10,6 +10,7 @@ import ShellDialog from './ShellDialog';
 import OfflineStatus from './OfflineStatus';
 import type { SaveState } from '../utils/saveCoordinator';
 import { SAVE_PHASE_ICONS } from '../utils/saveStatus';
+import type { InterfaceThemeChoice } from '../utils/theme';
 
 interface MapHeaderProps {
   map: DungeonMap;
@@ -23,6 +24,9 @@ interface MapHeaderProps {
   uiScale: number;
   uiScaleOptions: readonly number[];
   onSetUIScale: (scale: number) => void;
+  interfaceTheme: InterfaceThemeChoice;
+  interfaceThemeOptions: readonly { value: InterfaceThemeChoice; label: string }[];
+  onSetInterfaceTheme: (choice: InterfaceThemeChoice) => void;
   viewMode: 'gm' | 'player';
   saveLabel: string;
   savePhase: SaveState['phase'];
@@ -121,6 +125,11 @@ const MapHeader = forwardRef<MapHeaderHandle, MapHeaderProps>((props, ref) => {
             <option key={scale} value={scale}>{Math.round(scale * 100)}%</option>)}
         </select></label>
         <p>Text size changes controls, not geometry or export resolution. Rail and Tabs now use one shared navigation.</p>
+        <label>Interface colors<select aria-label="Interface colors" value={props.interfaceTheme}
+          onChange={event => props.onSetInterfaceTheme(event.target.value as InterfaceThemeChoice)}>
+          {props.interfaceThemeOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+        </select></label>
+        <p>Changes the controls and panels on this device. The map keeps its own theme.</p>
         <ActionButton id="file.clear" />
       </div>
     </ShellDialog>}

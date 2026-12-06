@@ -8,6 +8,7 @@ import { downloadRecoveryData } from '../../utils/storage';
 import { projectRecoveryRecords } from '../../utils/projectRepository';
 import { exportProjectJSON } from '../../utils/export';
 import { EditorFixture } from '../../test/editorActionFixture';
+import { INTERFACE_THEME_OPTIONS } from '../../utils/theme';
 
 vi.mock('../../utils/storage', () => ({
   downloadRecoveryData: vi.fn(),
@@ -31,6 +32,7 @@ describe('save trust controls', () => {
       onUndo: noop, onRedo: noop, canUndo: false, canRedo: false,
       printMode: false, onTogglePrintMode: noop, uiScale: 1,
       uiScaleOptions: [1], onSetUIScale: noop, getCanvas: () => null,
+      interfaceTheme: 'dark' as const, interfaceThemeOptions: INTERFACE_THEME_OPTIONS, onSetInterfaceTheme: noop,
       viewMode: 'gm' as const, onToggleViewMode: noop, onShowShortcuts: noop,
       onOpenExportDialog: noop, onOpenGenerateHub: noop,
       settingsOpen: true, onCloseSettings: noop, exportOpen: false, onCloseExport: noop,
@@ -44,6 +46,23 @@ describe('save trust controls', () => {
     expect(noop).toHaveBeenCalledWith(48, 37);
     rerender(<MapHeader {...props} map={{ ...map, meta: { ...map.meta, height: 40 } }} />);
     expect(screen.getByRole('combobox', { name: 'Map height in tiles' })).toHaveValue('40');
+  });
+
+  it('offers Match device, Dark and Light interface colors next to text size', () => {
+    const project = createDefaultProject();
+    const onSetInterfaceTheme = vi.fn();
+    const noop = vi.fn();
+    render(<MapHeader map={project.levels[0]} project={project} onSetName={noop} onSetProjectName={noop}
+      onResize={noop} onSetTileSize={noop} onNew={noop} onLoadProject={noop}
+      uiScale={1} uiScaleOptions={[1]} onSetUIScale={noop}
+      interfaceTheme="dark" interfaceThemeOptions={INTERFACE_THEME_OPTIONS} onSetInterfaceTheme={onSetInterfaceTheme}
+      viewMode="gm" saveLabel="Saved on this device" savePhase="saved" settingsOpen onCloseSettings={noop} />,
+    { wrapper: EditorFixture });
+    const select = screen.getByRole('combobox', { name: 'Interface colors' });
+    expect(select).toHaveValue('dark');
+    expect([...select.querySelectorAll('option')].map(option => option.textContent)).toEqual(['Match device', 'Dark', 'Light']);
+    fireEvent.change(select, { target: { value: 'light' } });
+    expect(onSetInterfaceTheme).toHaveBeenCalledWith('light');
   });
 
   it('keeps in-memory backup and retry available after saving fails', () => {

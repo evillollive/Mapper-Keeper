@@ -18,6 +18,7 @@ import ShortcutsHelp from './components/ShortcutsHelp';
 import ExportDialog, { type ExportChoice } from './components/ExportDialog';
 import { registerUpdateGuard } from './utils/appUpdate';
 import { preferenceKey, readPreference } from './utils/preferenceKeys';
+import { applyInterfaceTheme, INTERFACE_THEME_OPTIONS, loadInterfaceTheme, resolveInterfaceTheme, saveInterfaceTheme, type InterfaceThemeChoice } from './utils/theme';
 import SceneTemplateDialog from './components/SceneTemplateDialog';
 import SelectionInspector from './components/SelectionInspector';
 import EditingObjects from './components/EditingObjects';
@@ -260,6 +261,7 @@ function App() {
   const playerProjection = useMemo(() => showPlayerPreview ? projectForAudience(map, customThemes, customStamps) : null,
     [showPlayerPreview, map, customThemes, customStamps]);
   const [uiScale, setUIScale] = useState<number>(loadInitialUIScale);
+  const [interfaceTheme, setInterfaceTheme] = useState<InterfaceThemeChoice>(() => loadInterfaceTheme());
   const [activePanel, setActivePanel] = useState<EditorPanel>(() => {
     const requested = new URL(window.location.href).searchParams.get('panel');
     return EDITOR_PANELS.find(panel => panel === requested) ?? 'build';
@@ -748,6 +750,13 @@ function App() {
     }
   }, [uiScale]);
 
+  // Interface colors: save the choice on this device and apply it now.
+  // src/main.tsx follows the device when the choice is Match device.
+  useEffect(() => {
+    saveInterfaceTheme(interfaceTheme);
+    applyInterfaceTheme(resolveInterfaceTheme(interfaceTheme));
+  }, [interfaceTheme]);
+
   // When a note is selected from the panel, center the map viewport on it.
   const handleSelectNote = useCallback((id: number | null) => {
     setSelectedNoteId(id);
@@ -1098,6 +1107,9 @@ function App() {
         uiScale={uiScale}
         uiScaleOptions={UI_SCALE_OPTIONS}
         onSetUIScale={setUIScale}
+        interfaceTheme={interfaceTheme}
+        interfaceThemeOptions={INTERFACE_THEME_OPTIONS}
+        onSetInterfaceTheme={setInterfaceTheme}
         onSetProjectName={setProjectName}
         settingsOpen={showSettings}
         onCloseSettings={() => setShowSettings(false)}

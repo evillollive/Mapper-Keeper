@@ -64,7 +64,7 @@ export default function WelcomePage({ disabled, onCreate, onShowLibrary, offline
     event.currentTarget.style.setProperty('--fog-x', `${Math.round(event.clientX - box.left)}px`);
     event.currentTarget.style.setProperty('--fog-y', `${Math.round(event.clientY - box.top)}px`);
   };
-  return <main className="welcome" aria-label="Welcome to Mapper Keeper">
+  return <main className="welcome theme-dark" aria-label="Welcome to Mapper Keeper">
     <div className="welcome-inner">
       <header className="welcome-bar">
         <p className="welcome-brand"><img src={`${import.meta.env.BASE_URL}favicon.svg`} width="40" height="40" alt="" />Mapper Keeper</p>

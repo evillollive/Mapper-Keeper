@@ -51,14 +51,14 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #e5e0d3;
+  background: var(--surface-base);
 }
 ::-webkit-scrollbar-thumb {
-  background: #b9b0a0;
+  background: var(--border);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8a3a3a;
+  background: var(--accent);
 }
 
 button {
