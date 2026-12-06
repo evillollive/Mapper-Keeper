@@ -288,6 +288,8 @@ One primary action per screen. Everything else is a quieter raised or outlined c
 
 The focus ring uses `focus` and is never removed.
 
+Settings that take effect the moment they are flipped use the lamp switch: a pill track and round knob (`accent` when on) with the word On or Off beside it. Lists you tick, and options that wait for an Apply or a main action, stay checkboxes. Tab rows use the filled chip: the row on `surface-base`, the current tab `surface-active` with a 2px `accent` ring.
+
 The full rules for choosing, shaping, wording and placing controls are in GUI Joe's `controls.md`.
 
 - Primary button: filled `action-primary`, label in `action-ink`, 7px corners, 44px tall or more.
@@ -300,7 +302,9 @@ Motion is small and has a job: it shows that a press landed, that something is l
 
 Only position, scale and opacity move, never layout. With reduced motion turned on nothing moves, and words and colors still change. Motion is never the only signal: a loading or success state always changes its word too.
 
-Mapper Keeper's buttons use the "Set down" feel: they lift a little on hover, dip when pressed (`duration-press`, `ease-press`), and come back with a small bounce (`ease-spring` over `duration-settle`), like setting a token on the table. Browsers that can't play the spring use `ease-press`. The amounts are in the app's `src/button-feel.css` and GUI Joe's `components/bundle.css`.
+Mapper Keeper's buttons use the "Set down" feel: they lift a little on hover and dip when pressed (`duration-press`, `ease-press`), then come straight back up (`duration-hover`, `ease-press`). Mapper Keeper does not use GUI Joe's release bounce (`ease-spring`, `duration-settle`): it was never seen, because those buttons open a dialog or leave the page. The amounts are in the app's `src/button-feel.css`.
+
+Loading and success states are on the Export button and on "Save name and tags" in Your maps: a spinner and "Exporting" or "Saving" while it works, then a check and "Downloaded" or "Saved". The button keeps the width of its longest word.
 
 | Token | Value | Used for |
 |---|---|---|
@@ -342,7 +346,7 @@ These are decisions, not accidents. A design tool reading this file should not r
 
 ## Open items
 
-- Loading and success button states exist in GUI Joe but are in no app screen yet.
+- None right now.
 
 ## Source
 

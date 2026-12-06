@@ -431,11 +431,11 @@ function RunSession({ initial }: { initial: SessionRecord }) {
               if (prior) changeMap(prior, false);
             }}>Undo session map action</button>
             <button disabled={!live} onClick={() => { if (projection) publish(projection); }}>Clear ping</button>
-            <label className="session-check"><input type="checkbox" checked={dynamic} disabled={disabled || !map.fogEnabled} onChange={() => {
+            <label className="session-check session-switch"><input type="checkbox" role="switch" className="toggle" checked={dynamic} disabled={disabled || !map.fogEnabled} onChange={() => {
               changeMap({ ...map, dynamicFogEnabled: !dynamic });
               setNotice(dynamic ? 'Dynamic fog off. Players now see only manually revealed cells.'
                 : 'Dynamic fog on. Party tokens and lights reveal what they can see, and explored areas stay known.');
-            }} />Dynamic fog: party sight reveals the map</label>
+            }} /><span className="toggle-word" aria-hidden="true">{dynamic ? 'On' : 'Off'}</span>Dynamic fog: party sight reveals the map</label>
             {!map.fogEnabled && <p>Fog is off for this level, so there is nothing for sight to reveal.</p>}
             {dynamic && <button disabled={disabled} onClick={() => {
               changeMap({ ...map, explored: map.tiles.map(row => row.map(() => false)) });
