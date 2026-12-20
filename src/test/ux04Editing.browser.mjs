@@ -126,7 +126,7 @@ for (const engine of (process.env.QA_ENGINES ?? 'chromium,firefox,webkit').split
     assert.equal((await currentMap()).tokens.length, 0, 'Cancelling token placement must not create a token');
     await place('token', 12, 12);
     const iconDialog = page.getByRole('dialog');
-    if (await iconDialog.count()) await iconDialog.getByRole('button', { name: 'No Icon', exact: true }).click();
+    if (await iconDialog.count()) await iconDialog.getByRole('button', { name: 'No icon', exact: true }).click();
     await saved();
     const token = (await currentMap()).tokens[0];
     await inspect(`token:${token.id}`);

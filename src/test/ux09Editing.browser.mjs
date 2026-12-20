@@ -103,7 +103,7 @@ async function objectEditing(page, object, { engine }) {
   }
   await place(page, kind);
   if (kind === 'token') {
-    await page.getByRole('dialog').getByRole('button', { name: 'No Icon', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'No icon', exact: true }).click();
   }
   const placed = await currentMap(page);
   assert.equal(placed[layer].length, 1);
@@ -315,7 +315,7 @@ async function gestures(page) {
   await action(page, 'edit.undo').click();
   assert.deepEqual(await currentMap(page), painted);
   await place(page, 'token', 8, 8);
-  await page.getByRole('dialog').getByRole('button', { name: 'No Icon', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'No icon', exact: true }).click();
   const tokenMap = await currentMap(page);
   await closePanel(page);
   await action(page, 'panel.decorate').click();

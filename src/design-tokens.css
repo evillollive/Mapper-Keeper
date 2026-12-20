@@ -20,6 +20,8 @@
   --border: #817696;
   --focus: #8dbbff;
   --danger: #ffadad;
+  --status-draft: #a3a3a3;
+  --status-review: #38bdf8;
   --status-warning: #fcd34d;
   --status-approved: #34d399;
 }
@@ -40,6 +42,8 @@
   --border: #857a9a;
   --focus: #2f6fd6;
   --danger: #b3261e;
+  --status-draft: #595959;
+  --status-review: #075985;
   --status-warning: #92400e;
   --status-approved: #047857;
 }
@@ -53,9 +57,12 @@
   --radius-control: 7px;
   --radius-panel: 12px;
   --shadow-dialog: 0 10px 40px rgba(0, 0, 0, 0.6);
-  --text-small: calc(0.875rem * var(--ui-scale, 1));
-  --text-body: calc(1rem * var(--ui-scale, 1));
-  --text-heading: calc(1.25rem * var(--ui-scale, 1));
+  /* The one text scale, from GUI Joe's Mapper Keeper styles. Four steps, set at the sizes people already saw
+     so nothing shrinks. The interface-scale setting (--ui-scale) multiplies all four. */
+  --text-caption: calc(14px * var(--ui-scale, 1));
+  --text-small: calc(17px * var(--ui-scale, 1));
+  --text-body: calc(20px * var(--ui-scale, 1));
+  --text-heading: calc(24px * var(--ui-scale, 1));
   --target: 44px;
   /* Motion, from GUI Joe. Only position, scale and opacity move, and reduced motion always wins. */
   --duration-press: 80ms;

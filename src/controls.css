@@ -14,7 +14,7 @@
 .editor-shell .tile-btn, .editor-shell .note-select-btn, .editor-shell .note-edit-btn, .editor-shell .note-delete-btn,
 .editor-shell .initiative-select-btn, .editor-shell .initiative-edit-btn, .editor-shell .initiative-reorder-btn,
 .editor-shell .add-note-btn, .editor-shell .initiative-clear-btn, .editor-shell .stamp-category-tab,
-.editor-shell .palette-close { font-size: var(--text-small); }
+.editor-shell .palette-close { font-size: var(--text-caption); }
 
 /* 1. Pressable area, and 2. corners, for the controls that had neither */
 .editor-shell .stamp-category-tabs { gap: var(--space-1); }
@@ -54,7 +54,7 @@
 .project-library button, .project-library summary, .creation-dialog button,
 .offline-status summary, .offline-status button { font-weight: 600; }
 .library-masthead button, .library-masthead summary, .offline-status summary, .offline-status button {
-  font-size: var(--text-small); letter-spacing: normal;
+  font-size: var(--text-caption); letter-spacing: normal;
 }
 /* The summary got larger text, so its padding gives the height back: the editor's header must stay 64px. */
 .offline-status summary { padding-block: var(--space-2); }
@@ -92,7 +92,7 @@ input.toggle:disabled + .toggle-word { color: var(--text-secondary); }
 .generate-hub-tabs { margin: 0 0 var(--space-3); }
 .level-tab, .editor-shell .stamp-category-tab, .stamp-category-tab, .generate-hub-tab {
   min-height: var(--target); padding: 0 var(--space-3); border: 0; margin: 0; border-radius: var(--radius-control);
-  background: transparent; color: var(--text-secondary); font-weight: 600; font-size: var(--text-small);
+  background: transparent; color: var(--text-secondary); font-weight: 600; font-size: var(--text-caption);
   transition: background-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
 }
 .level-tab:hover, .stamp-category-tab:hover, .generate-hub-tab:hover { background: var(--surface-raised); color: var(--text-primary); border-color: transparent; }
