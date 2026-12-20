@@ -178,7 +178,7 @@ const SceneTemplateDialog: React.FC<SceneTemplateDialogProps> = ({
                     onClick={() => onDelete(t.id)}
                     title="Delete this template"
                     aria-label={`Delete template ${t.name}`}
-                    style={{ color: '#dc2626' }}
+                    style={{ color: 'var(--danger)' }}
                   ><Icon name="delete" /></button>
                 </div>
               )}

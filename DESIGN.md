@@ -246,6 +246,8 @@ The six interface sizes are close together on purpose, because map toolbars are 
 | label | 17px | 24px | 600 | Field labels and tabs. |
 | caption | 14px | 20px | 400 | Hints, counts and fine print (was --fs-9 and --fs-10). |
 
+In the code these four sizes are `--text-caption`, `--text-small`, `--text-body` and `--text-heading` in `src/design-tokens.css`. The **Interface text size** setting multiplies all four.
+
 Page styles:
 
 | Role | Size | Line height | Weight | Used for |

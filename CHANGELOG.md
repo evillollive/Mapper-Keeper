@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- The interface now uses one text scale of four sizes, 14, 17, 20 and 24px, instead of eleven. They were set at the sizes people already saw, so nothing gets smaller; text that was 16px is now 17px, and some labels grew by up to a pixel and a half. The **Interface text size** setting still scales all four.
+- The token icon picker uses the app's colors, so it follows the light theme. Its icon names no longer break in the middle of a word, its title reads **Choose token icon**, and **No icon** and **Cancel** are the same width.
+- Warnings use the warning color and errors the error color: the fog-off notice in **Prepare session**, the note in the share dialog and the notices in **Generate** no longer look like errors, and the delete button in **Scene templates** uses the app's error color. The draft and review status colors are now in the app's color names too.
 - Settings that take effect at once are now switches that say **On** or **Off**: paper texture, edge blending, hand-drawn style, lighting, keeping painted tiles on a theme change, fog preview, fog of war and dynamic fog. Options that wait for **Apply** or a main action (the inspector, Export, Generate, sharing) stay checkboxes.
 - The level tabs, stamp categories and Generate tabs share one look: the current tab is a filled chip with an accent ring, at least 44px tall.
 - The Export button and **Save name and tags** in **Your maps** now show their progress on the button: a spinner and **Exporting**, **Downloading** or **Saving** while they work, then a check and **Downloaded** or **Saved**. After a save, the form closes a moment later so the word can be read. The words change too, so nothing depends on motion, and with reduced motion on nothing moves.

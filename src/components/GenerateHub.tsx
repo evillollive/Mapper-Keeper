@@ -588,7 +588,7 @@ const GeneratePanel: React.FC<GeneratePanelProps> = ({
         </div>
       )}
       {error && (
-        <div className="generate-dialog-warning" role="alert">{error}</div>
+        <div className="generate-dialog-error" role="alert">{error}</div>
       )}
 
       <div className="generate-dialog-buttons">

@@ -83,12 +83,13 @@ const IconPickerContents: React.FC<Omit<IconPickerProps, 'open'>> = ({ onSelect,
       <div
         className="icon-picker-dialog"
         style={{
-          background: '#1a1a2e',
-          color: '#e8e8e8',
-          border: '1px solid #2d3561',
-          borderRadius: 8,
+          background: 'var(--surface-panel)',
+          color: 'var(--text-primary)',
+          border: '1px solid var(--border)',
+          borderRadius: 'var(--radius-panel)',
+          boxShadow: 'var(--shadow-dialog)',
           padding: 16,
-          width: 420,
+          width: 520,
           maxWidth: '90vw',
           maxHeight: '80vh',
           display: 'flex',
@@ -96,8 +97,8 @@ const IconPickerContents: React.FC<Omit<IconPickerProps, 'open'>> = ({ onSelect,
           gap: 12,
         }}
       >
-        <div style={{ fontWeight: 'bold', fontSize: '1rem' }}>
-          Choose Token Icon
+        <div style={{ fontWeight: 600, fontSize: 'var(--text-small)' }}>
+          Choose token icon
         </div>
 
         <input
@@ -108,11 +109,11 @@ const IconPickerContents: React.FC<Omit<IconPickerProps, 'open'>> = ({ onSelect,
           aria-label="Search icons"
           style={{
             padding: '6px 10px',
-            borderRadius: 4,
-            border: '1px solid #2d3561',
-            background: '#16213e',
-            color: '#e8e8e8',
-            fontSize: '0.85rem',
+            borderRadius: 'var(--radius-control)',
+            border: '1px solid var(--border)',
+            background: 'var(--surface-raised)',
+            color: 'var(--text-primary)',
+            fontSize: 'var(--text-caption)',
           }}
         />
 
@@ -121,7 +122,7 @@ const IconPickerContents: React.FC<Omit<IconPickerProps, 'open'>> = ({ onSelect,
             type="button"
             className={`tool-btn ${selectedCategory === '' ? 'active' : ''}`}
             onClick={() => setSelectedCategory('')}
-            style={{ padding: '2px 8px', fontSize: '0.7rem', width: 'auto' }}
+            style={{ padding: '2px 8px', fontSize: 'var(--text-caption)', width: 'auto' }}
           >
             All
           </button>
@@ -131,7 +132,7 @@ const IconPickerContents: React.FC<Omit<IconPickerProps, 'open'>> = ({ onSelect,
               type="button"
               className={`tool-btn ${selectedCategory === cat ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat)}
-              style={{ padding: '2px 8px', fontSize: '0.7rem', width: 'auto' }}
+              style={{ padding: '2px 8px', fontSize: 'var(--text-caption)', width: 'auto' }}
             >
               {cat}
             </button>
@@ -139,7 +140,7 @@ const IconPickerContents: React.FC<Omit<IconPickerProps, 'open'>> = ({ onSelect,
         </div>
 
         {selectedCategory === 'Folio tokens' && (
-          <p style={{ margin: 0, fontSize: '0.85rem', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: 'var(--text-caption)', lineHeight: 1.5 }}>
             Twelve Folio troublemakers. Frame for this token: {FOLIO_TOKEN_FRAMES[kind].label}.
             {' '}Frames follow token kind, not ownership.
           </p>
@@ -169,11 +170,11 @@ const IconPickerContents: React.FC<Omit<IconPickerProps, 'open'>> = ({ onSelect,
                 alignItems: 'center',
                 gap: 2,
                 padding: 6,
-                background: '#16213e',
-                border: '1px solid #2d3561',
-                borderRadius: 4,
+                background: 'var(--surface-raised)',
+                border: '1px solid var(--border)',
+                borderRadius: 'var(--radius-control)',
                 cursor: 'pointer',
-                color: '#e8e8e8',
+                color: 'var(--text-primary)',
               }}
             >
               {FOLIO_TOKEN_BY_ID.has(icon.id) ? <FolioTokenIcon token={{ icon: icon.id, kind }} /> : <svg
@@ -184,7 +185,7 @@ const IconPickerContents: React.FC<Omit<IconPickerProps, 'open'>> = ({ onSelect,
               >
                 <path d={icon.path} fill="currentColor" />
               </svg>}
-              <span style={{ fontSize: '0.55rem', lineHeight: 1.1, textAlign: 'center', wordBreak: 'break-word' }}>
+              <span style={{ fontSize: 'var(--text-caption)', lineHeight: 1.15, textAlign: 'center', wordBreak: 'break-word' }}>
                 {icon.name}
               </span>
             </button>
@@ -196,21 +197,21 @@ const IconPickerContents: React.FC<Omit<IconPickerProps, 'open'>> = ({ onSelect,
           )}
         </div>
 
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, width: 'min(100%, 300px)', marginLeft: 'auto' }}>
           <button
             type="button"
             className="tool-btn"
             onClick={() => handleSelect('')}
-            style={{ padding: '4px 12px', width: 'auto' }}
+            style={{ padding: '4px 12px', width: '100%', justifyContent: 'center' }}
             title="Use default letter/emoji instead of a library icon"
           >
-            No Icon
+            No icon
           </button>
           <button
             type="button"
             className="tool-btn"
             onClick={handleCancel}
-            style={{ padding: '4px 12px', width: 'auto' }}
+            style={{ padding: '4px 12px', width: '100%', justifyContent: 'center' }}
           >
             Cancel
           </button>
