@@ -78,7 +78,8 @@ export async function runVisit({ browser, origin, persona, seed, steps = persona
         found.push(...savedMapRules(after.project));
         if (action.check) found.push(...await action.check(before, after, params, h));
         if (persona.session) {
-          if (action.changesMap) h.trail.push({ level: h.level, map: before.record.progress.project.levels[h.level] });
+          const map = before.record.progress.project.levels[h.level];
+          if (typeof action.changesMap === 'function' ? action.changesMap(map) : action.changesMap) h.trail.push({ level: h.level, map });
           found.push(...await runRules(h, after));
         } else if (!action.levels && !action.needsPage && before.project && before.id === after.id) {
           const active = before.project.activeLevelIndex;

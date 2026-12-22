@@ -48,7 +48,8 @@ const cells = p => { const list = []; for (let y = p.y; y <= (p.drag ? p.y2 : p.
 const where = p => p.drag ? `squares ${p.x},${p.y} to ${p.x2},${p.y2}` : `square ${p.x},${p.y}`;
 
 const fogTool = (id, tool, hidden) => ({
-  id, weight: 4, changesMap: true,
+  // With fog off there is nothing to reveal, so the app leaves the map and its Undo alone.
+  id, weight: 4, changesMap: level => hidden || level.fogEnabled,
   pick: (rng, level) => ({ ...area(rng, level), drag: rng.chance(0.4) }), say: p => `${tool} ${where(p)}`,
   run: (h, p, level) => applyAt(h, tool, p, level.meta.width, level.meta.height),
   check: (before, after, p, h) => {

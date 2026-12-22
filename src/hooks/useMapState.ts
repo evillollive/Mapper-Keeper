@@ -234,20 +234,22 @@ export function useMapState() {
   // ── Notes ─────────────────────────────────────────────────────────────
 
   const addNote = useCallback((x: number, y: number) => {
+    // The counter restarts when a level is cleared, and Undo brings the old notes back.
+    const newId = Math.max(nextNoteId, nextIdAfter(map.notes));
     setProject(prev => {
       pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => {
-        const newNote: MapNote = { id: nextNoteId, x, y, label: `Room ${nextNoteId}`, description: '' };
+        const newNote: MapNote = { id: newId, x, y, label: `Room ${newId}`, description: '' };
         const newTiles = m.tiles.map(row => row.map(t => ({ ...t })));
-        if (newTiles[y]?.[x]) newTiles[y][x] = { ...newTiles[y][x], noteId: nextNoteId };
+        if (newTiles[y]?.[x]) newTiles[y][x] = { ...newTiles[y][x], noteId: newId };
         return { ...m, tiles: newTiles, notes: [...m.notes, newNote] };
       });
       debouncedSave(updated);
       return updated;
     });
-    setNextNoteId(id => id + 1);
-    return nextNoteId;
-  }, [nextNoteId, setProject, debouncedSave, activeLevelIndex, pushHistory]);
+    setNextNoteId(newId + 1);
+    return newId;
+  }, [nextNoteId, map.notes, setProject, debouncedSave, activeLevelIndex, pushHistory]);
 
   const updateNote = useCallback((id: number, label: string, description: string, position?: NoteEditFields) => {
     setProject(prev => {
@@ -314,6 +316,8 @@ export function useMapState() {
         } else {
           const { notes: themed, removedIds } = reThemeNotes(m.notes, m.tiles, theme);
           newNotes = themed;
+          // Relabelling cannot be worked out backwards, so Undo has to restore it.
+          if (themed !== m.notes) pushHistory(m, activeLevelIndex);
           if (removedIds.size > 0) {
             newTiles = m.tiles.map(row => row.map(t =>
               t.noteId !== undefined && removedIds.has(t.noteId) ? { ...t, noteId: undefined } : t,
@@ -532,7 +536,7 @@ export function useMapState() {
   // ── Annotations ───────────────────────────────────────────────────────
 
   const addAnnotation = useCallback((stroke: Omit<AnnotationStroke, 'id'>) => {
-    const newId = nextStrokeIdRef.current;
+    const newId = Math.max(nextStrokeIdRef.current, nextIdAfter(map.annotations));
     nextStrokeIdRef.current = newId + 1;
     setProject(prev => {
       pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
@@ -542,7 +546,7 @@ export function useMapState() {
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, pushHistory, activeLevelIndex, debouncedSave]);
+  }, [map.annotations, setProject, pushHistory, activeLevelIndex, debouncedSave]);
 
   const removeAnnotation = useCallback((id: number) => {
     setProject(prev => {
@@ -989,7 +993,7 @@ export function useMapState() {
   // ── Wall segments ─────────────────────────────────────────────────────
 
   const addWallSegment = useCallback((segment: Omit<WallSegment, 'id'>) => {
-    const newId = nextWallIdRef.current;
+    const newId = Math.max(nextWallIdRef.current, nextIdAfter(map.wallSegments));
     nextWallIdRef.current = newId + 1;
     setProject(prev => {
       pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
@@ -999,7 +1003,7 @@ export function useMapState() {
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, pushHistory, activeLevelIndex, debouncedSave]);
+  }, [map.wallSegments, setProject, pushHistory, activeLevelIndex, debouncedSave]);
 
   const removeWallSegment = useCallback((id: number) => {
     setProject(prev => {
@@ -1026,7 +1030,7 @@ export function useMapState() {
   // ── Path segments ─────────────────────────────────────────────────────
 
   const addPathSegment = useCallback((segment: Omit<PathSegment, 'id'>) => {
-    const newId = nextPathIdRef.current;
+    const newId = Math.max(nextPathIdRef.current, nextIdAfter(map.pathSegments));
     nextPathIdRef.current = newId + 1;
     setProject(prev => {
       pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
@@ -1036,7 +1040,7 @@ export function useMapState() {
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, pushHistory, activeLevelIndex, debouncedSave]);
+  }, [map.pathSegments, setProject, pushHistory, activeLevelIndex, debouncedSave]);
 
   const removePathSegment = useCallback((id: number) => {
     setProject(prev => {
@@ -1063,7 +1067,7 @@ export function useMapState() {
   // ── Rivers ─────────────────────────────────────────────────────────────
 
   const addRiver = useCallback((river: Omit<River, 'id'>) => {
-    const newId = nextRiverIdRef.current;
+    const newId = Math.max(nextRiverIdRef.current, nextIdAfter(map.rivers));
     nextRiverIdRef.current = newId + 1;
     setProject(prev => {
       pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
@@ -1074,7 +1078,7 @@ export function useMapState() {
       return updated;
     });
     return newId;
-  }, [setProject, pushHistory, activeLevelIndex, debouncedSave]);
+  }, [map.rivers, setProject, pushHistory, activeLevelIndex, debouncedSave]);
 
   const updateRiver = useCallback((id: number, changes: Partial<Omit<River, 'id'>>) => {
     setProject(prev => {
@@ -1113,7 +1117,7 @@ export function useMapState() {
   // ── Room shapes (Phase 10: Dynamic Rooms) ──────────────────────────────
 
   const addRoomShape = useCallback((shape: Omit<RoomShape, 'id'>) => {
-    const newId = nextRoomShapeIdRef.current;
+    const newId = Math.max(nextRoomShapeIdRef.current, nextIdAfter(map.roomShapes));
     nextRoomShapeIdRef.current = newId + 1;
     setProject(prev => {
       pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
@@ -1124,7 +1128,7 @@ export function useMapState() {
       return updated;
     });
     return newId;
-  }, [setProject, pushHistory, activeLevelIndex, debouncedSave]);
+  }, [map.roomShapes, setProject, pushHistory, activeLevelIndex, debouncedSave]);
 
   const updateRoomShape = useCallback((id: number, changes: Partial<Omit<RoomShape, 'id'>>) => {
     setProject(prev => {

@@ -19,6 +19,11 @@ const POI_TILE_TYPES: ReadonlySet<TileType> = new Set<TileType>([
   'start', 'stairs-down', 'stairs-up', 'treasure', 'trap',
 ]);
 
+/** Generators leave these fields empty, so any content came from the GM. */
+function hasAuthoredText(note: MapNote): boolean {
+  return !!(note.description.trim() || note.publicLabel?.trim() || note.publicDescription?.trim() || note.published);
+}
+
 /** Bounds-safe tile-type lookup. */
 function tileTypeAt(tiles: Tile[][], x: number, y: number): TileType | undefined {
   return tiles[y]?.[x]?.type;
@@ -61,7 +66,8 @@ export interface ReThemeResult {
  * re-labeled via `poiLabelFor(newThemeId, tileType)`. Room-archetype
  * notes (anchored on floor tiles, `kind: 'room'`) are re-labeled from
  * the new theme's room palette; if the new theme has no room palette
- * these notes are removed (their ids appear in `removedIds`).
+ * these notes are removed (their ids appear in `removedIds`), unless the
+ * GM has written in them. Those stay exactly as they are.
  */
 export function reThemeNotes(
   notes: MapNote[],
@@ -155,9 +161,9 @@ export function reThemeNotes(
       newRoomLabels.set(sorted[i].id, labels[i]);
     }
   } else if (roomArchNotes.length > 0) {
-    // New theme has no room palette — remove room-archetype notes.
+    // New theme has no room palette: remove labels nobody has written in.
     for (const n of roomArchNotes) {
-      removedIds.add(n.id);
+      if (!hasAuthoredText(n)) removedIds.add(n.id);
     }
   }
 
