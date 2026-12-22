@@ -257,6 +257,19 @@ function RunSession({ initial }: { initial: SessionRecord }) {
     commit({ ...record, progress: { ...record.progress, project: { ...project,
       levels: project.levels.map((item, index) => index === level ? next : item) } } });
   };
+  // With fog off, players already see the whole level, so hiding starts from a clear map.
+  // Any stored fog or dynamic sight would otherwise cover squares the GM did not pick.
+  const startingFog = () => map.fogEnabled && map.fog
+    ? map.fog.map(row => [...row])
+    : map.tiles.map(row => row.map(() => !!map.fogEnabled));
+  const withFog = (fog: boolean[][]): DungeonMap => map.fogEnabled
+    ? { ...map, fog }
+    : { ...map, fog, fogEnabled: true, dynamicFogEnabled: false };
+  const nothingToReveal = () => {
+    if (map.fogEnabled || (tool !== 'reveal' && tool !== 'brush')) return false;
+    setNotice('Fog is off, so players already see this whole level. Use Hide to cover part of it.');
+    return true;
+  };
   const apply = (x: number, y: number) => {
     if (disabled || locked.current) return;
     if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= map.meta.width || y >= map.meta.height) {
@@ -265,9 +278,10 @@ function RunSession({ initial }: { initial: SessionRecord }) {
     }
     setCell({ x, y });
     if (tool === 'reveal' || tool === 'hide' || tool === 'brush') {
-      const fog = (map.fog ?? map.tiles.map(row => row.map(() => true))).map(row => [...row]);
+      if (nothingToReveal()) return;
+      const fog = startingFog();
       fog[y][x] = tool === 'hide';
-      changeMap({ ...map, fog, fogEnabled: true });
+      changeMap(withFog(fog));
       setNotice(`${tool === 'hide' ? 'Manual fog restored' : 'Cell revealed'} at ${x}, ${y}. Dynamic sight can still reveal a hidden cell.`);
     } else if (tool === 'move') {
       const selected = map.tokens?.find(t => t.id === tokenId);
@@ -316,22 +330,22 @@ function RunSession({ initial }: { initial: SessionRecord }) {
       : `${MEASURE_SHAPE_LABELS[measureShape]} template from ${from.x}, ${from.y}: ${squares} squares (${feet} ft) ${measureShape === 'circle' ? 'in radius' : 'long'}. Only you see it.`);
   };
   const applyStroke = (cells: Cell[]) => {
-    if (disabled || locked.current || cells.length === 0) return;
-    const fog = (map.fog ?? map.tiles.map(row => row.map(() => true))).map(row => [...row]);
+    if (disabled || locked.current || cells.length === 0 || nothingToReveal()) return;
+    const fog = startingFog();
     for (const at of cells) fog[at.y][at.x] = false;
     setCell(cells[cells.length - 1]);
-    changeMap({ ...map, fog, fogEnabled: true });
+    changeMap(withFog(fog));
     setNotice(`Brushed fog off ${cells.length} ${cells.length === 1 ? 'cell' : 'cells'}. Undo session map action reverses it.`);
   };
   const applyArea = (from: { x: number; y: number }, to: { x: number; y: number }) => {
     if (from.x === to.x && from.y === to.y) { apply(to.x, to.y); return; }
-    if (disabled || locked.current || (tool !== 'reveal' && tool !== 'hide')) return;
+    if (disabled || locked.current || (tool !== 'reveal' && tool !== 'hide') || nothingToReveal()) return;
     const left = Math.max(0, Math.min(from.x, to.x)), right = Math.min(map.meta.width - 1, Math.max(from.x, to.x));
     const top = Math.max(0, Math.min(from.y, to.y)), bottom = Math.min(map.meta.height - 1, Math.max(from.y, to.y));
-    const fog = (map.fog ?? map.tiles.map(row => row.map(() => true))).map(row => [...row]);
+    const fog = startingFog();
     for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) fog[y][x] = tool === 'hide';
     setCell({ x: to.x, y: to.y });
-    changeMap({ ...map, fog, fogEnabled: true });
+    changeMap(withFog(fog));
     const count = (right - left + 1) * (bottom - top + 1);
     setNotice(`${tool === 'hide' ? 'Manual fog restored on' : 'Revealed'} ${count} cells from ${left}, ${top} to ${right}, ${bottom}. Undo session map action reverses it.`);
   };

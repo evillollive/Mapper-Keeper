@@ -111,7 +111,16 @@ export async function mountTokenRepaintProof(size = 1, fog = false, text = false
     canvas.releasePointerCapture = noop;
     canvas.hasPointerCapture = () => false;
   }
+  // A busy computer can draw the two editors in different frames, so wait until both have
+  // drawn. If one never does, the comparison still runs and fails.
+  const drawn = async (before: Record<keyof typeof stats, number>) => {
+    for (let tries = 0; tries < 60; tries++) {
+      await frame();
+      if (stats.candidate.full > before.candidate && stats.reference.full > before.reference) return;
+    }
+  };
   const pointer = async (type: string, x: number, y: number) => {
+    const before = { candidate: stats.candidate.full, reference: stats.reference.full };
     for (const mode of ['candidate', 'reference'] as const) {
       const canvas = refs[mode].current!.getCanvas()!, box = canvas.getBoundingClientRect();
       canvas.dispatchEvent(new PointerEvent(type, {
@@ -120,7 +129,8 @@ export async function mountTokenRepaintProof(size = 1, fog = false, text = false
         clientX: box.x + (x + 0.5) * box.width / 24, clientY: box.y + (y + 0.5) * box.height / 24,
       }));
     }
-    await frame();
+    // Pressing down draws nothing new, so there is nothing to wait for.
+    if (type === 'pointerdown') await frame(); else await drawn(before);
   };
   return {
     pointer,

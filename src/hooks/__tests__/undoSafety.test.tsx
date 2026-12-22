@@ -1,0 +1,75 @@
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { useMapState } from '../useMapState';
+import { createDefaultProject } from '../mapStateUtils';
+import { loadProject } from '../../utils/storage';
+
+vi.mock('../../utils/storage', async importOriginal => ({
+  ...await importOriginal<typeof import('../../utils/storage')>(),
+  loadProject: vi.fn(),
+  saveProject: vi.fn().mockResolvedValue('saved'),
+}));
+
+// Clearing and generating wait until earlier edits are saved.
+const saved = (result: { current: ReturnType<typeof useMapState> }) => waitFor(() => expect(result.current.saveState.phase).toBe('saved'), { timeout: 3000 });
+
+const setup = async () => {
+  vi.mocked(loadProject).mockResolvedValue({ project: createDefaultProject(), revision: 'r1', projectId: 'p1', checkpointCount: 0 });
+  const { result } = renderHook(() => useMapState());
+  await saved(result);
+  return result;
+};
+
+describe('IDs after clearing a level and undoing it', () => {
+  it('gives every new object an ID nothing else uses', async () => {
+    const result = await setup();
+    const addAll = () => {
+      act(() => { result.current.addNote(1, 1); });
+      act(() => { result.current.addRoomShape({ x: 1, y: 1, width: 4, height: 4, fillTile: 'floor' }); });
+      act(() => { result.current.addRiver({ controlPoints: [{ x: 1, y: 1 }, { x: 5, y: 5 }], width: 1 } as Parameters<typeof result.current.addRiver>[0]); });
+      act(() => { result.current.addPathSegment({ points: [{ x: 1, y: 1 }, { x: 5, y: 5 }] } as unknown as Parameters<typeof result.current.addPathSegment>[0]); });
+      act(() => { result.current.addWallSegment({ x1: 1, y1: 1, x2: 5, y2: 1 } as unknown as Parameters<typeof result.current.addWallSegment>[0]); });
+      act(() => { result.current.addAnnotation({ points: [{ x: 1, y: 1 }], kind: 'gm', color: '#fff', width: 1 } as unknown as Parameters<typeof result.current.addAnnotation>[0]); });
+    };
+    addAll();
+    await saved(result);
+    act(() => result.current.clearMap());
+    expect(result.current.map.notes).toHaveLength(0);
+    act(() => result.current.undo());
+    addAll();
+    for (const key of ['notes', 'roomShapes', 'rivers', 'pathSegments', 'wallSegments', 'annotations'] as const) {
+      const ids = (result.current.map[key] ?? []).map(item => item.id);
+      expect(ids, key).toHaveLength(2);
+      expect(new Set(ids).size, key).toBe(2);
+    }
+  });
+});
+
+describe('changing the theme of a generated level', () => {
+  const generate = async () => {
+    const result = await setup();
+    const tiles = Array.from({ length: 12 }, () => Array.from({ length: 12 }, () => ({ type: 'floor' as const })));
+    act(() => result.current.setTheme('castle'));
+    await saved(result);
+    act(() => { result.current.generateMap(tiles, 12, 12, [
+      { id: 1, x: 2, y: 2, label: 'Great Hall', description: 'The duke hides here', kind: 'room' },
+      { id: 2, x: 8, y: 8, label: 'Armory', description: '', kind: 'room' },
+    ]); });
+    return result;
+  };
+
+  it('keeps notes the GM wrote in when the new theme has no room names', async () => {
+    const result = await generate();
+    act(() => result.current.setTheme('desert'));
+    expect(result.current.map.notes).toEqual([expect.objectContaining({ id: 1, label: 'Great Hall', description: 'The duke hides here' })]);
+  });
+
+  it('can be undone, bringing back the theme and every note', async () => {
+    const result = await generate();
+    const before = result.current.map;
+    act(() => result.current.setTheme('desert'));
+    act(() => result.current.undo());
+    expect(result.current.map.notes).toEqual(before.notes);
+    expect(result.current.map.meta.theme).toBe('castle');
+  });
+});

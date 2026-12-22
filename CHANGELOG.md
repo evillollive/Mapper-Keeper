@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- Fixed: in a running session with fog off, one **Reveal** or **Hide** covered the rest of the level for players. **Hide** now covers only the squares you pick, and **Reveal** says there is nothing to reveal.
+- Fixed: changing the theme could delete generated room notes you had written in. Those notes now stay, and **Undo** reverses a theme change that renamed or removed notes.
+- Fixed: after **Clear level** and **Undo**, a new note, room, river, path, wall line or drawing could share an ID with an old one, so deleting one deleted both.
 - The interface now uses one text scale of four sizes, 14, 17, 20 and 24px, instead of eleven. They were set at the sizes people already saw, so nothing gets smaller; text that was 16px is now 17px, and some labels grew by up to a pixel and a half. The **Interface text size** setting still scales all four.
 - The token icon picker uses the app's colors, so it follows the light theme. Its icon names no longer break in the middle of a word, its title reads **Choose token icon**, and **No icon** and **Cancel** are the same width.
 - Warnings use the warning color and errors the error color: the fog-off notice in **Prepare session**, the note in the share dialog and the notices in **Generate** no longer look like errors, and the delete button in **Scene templates** uses the app's error color. The draft and review status colors are now in the app's color names too.

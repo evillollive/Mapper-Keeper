@@ -39,8 +39,9 @@ function session(): SessionRecord {
   return newSession(project, 'p1', 'r1');
 }
 
-async function renderRun() {
+async function renderRun(edit?: (level: DungeonMap) => void) {
   const record = session();
+  edit?.(record.progress.project.levels[0]);
   vi.mocked(readRecord).mockResolvedValue(record);
   vi.mocked(loadSession).mockResolvedValue(record);
   vi.mocked(saveSession).mockImplementation(async next => ({ ...next, storageRevision: crypto.randomUUID() }));
@@ -156,6 +157,23 @@ describe('Run table tools', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear all markers' }));
     expect((await savedLevel(4)).markers).toEqual([]);
     expect(screen.getByRole('button', { name: 'Clear all markers' })).toBeDisabled();
+  });
+
+  it('with fog off, hides only the chosen squares and leaves Reveal with nothing to do', async () => {
+    const canvas = await renderRun(level => { level.fogEnabled = false; level.dynamicFogEnabled = true; });
+    for (const name of ['Reveal', 'Defog brush']) {
+      tool(name);
+      click(canvas, 3, 3);
+      notice('Fog is off, so players already see this whole level');
+    }
+    tool('Reveal');
+    drag(canvas, [1, 1], [3, 3]);
+    expect(saveSession).not.toHaveBeenCalled();
+    tool('Hide');
+    click(canvas, 3, 3);
+    const hidden = await savedLevel(1);
+    expect(hidden).toMatchObject({ fogEnabled: true, dynamicFogEnabled: false });
+    expect(hidden.fog!.flatMap((row, y) => row.flatMap((covered, x) => covered ? [`${x},${y}`] : []))).toEqual(['3,3']);
   });
 
   it('turns dynamic fog on and off and forgets explored areas', async () => {
