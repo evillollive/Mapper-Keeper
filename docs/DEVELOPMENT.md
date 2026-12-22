@@ -50,6 +50,10 @@ The project uses [Vitest](https://vitest.dev/) with [React Testing Library](http
 
 Shared mock context providers live in `src/test/testHelpers.tsx` - use `TestProviders` to wrap components that depend on `ToolContext`, `MapContext`, `ViewContext`, or `ActionContext`.
 
+## Simulated users
+
+`npm run playtest` sends simulated GMs through the production build and writes a plain-language report of what broke, with steps and screenshots. It runs on your computer only, never on GitHub. See [scripts/playtest/README.md](../scripts/playtest/README.md).
+
 ## Production export and offline qualification
 
 Playwright is a locked development dependency. Install its browser engines once,

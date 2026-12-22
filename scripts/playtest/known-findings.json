@@ -1,0 +1,38 @@
+[
+  {
+    "signature": "duplicate-ids | Two notes share one ID, so changing or deleting one also hits the other",
+    "note": "Clear level, Undo, then add a note or room. Found 22 December 2026, not fixed yet."
+  },
+  {
+    "signature": "duplicate-ids | Two rooms share one ID, so changing or deleting one also hits the other",
+    "note": "Clear level, Undo, then add a note or room. Found 22 December 2026, not fixed yet."
+  },
+  {
+    "signature": "duplicate-ids | Two rivers share one ID, so changing or deleting one also hits the other",
+    "note": "Clear level, Undo, then add a note or room. Found 22 December 2026, not fixed yet."
+  },
+  {
+    "signature": "lost-work | Changing the map theme deleted notes the GM had written, and Undo cannot bring them back",
+    "note": "Happens to generator-named rooms when the new theme has no room names. Found 22 December 2026, not fixed yet."
+  },
+  {
+    "signature": "fog-result | With fog off, Reveal or Hide on one square hides the whole rest of the map from players",
+    "note": "Running a session on a level with fog off. Found 22 December 2026, not fixed yet."
+  },
+  {
+    "signature": "phone-copy | Copy and Cut cannot be used on a phone",
+    "note": "The selection sheet covers the menus. Found 22 December 2026, not fixed yet."
+  },
+  {
+    "signature": "stranded-notes | A note is saved outside the map, where nobody can see it",
+    "note": "Making a map smaller keeps notes from the removed part. Found 22 December 2026, not fixed yet."
+  },
+  {
+    "signature": "undo-extra | One press of Undo reversed two separate changes",
+    "note": "Renaming a level is not its own Undo step. Found 22 December 2026, not fixed yet."
+  },
+  {
+    "signature": "keyboard | Escape does not close \"Custom theme builder\"",
+    "note": "The Custom Theme Builder ignores Escape. Found 22 December 2026, not fixed yet."
+  }
+]

@@ -18,6 +18,10 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
+    files: ['scripts/playtest/*.mjs'],
+    languageOptions: { globals: globals.browser },
+  },
+  {
     files: ['publisher/client/**/*.mjs'],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.browser },
