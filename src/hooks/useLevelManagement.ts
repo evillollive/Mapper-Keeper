@@ -16,6 +16,7 @@ export function useLevelManagement(
   setSelectedNoteId: React.Dispatch<React.SetStateAction<number | null>>,
   levelCount: number,
   prepareReplacement: (reason: 'Delete level') => boolean,
+  keepInHistory: (settings: { name: string }, levelIdx: number) => void,
 ) {
   const switchLevel = useCallback((idx: number) => {
     setProject(prev => {
@@ -57,6 +58,8 @@ export function useLevelManagement(
   }, [debouncedSave, setActiveLevelIndex, setCanRedo, setCanUndo, setProject, setSelectedNoteId, syncIdsToLevel]);
 
   const renameLevel = useCallback((idx: number, name: string) => {
+    if (idx < 0 || idx >= levelCount) return;
+    keepInHistory({ name }, idx);
     setProject(prev => {
       if (idx < 0 || idx >= prev.levels.length) return prev;
       const newLevels = prev.levels.map((lvl, i) =>
@@ -66,7 +69,7 @@ export function useLevelManagement(
       debouncedSave(updated);
       return updated;
     });
-  }, [debouncedSave, setProject]);
+  }, [debouncedSave, setProject, keepInHistory, levelCount]);
 
   const deleteLevel = useCallback((idx: number) => {
     if (levelCount <= 1 || idx < 0 || idx >= levelCount) return;

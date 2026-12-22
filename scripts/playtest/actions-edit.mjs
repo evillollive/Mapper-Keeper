@@ -159,16 +159,18 @@ export const EDIT_ACTIONS = [
     async run(h, p) {
       await placeObject(h, 'region', { ...p.from, w: 4, h: 4 });
       if (h.touch) {
-        // On a phone the selection opens a sheet that covers the menus.
+        // On a phone the selection opens a sheet that covers the menus, so the sheet has to offer these.
+        const copy = h.button('Copy region', inspector(h));
+        if (!await copy.count()) return [finding('phone-copy', 'bug', 'Copy and Cut cannot be used on a phone', 'Selecting an area opens a full sheet that covers the menus, and the sheet has no Copy button.')];
+        await h.click(copy);
         await h.closePanels();
-        await h.press('All actions');
-        const blocked = await h.page.getByRole('dialog').locator('[data-action="edit.copy"]').isDisabled();
+        await placeObject(h, 'region', { ...p.to, w: 4, h: 4 });
+        await h.click(h.button('Paste here', inspector(h)));
         await h.closePanels();
-        if (blocked) return [finding('phone-copy', 'bug', 'Copy and Cut cannot be used on a phone', 'Selecting an area opens a full sheet that covers the menus. Closing the sheet drops the selection, so Copy and Cut are never available.')];
+        return;
       }
       await h.palette('Copy');
       await placeObject(h, 'region', { ...p.to, w: 4, h: 4 });
-      if (h.touch) await h.closePanels();
       await h.palette('Paste');
     },
     check: (before, after, p) => {

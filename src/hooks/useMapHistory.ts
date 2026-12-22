@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef } from 'react';
-import type { DungeonMap, DungeonProject } from '../types/map';
-import type { LevelHistory } from './mapStateUtils';
+import type { DungeonMap, DungeonProject, MapMeta } from '../types/map';
+import type { HistorySnapshot, LevelHistory } from './mapStateUtils';
 import { createHistorySnapshot, MAX_HISTORY_SIZE, restoreHistorySnapshot, updateActiveLevel } from './mapStateUtils';
 
 export function useMapHistory(
@@ -28,6 +28,17 @@ export function useMapHistory(
     h.future = [];
     setCanUndo(true);
     setCanRedo(false);
+  }, [getHistory]);
+
+  /**
+   * Level name and tile size are settings, not Undo steps. Writing them into the
+   * saved steps too stops Undo or Redo of another edit from putting back old values.
+   */
+  const keepInHistory = useCallback((settings: Partial<Pick<MapMeta, 'name' | 'tileSize'>>, levelIdx: number) => {
+    const h = getHistory(levelIdx);
+    const amend = (snap: HistorySnapshot): HistorySnapshot => ({ ...snap, meta: { ...snap.meta, ...settings } });
+    h.past = h.past.map(amend);
+    h.future = h.future.map(amend);
   }, [getHistory]);
 
   const undo = useCallback(() => {
@@ -62,5 +73,5 @@ export function useMapHistory(
     });
   }, [setProject, debouncedSave, activeLevelIndex, getHistory]);
 
-  return { historyRef, canUndo, canRedo, setCanUndo, setCanRedo, getHistory, pushHistory, undo, redo };
+  return { historyRef, canUndo, canRedo, setCanUndo, setCanRedo, getHistory, pushHistory, keepInHistory, undo, redo };
 }

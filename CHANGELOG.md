@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- Fixed: on a phone, **Copy** and **Cut** could not be reached. The panel that opens when you select an area now has **Copy region**, **Cut region** and **Paste here**, on every screen size.
+- Fixed: making a level smaller left notes from the removed part outside the map, where they could not be seen. They now move to the nearest free square. A published note that moves becomes private, so it cannot appear in an area players already see.
+- Fixed: **Undo** after renaming a level or changing its tile size also took back the name or size. It now reverses only the last edit. A theme change is always its own **Undo** step.
+- Fixed: **Escape** now closes the Custom Theme Builder, and asks first if you have unsaved changes.
 - Fixed: in a running session with fog off, one **Reveal** or **Hide** covered the rest of the level for players. **Hide** now covers only the squares you pick, and **Reveal** says there is nothing to reveal.
 - Fixed: changing the theme could delete generated room notes you had written in. Those notes now stay, and **Undo** reverses a theme change that renamed or removed notes.
 - Fixed: after **Clear level** and **Undo**, a new note, room, river, path, wall line or drawing could share an ID with an old one, so deleting one deleted both.

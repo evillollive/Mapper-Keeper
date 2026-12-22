@@ -1,18 +1,1 @@
-[
-  {
-    "signature": "phone-copy | Copy and Cut cannot be used on a phone",
-    "note": "The selection sheet covers the menus. Found 22 December 2026, not fixed yet."
-  },
-  {
-    "signature": "stranded-notes | A note is saved outside the map, where nobody can see it",
-    "note": "Making a map smaller keeps notes from the removed part. Found 22 December 2026, not fixed yet."
-  },
-  {
-    "signature": "undo-extra | One press of Undo reversed two separate changes",
-    "note": "Renaming a level is not its own Undo step. Found 22 December 2026, not fixed yet."
-  },
-  {
-    "signature": "keyboard | Escape does not close \"Custom theme builder\"",
-    "note": "The Custom Theme Builder ignores Escape. Found 22 December 2026, not fixed yet."
-  }
-]
+[]

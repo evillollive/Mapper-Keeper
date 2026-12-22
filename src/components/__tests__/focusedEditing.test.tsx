@@ -97,6 +97,18 @@ describe('focused editing contracts', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Apply changes' }));
     expect(p.onUpdateRiver).toHaveBeenCalledWith(1, expect.objectContaining({ controlPoints: [{ x: 3, y: 3 }] }));
   });
+  it('offers copy, cut and paste beside the selected area, where a phone can reach them', () => {
+    const copy = vi.fn(), cut = vi.fn(), paste = vi.fn();
+    const p = { ...props(), region: { x: 1, y: 1, w: 2, h: 2 }, onCopyRegion: copy, onCutRegion: cut };
+    const { rerender } = render(<SelectionInspector {...p} />);
+    expect((screen.getByRole('button', { name: 'Paste here' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Copy region' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cut region' }));
+    rerender(<SelectionInspector {...p} onPasteRegion={paste} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Paste here' }));
+    for (const action of [copy, cut, paste]) expect(action).toHaveBeenCalledOnce();
+  });
+
   it('moves overlapping tile regions without changing IDs or unrelated objects', () => {
     const map = createDefaultMap('Region');
     map.tiles[1][1] = { type: 'floor', noteId: 1 };
