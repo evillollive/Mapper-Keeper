@@ -3,7 +3,18 @@
 // translucent backgrounds up the tree; skips disabled controls, which WCAG
 // exempts, and text drawn over images, which needs a person's eye.
 export function findLowContrastText(minimum = 4.5) {
+  const pixel = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
   const parse = value => {
+    // Mixed and fading colors are reported as color(srgb ...) or oklab(...). Painting one
+    // pixel turns any format into red, green, blue and opacity.
+    if (!value.startsWith('rgb')) {
+      pixel.clearRect(0, 0, 1, 1);
+      pixel.fillStyle = 'transparent';
+      pixel.fillStyle = value;
+      pixel.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = pixel.getImageData(0, 0, 1, 1).data;
+      return { r, g, b, a: a / 255 };
+    }
     const m = value.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;
     const parts = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
@@ -45,6 +56,8 @@ export function findLowContrastText(minimum = 4.5) {
     if (element.closest('button:disabled, input:disabled, select:disabled, textarea:disabled, fieldset:disabled, [aria-disabled="true"]')) continue;
     const text = [...element.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent.trim()).join(' ');
     if (!text) continue;
+    // Text inside a closed section is not drawn, and its colors can lag behind a theme change.
+    if (!element.checkVisibility()) continue;
     const rect = element.getBoundingClientRect();
     const style = getComputedStyle(element);
     if (rect.width <= 2 || rect.height <= 2 || style.visibility === 'hidden' || Number(style.opacity) < 0.1) continue;
