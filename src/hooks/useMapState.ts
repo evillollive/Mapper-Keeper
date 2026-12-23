@@ -20,6 +20,9 @@ import { combineCreatorProvenance } from '../utils/creatorProvenance';
 
 export { getClipboard } from './useMapClipboard';
 
+const artStyle = ({ artStylePreset, paperTexture, edgeBlend, handDrawn, lightingAtmosphere }: DungeonMap) =>
+  ({ artStylePreset, paperTexture, edgeBlend, handDrawn, lightingAtmosphere });
+
 export function useMapState() {
   const [project, setProjectData] = useState<DungeonProject>(createDefaultProject);
   const [activeLevelIndex, setActiveLevelIndex] = useState(0);
@@ -117,7 +120,7 @@ export function useMapState() {
     useTileEditing(map, setProject, debouncedSave, activeLevelIndex, pushHistory);
 
   const setMapName = useCallback((name: string) => {
-    keepInHistory({ name }, activeLevelIndex);
+    keepInHistory(snap => ({ meta: { ...snap.meta, name } }), activeLevelIndex);
     setProject(prev => {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
         ...m, meta: { ...m.meta, name },
@@ -291,7 +294,7 @@ export function useMapState() {
   // ── Theme ─────────────────────────────────────────────────────────────
 
   const setTileSize = useCallback((tileSize: number) => {
-    keepInHistory({ tileSize }, activeLevelIndex);
+    keepInHistory(snap => ({ meta: { ...snap.meta, tileSize } }), activeLevelIndex);
     setProject(prev => {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, meta: { ...m.meta, tileSize } }));
       debouncedSave(updated);
@@ -400,24 +403,26 @@ export function useMapState() {
   const setFogEnabled = useCallback((enabled: boolean) => {
     setProject(prev => {
       if ((prev.levels[activeLevelIndex].fogEnabled ?? false) === enabled) return prev;
+      keepInHistory(() => ({ fogEnabled: enabled }), activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, fogEnabled: enabled }));
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const setDynamicFogEnabled = useCallback((enabled: boolean) => {
     setProject(prev => {
       if ((prev.levels[activeLevelIndex].dynamicFogEnabled ?? false) === enabled) return prev;
-      const updated = updateActiveLevel(prev, activeLevelIndex, m => {
-        const patch: Partial<DungeonMap> = { dynamicFogEnabled: enabled };
-        if (enabled && !m.explored) patch.explored = createFogGrid(m.meta.width, m.meta.height, false);
-        return { ...m, ...patch };
+      const change = (m: Pick<DungeonMap, 'meta' | 'explored'>) => ({
+        dynamicFogEnabled: enabled,
+        ...(enabled && !m.explored ? { explored: createFogGrid(m.meta.width, m.meta.height, false) } : {}),
       });
+      keepInHistory(change, activeLevelIndex);
+      const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, ...change(m) }));
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const setExplored = useCallback((explored: boolean[][]) => {
     setProject(prev => {
@@ -430,13 +435,14 @@ export function useMapState() {
 
   const resetExplored = useCallback(() => {
     setProject(prev => {
+      pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
         ...m, explored: createFogGrid(m.meta.width, m.meta.height, false),
       }));
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, pushHistory]);
 
   // ── Tokens ────────────────────────────────────────────────────────────
 
@@ -520,20 +526,22 @@ export function useMapState() {
       if (fromIndex === clampedTo) return prev;
       const [moved] = init.splice(fromIndex, 1);
       init.splice(clampedTo, 0, moved);
+      pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, initiative: init }));
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, pushHistory]);
 
   const clearInitiative = useCallback(() => {
     setProject(prev => {
       if ((prev.levels[activeLevelIndex].initiative ?? []).length === 0) return prev;
+      pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, initiative: [] }));
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, pushHistory]);
 
   // ── Annotations ───────────────────────────────────────────────────────
 
@@ -785,50 +793,57 @@ export function useMapState() {
 
   const setBackgroundImage = useCallback((bg: BackgroundImage) => {
     setProject(prev => {
+      pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, backgroundImage: bg }));
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, pushHistory]);
 
   const clearBackgroundImage = useCallback(() => {
     setProject(prev => {
       if (!prev.levels[activeLevelIndex].backgroundImage) return prev;
+      pushHistory(prev.levels[activeLevelIndex], activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, backgroundImage: undefined }));
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, pushHistory]);
 
   const updateBackgroundImage = useCallback((patch: Partial<BackgroundImage>) => {
     setProject(prev => {
       if (!prev.levels[activeLevelIndex].backgroundImage) return prev;
+      const { dataUrl } = prev.levels[activeLevelIndex].backgroundImage!;
+      keepInHistory(snap => snap.backgroundImage?.dataUrl === dataUrl
+        ? { backgroundImage: { ...snap.backgroundImage, ...patch } } : {}, activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
         ...m, backgroundImage: { ...m.backgroundImage!, ...patch },
       }));
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   // ── Paper texture ─────────────────────────────────────────────────────
 
   const setPaperTexture = useCallback((settings: import('../types/map').PaperTextureSettings) => {
     setProject(prev => {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, paperTexture: settings, artStylePreset: 'custom' as const }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const clearPaperTexture = useCallback(() => {
     setProject(prev => {
       if (!prev.levels[activeLevelIndex].paperTexture) return prev;
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, paperTexture: undefined, artStylePreset: 'custom' as const }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const updatePaperTexture = useCallback((patch: Partial<import('../types/map').PaperTextureSettings>) => {
     setProject(prev => {
@@ -837,29 +852,32 @@ export function useMapState() {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
         ...m, paperTexture: { ...m.paperTexture!, ...patch }, artStylePreset: 'custom' as const,
       }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   // ── Edge blending ────────────────────────────────────────────────────
 
   const setEdgeBlend = useCallback((settings: import('../types/map').EdgeBlendSettings) => {
     setProject(prev => {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, edgeBlend: settings, artStylePreset: 'custom' as const }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const clearEdgeBlend = useCallback(() => {
     setProject(prev => {
       if (!prev.levels[activeLevelIndex].edgeBlend) return prev;
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, edgeBlend: undefined, artStylePreset: 'custom' as const }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const updateEdgeBlend = useCallback((patch: Partial<import('../types/map').EdgeBlendSettings>) => {
     setProject(prev => {
@@ -868,29 +886,32 @@ export function useMapState() {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
         ...m, edgeBlend: { ...m.edgeBlend!, ...patch }, artStylePreset: 'custom' as const,
       }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   // ── Hand-drawn mode ──────────────────────────────────────────────────
 
   const setHandDrawn = useCallback((settings: import('../types/map').HandDrawnSettings) => {
     setProject(prev => {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, handDrawn: settings, artStylePreset: 'custom' as const }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const clearHandDrawn = useCallback(() => {
     setProject(prev => {
       if (!prev.levels[activeLevelIndex].handDrawn) return prev;
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, handDrawn: undefined, artStylePreset: 'custom' as const }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const updateHandDrawn = useCallback((patch: Partial<import('../types/map').HandDrawnSettings>) => {
     setProject(prev => {
@@ -899,29 +920,32 @@ export function useMapState() {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
         ...m, handDrawn: { ...m.handDrawn!, ...patch }, artStylePreset: 'custom' as const,
       }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   // ── Lighting & atmosphere ───────────────────────────────────────────
 
   const setLightingAtmosphere = useCallback((settings: import('../types/map').LightingAtmosphereSettings) => {
     setProject(prev => {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, lightingAtmosphere: settings, artStylePreset: 'custom' as const }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const clearLightingAtmosphere = useCallback(() => {
     setProject(prev => {
       if (!prev.levels[activeLevelIndex].lightingAtmosphere) return prev;
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, lightingAtmosphere: undefined, artStylePreset: 'custom' as const }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const updateLightingAtmosphere = useCallback((patch: Partial<import('../types/map').LightingAtmosphereSettings>) => {
     setProject(prev => {
@@ -930,10 +954,11 @@ export function useMapState() {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
         ...m, lightingAtmosphere: { ...m.lightingAtmosphere!, ...patch }, artStylePreset: 'custom' as const,
       }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   // ── Art style presets ────────────────────────────────────────────────
 
@@ -943,6 +968,7 @@ export function useMapState() {
         const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
           ...m, artStylePreset: 'custom' as const,
         }));
+        keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
         debouncedSave(updated);
         return updated;
       }
@@ -957,10 +983,11 @@ export function useMapState() {
         handDrawn: settings.handDrawn,
         lightingAtmosphere: settings.lightingAtmosphere,
       }));
+      keepInHistory(() => artStyle(updated.levels[activeLevelIndex]), activeLevelIndex);
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   // ── Custom stamps ─────────────────────────────────────────────────────
 

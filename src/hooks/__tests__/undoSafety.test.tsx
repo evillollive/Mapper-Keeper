@@ -100,6 +100,66 @@ describe('Undo after changing a level setting', () => {
     expect(result.current.map.meta.name).toBe('Crypt');
   });
 
+  it('leaves fog switches and art style as they are', async () => {
+    const result = await setup();
+    const fog = result.current.map.fogEnabled ?? false;
+    act(() => { result.current.addNote(1, 1); });
+    act(() => { result.current.addNote(2, 2); });
+    act(() => result.current.undo());
+    act(() => result.current.setFogEnabled(!fog));
+    act(() => result.current.setDynamicFogEnabled(true));
+    act(() => result.current.applyArtStylePreset('painted'));
+    act(() => result.current.updatePaperTexture({ opacity: 0.42 }));
+    const { width, height } = result.current.map.meta;
+    const expected = { fogEnabled: !fog, dynamicFogEnabled: true, artStylePreset: 'custom', paperTexture: result.current.map.paperTexture };
+    act(() => result.current.undo());
+    expect(result.current.map.notes).toHaveLength(0);
+    expect(result.current.map).toMatchObject(expected);
+    expect(result.current.map.explored).toHaveLength(height);
+    expect(result.current.map.explored?.[0]).toHaveLength(width);
+    act(() => result.current.redo());
+    act(() => result.current.redo());
+    expect(result.current.map.notes).toHaveLength(2);
+    expect(result.current.map).toMatchObject(expected);
+  });
+
+  it('adds and removes a background image as Undo steps, but keeps its position', async () => {
+    const result = await setup();
+    const image = { dataUrl: 'data:image/png;base64,AA==', offsetX: 0, offsetY: 0, scale: 1, opacity: 1 };
+    act(() => result.current.setBackgroundImage(image));
+    act(() => { result.current.addNote(1, 1); });
+    act(() => result.current.updateBackgroundImage({ offsetX: 5 }));
+    act(() => result.current.undo());
+    expect(result.current.map.notes).toHaveLength(0);
+    expect(result.current.map.backgroundImage).toEqual({ ...image, offsetX: 5 });
+    act(() => result.current.clearBackgroundImage());
+    act(() => result.current.undo());
+    expect(result.current.map.backgroundImage).toEqual({ ...image, offsetX: 5 });
+    act(() => result.current.undo());
+    expect(result.current.map.backgroundImage).toBeUndefined();
+  });
+
+  it('undoes clearing the turn order and resetting explored areas on their own', async () => {
+    const result = await setup();
+    act(() => { result.current.addToken('player', 1, 1); });
+    act(() => { result.current.addToken('monster', 2, 2); });
+    const order = result.current.map.initiative;
+    expect(order).toHaveLength(2);
+    act(() => result.current.reorderInitiative(0, 1));
+    act(() => result.current.clearInitiative());
+    act(() => result.current.undo());
+    expect(result.current.map.initiative).toEqual([...order!].reverse());
+    act(() => result.current.undo());
+    expect(result.current.map.initiative).toEqual(order);
+    act(() => result.current.setDynamicFogEnabled(true));
+    const explored = result.current.map.explored!.map(row => row.map(() => true));
+    act(() => result.current.setExplored(explored));
+    act(() => result.current.resetExplored());
+    act(() => result.current.undo());
+    expect(result.current.map.explored).toEqual(explored);
+    expect(result.current.map.tokens).toHaveLength(2);
+  });
+
   it('undoes a theme change on its own', async () => {
     const result = await setup();
     const theme = result.current.map.meta.theme;

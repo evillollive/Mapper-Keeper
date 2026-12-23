@@ -92,10 +92,11 @@ export const RUN_ACTIONS = [
     run: (h, p) => applyAt(h, tool, p), check: untouched(tool),
   })),
   {
-    id: 'session-undo', weight: 2, when: (level, project, h) => h.trail.length > 0, pick: () => ({}), say: () => 'Press "Undo session map action"',
+    // A session keeps separate Undo steps for each level.
+    id: 'session-undo', weight: 2, when: (level, project, h) => h.trail.some(entry => entry.level === h.level), pick: () => ({}), say: () => 'Press "Undo session map action"',
     run: h => h.press('Undo session map action'),
     check: (before, after, p, h) => {
-      const last = h.trail.pop();
+      const [last] = h.trail.splice(h.trail.findLastIndex(entry => entry.level === h.level), 1);
       const difference = firstDifference(last.map, progress(after).project.levels[last.level]);
       return difference ? [bug('undo', 'Undo in a running session did not take back the last action', difference)] : [];
     },
