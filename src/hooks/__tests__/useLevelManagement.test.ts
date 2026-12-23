@@ -17,7 +17,7 @@ function createDependencies(): Dependencies {
     }),
     vi.fn(), 0, vi.fn(), { current: new Map() },
     vi.fn<Dependencies[5]>(() => ({ past: [], future: [] })),
-    vi.fn(), vi.fn(), vi.fn(), vi.fn(), 2, vi.fn(() => true),
+    vi.fn(), vi.fn(), vi.fn(), vi.fn(), 2, vi.fn(() => true), vi.fn(),
   ];
 }
 

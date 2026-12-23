@@ -42,6 +42,10 @@ export interface SelectionInspectorProps {
   onSetRegion?: (region: RegionSelection) => void;
   onFillRegion?: (region: RegionSelection, tile: TileType) => void;
   onMoveRegion?: (region: RegionSelection, dx: number, dy: number) => void;
+  onCopyRegion?: () => void;
+  onCutRegion?: () => void;
+  /** Left out while there is nothing to paste. */
+  onPasteRegion?: () => void;
 }
 
 function EditForm<T>({ value, label, onApply, children }: {
@@ -234,6 +238,11 @@ export default function SelectionInspector(p: SelectionInspectorProps) {
         {([['Left', -1, 0], ['Right', 1, 0], ['Up', 0, -1], ['Down', 0, 1]] as const).map(([name, dx, dy]) =>
           <button key={name} type="button" disabled={region.x + dx < 0 || region.y + dy < 0 || region.x + region.w + dx > map.meta.width || region.y + region.h + dy > map.meta.height}
             onClick={() => p.onMoveRegion?.(region, dx, dy)}>Move region {name.toLowerCase()}</button>)}
+      </div>
+      <div className="inspector-fields">
+        <button type="button" onClick={p.onCopyRegion}>Copy region</button>
+        <button type="button" onClick={p.onCutRegion}>Cut region</button>
+        <button type="button" disabled={!p.onPasteRegion} onClick={p.onPasteRegion}>Paste here</button>
       </div>
       {material('Fill region with', 'empty', tile => p.onFillRegion?.(region, tile))}
       <button type="button" onClick={() => p.onFillRegion?.(region, 'empty')}>Erase region tiles</button>

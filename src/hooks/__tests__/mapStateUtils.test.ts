@@ -102,16 +102,40 @@ describe('resizeMapContent', () => {
       id, stampId: 'test', x, y: 0, rotation: 0, scale: 1, opacity: 1,
       flipX: false, flipY: false, locked: false,
     }));
-    original.notes = [{ id: 1, x: 10, y: 10, label: 'Keep outside grid', description: 'Private' }];
     const resized = resizeMapContent(original, 4, 4);
     expect(resized.tokens).toEqual([original.tokens[0]]);
     expect(resized.initiative).toEqual([1]);
     expect(resized.lightSources).toEqual([original.lightSources[0]]);
     expect(resized.stamps).toEqual([original.stamps[0]]);
-    expect(resized.notes).toBe(original.notes);
     expect(resized.explored).toBeUndefined();
     expect(original.tokens).toHaveLength(2);
     expect(original.tiles).toHaveLength(32);
+  });
+
+  it('moves notes in from the removed part, one per square, without losing their text', () => {
+    const original = createDefaultMap();
+    original.notes = [
+      { id: 1, x: 3, y: 3, label: 'Inside', description: 'Stays', published: true },
+      { id: 2, x: 10, y: 10, label: 'Vault', description: 'The key is fake', published: true },
+      { id: 3, x: 20, y: 0, label: 'Gate', description: 'Guarded' },
+    ];
+    for (const note of original.notes) original.tiles[note.y][note.x] = { type: 'floor', noteId: note.id };
+    const resized = resizeMapContent(original, 4, 4);
+    expect(resized.notes[0]).toBe(original.notes[0]);
+    expect(resized.notes[1]).toMatchObject({ label: 'Vault', description: 'The key is fake', published: false });
+    expect(resized.notes[2]).toEqual({ ...original.notes[2], x: 3, y: 0 });
+    expect(new Set(resized.notes.map(note => `${note.x},${note.y}`)).size).toBe(3);
+    for (const note of resized.notes) expect(resized.tiles[note.y][note.x].noteId).toBe(note.id);
+    expect(original.notes[1]).toMatchObject({ x: 10, y: 10, published: true });
+    expect(original.tiles[0][3].noteId).toBeUndefined();
+  });
+
+  it('keeps every note even when there are more notes than squares', () => {
+    const original = createDefaultMap();
+    original.notes = [1, 2, 3].map(id => ({ id, x: 10 + id, y: 10, label: `Note ${id}`, description: '' }));
+    const resized = resizeMapContent(original, 1, 2);
+    expect(resized.notes.map(note => note.label)).toEqual(['Note 1', 'Note 2', 'Note 3']);
+    expect(resized.notes.every(note => note.x === 0 && note.y >= 0 && note.y < 2)).toBe(true);
   });
 });
 

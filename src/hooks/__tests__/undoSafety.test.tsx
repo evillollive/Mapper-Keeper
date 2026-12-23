@@ -73,3 +73,40 @@ describe('changing the theme of a generated level', () => {
     expect(result.current.map.meta.theme).toBe('castle');
   });
 });
+
+describe('Undo after changing a level setting', () => {
+  it('keeps the new name and tile size, and only reverses the edit', async () => {
+    const result = await setup();
+    act(() => { result.current.addNote(1, 1); });
+    act(() => { result.current.addNote(2, 2); });
+    act(() => result.current.undo());
+    act(() => result.current.setMapName('Sunken Hall'));
+    act(() => result.current.setTileSize(48));
+    act(() => result.current.undo());
+    expect(result.current.map.notes).toHaveLength(0);
+    expect(result.current.map.meta).toMatchObject({ name: 'Sunken Hall', tileSize: 48 });
+    act(() => result.current.redo());
+    act(() => result.current.redo());
+    expect(result.current.map.notes).toHaveLength(2);
+    expect(result.current.map.meta).toMatchObject({ name: 'Sunken Hall', tileSize: 48 });
+  });
+
+  it('keeps a name given from the level tabs', async () => {
+    const result = await setup();
+    act(() => { result.current.addNote(1, 1); });
+    act(() => result.current.renameLevel(0, 'Crypt'));
+    act(() => result.current.undo());
+    expect(result.current.map.notes).toHaveLength(0);
+    expect(result.current.map.meta.name).toBe('Crypt');
+  });
+
+  it('undoes a theme change on its own', async () => {
+    const result = await setup();
+    const theme = result.current.map.meta.theme;
+    act(() => { result.current.addNote(1, 1); });
+    act(() => result.current.setTheme('castle'));
+    act(() => result.current.undo());
+    expect(result.current.map.meta.theme).toBe(theme);
+    expect(result.current.map.notes).toHaveLength(1);
+  });
+});

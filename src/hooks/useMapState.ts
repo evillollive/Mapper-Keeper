@@ -80,7 +80,7 @@ export function useMapState() {
   // ── Sub-hooks ─────────────────────────────────────────────────────────
 
   const history = useMapHistory(setProject, debouncedSave, activeLevelIndex);
-  const { pushHistory, undo, redo, canUndo, canRedo } = history;
+  const { pushHistory, keepInHistory, undo, redo, canUndo, canRedo } = history;
   const { setPublicName, setSecretDiscovered } = useAudienceEditing(setProject, debouncedSave, activeLevelIndex, pushHistory);
 
   const persistence = useMapPersistence(
@@ -103,7 +103,7 @@ export function useMapState() {
     history.historyRef, history.getHistory,
     history.setCanUndo, history.setCanRedo,
     syncIdsToLevel, setSelectedNoteId,
-    project.levels.length, prepareReplacement,
+    project.levels.length, prepareReplacement, keepInHistory,
   );
   const {
     switchLevel, addLevel, renameLevel, deleteLevel,
@@ -117,6 +117,7 @@ export function useMapState() {
     useTileEditing(map, setProject, debouncedSave, activeLevelIndex, pushHistory);
 
   const setMapName = useCallback((name: string) => {
+    keepInHistory({ name }, activeLevelIndex);
     setProject(prev => {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({
         ...m, meta: { ...m.meta, name },
@@ -124,7 +125,7 @@ export function useMapState() {
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const resizeMap = useCallback((width: number, height: number) => {
     if (width === map.meta.width && height === map.meta.height) return;
@@ -290,18 +291,21 @@ export function useMapState() {
   // ── Theme ─────────────────────────────────────────────────────────────
 
   const setTileSize = useCallback((tileSize: number) => {
+    keepInHistory({ tileSize }, activeLevelIndex);
     setProject(prev => {
       const updated = updateActiveLevel(prev, activeLevelIndex, m => ({ ...m, meta: { ...m.meta, tileSize } }));
       debouncedSave(updated);
       return updated;
     });
-  }, [setProject, activeLevelIndex, debouncedSave]);
+  }, [setProject, activeLevelIndex, debouncedSave, keepInHistory]);
 
   const setTheme = useCallback((theme: string, preserveExisting = false) => {
     setProject(prev => {
       const prevMap = prev.levels[activeLevelIndex];
       const previousTheme = prevMap.meta.theme ?? 'dungeon';
       if (theme === previousTheme) return prev;
+      // Always its own Undo step, so undoing another edit never changes the theme too.
+      pushHistory(prevMap, activeLevelIndex);
       const updated = updateActiveLevel(prev, activeLevelIndex, m => {
         let newTiles = m.tiles;
         let newNotes = m.notes;
@@ -312,12 +316,10 @@ export function useMapState() {
             mutated = true;
             return { ...t, theme: previousTheme };
           }));
-          if (mutated) { pushHistory(m, activeLevelIndex); newTiles = stamped; }
+          if (mutated) newTiles = stamped;
         } else {
           const { notes: themed, removedIds } = reThemeNotes(m.notes, m.tiles, theme);
           newNotes = themed;
-          // Relabelling cannot be worked out backwards, so Undo has to restore it.
-          if (themed !== m.notes) pushHistory(m, activeLevelIndex);
           if (removedIds.size > 0) {
             newTiles = m.tiles.map(row => row.map(t =>
               t.noteId !== undefined && removedIds.has(t.noteId) ? { ...t, noteId: undefined } : t,

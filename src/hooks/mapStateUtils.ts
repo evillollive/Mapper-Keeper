@@ -198,10 +198,37 @@ export function restoreHistorySnapshot(map: DungeonMap, snap: HistorySnapshot): 
   };
 }
 
+/**
+ * Notes hold the GM's writing, so a smaller map moves them in from the removed
+ * part instead of dropping them: to the nearest square without a note. A moved
+ * note turns private, because its new square may already be revealed to players.
+ */
+function moveNotesInside(notes: MapNote[], tiles: Tile[][], width: number, height: number) {
+  const outside = (note: MapNote) => note.x < 0 || note.y < 0 || note.x >= width || note.y >= height;
+  if (!notes.some(outside)) return { notes, tiles };
+  const taken = new Set(notes.filter(note => !outside(note)).map(note => `${note.x},${note.y}`));
+  const newTiles = tiles.map(row => [...row]);
+  const moved = notes.map(note => {
+    if (!outside(note)) return note;
+    const edge = { x: Math.min(Math.max(note.x, 0), width - 1), y: Math.min(Math.max(note.y, 0), height - 1) };
+    let best = edge;
+    let bestDistance = Infinity;
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const distance = (x - edge.x) ** 2 + (y - edge.y) ** 2;
+      if (distance < bestDistance && !taken.has(`${x},${y}`)) { best = { x, y }; bestDistance = distance; }
+    }
+    taken.add(`${best.x},${best.y}`);
+    newTiles[best.y][best.x] = { ...newTiles[best.y][best.x], noteId: note.id };
+    return { ...note, ...best, ...(note.published ? { published: false } : {}) };
+  });
+  return { notes: moved, tiles: newTiles };
+}
+
 export function resizeMapContent(map: DungeonMap, width: number, height: number): DungeonMap {
-  const tiles: Tile[][] = Array.from({ length: height }, (_, y) =>
+  const cropped: Tile[][] = Array.from({ length: height }, (_, y) =>
     Array.from({ length: width }, (_, x): Tile => map.tiles[y]?.[x] ?? { type: 'empty' })
   );
+  const { notes, tiles } = moveNotesInside(map.notes, cropped, width, height);
   const tokens = (map.tokens ?? []).filter(token => {
     const size = Math.max(1, Math.floor(token.size ?? 1));
     return token.x >= 0 && token.y >= 0 && token.x + size <= width && token.y + size <= height;
@@ -210,6 +237,7 @@ export function resizeMapContent(map: DungeonMap, width: number, height: number)
     ...map,
     meta: { ...map.meta, width, height },
     tiles,
+    notes,
     fog: resizeFogGrid(map.fog, width, height, true),
     explored: map.explored ? resizeFogGrid(map.explored, width, height, false) : undefined,
     tokens,

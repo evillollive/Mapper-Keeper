@@ -1438,6 +1438,9 @@ function App() {
               onFillRegion={(region, tile) => setTiles(Array.from({ length: region.w * region.h }, (_, index) => ({
                 x: region.x + index % region.w, y: region.y + Math.floor(index / region.w), type: tile,
               })))}
+              onCopyRegion={handleCopySelection}
+              onCutRegion={handleCutSelection}
+              onPasteRegion={getClipboard() ? handlePasteClipboard : undefined}
               onMoveRegion={(region, dx, dy) => {
                 moveRegion(region, dx, dy);
                 setSelection({ ...region, x: region.x + dx, y: region.y + dy });

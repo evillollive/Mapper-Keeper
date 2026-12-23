@@ -49,9 +49,12 @@ const CustomThemeDialog: React.FC<CustomThemeDialogProps> = ({
   onClose,
 }) => {
   const initial = customThemes.find(t => t.id === activeThemeId) ?? customThemes[0] ?? newThemeFromBase('dungeon');
-  const focusTrapRef = useFocusTrap();
   const [draft, setDraft] = useState<CustomThemeDefinition>(initial);
   const [selectedId, setSelectedId] = useState<string>(initial.id);
+  const [unedited, setUnedited] = useState(draft);
+  const focusTrapRef = useFocusTrap({ onEscape: () => {
+    if (draft === unedited || window.confirm('Close without saving your theme changes?')) onClose();
+  } });
   const baseTheme = useMemo(() => getThemeWithCustom(draft.baseThemeId), [draft.baseThemeId]);
 
   const selectTheme = (id: string) => {
@@ -59,12 +62,14 @@ const CustomThemeDialog: React.FC<CustomThemeDialogProps> = ({
       const next = newThemeFromBase('dungeon');
       setSelectedId(next.id);
       setDraft(next);
+      setUnedited(next);
       return;
     }
     const existing = customThemes.find(t => t.id === id);
     if (existing) {
       setSelectedId(existing.id);
       setDraft(existing);
+      setUnedited(existing);
     }
   };
 
@@ -133,6 +138,7 @@ const CustomThemeDialog: React.FC<CustomThemeDialogProps> = ({
     onSetTheme(clean.id);
     setSelectedId(clean.id);
     setDraft(clean);
+    setUnedited(clean);
   };
 
   return (
