@@ -221,6 +221,33 @@ export const EDIT_ACTIONS = [
     },
   },
   {
+    id: 'fog-then-undo', weight: 2,
+    pick: rng => ({ x: 1 + rng.int(6), y: 1 + rng.int(6) }),
+    say: p => `Add a token at ${p.x},${p.y}, turn fog on or off in Fog setup, then press Undo once`,
+    async run(h, p, level) {
+      await placeObject(h, 'token', p);
+      await h.closePanels();
+      await h.settle();
+      await h.palette('Toggle Edit / Fog setup');
+      const tools = h.page.getByRole('navigation', { name: 'Fog setup tools' });
+      const expand = h.button('Expand toolbar', tools);
+      await tools.waitFor();
+      if (await expand.count()) await h.click(expand);
+      await tools.getByRole('switch', { name: 'Enable fog-of-war' }).setChecked(!level.fogEnabled);
+      await h.settle();
+      await h.closePanels();
+      await h.page.locator('#dm-canvas-area').focus(); // Shortcuts do nothing while a form control has focus.
+      await h.palette('Toggle Edit / Fog setup');
+      await h.closePanels();
+      await h.palette('Undo');
+    },
+    check: (before, after) => {
+      if ((levelOf(after).tokens?.length ?? 0) !== (levelOf(before).tokens?.length ?? 0)) return [bug('action-result', 'Undo after a fog change did not take back the token')];
+      return !levelOf(after).fogEnabled === !levelOf(before).fogEnabled
+        ? [bug('undo-extra', 'Undo turned fog back on or off along with the last edit', `Fog was set to ${!levelOf(before).fogEnabled}, and Undo put it back.`)] : [];
+    },
+  },
+  {
     id: 'rename-then-undo', weight: 1,
     pick: rng => ({ x: 1 + rng.int(6), y: 1 + rng.int(6), name: `GMONLY_ hall ${rng.int(900)}` }),
     say: p => `Add a token at ${p.x},${p.y}, rename the level to "${p.name}", then press Undo once`,

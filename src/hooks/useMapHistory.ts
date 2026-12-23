@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from 'react';
-import type { DungeonMap, DungeonProject, MapMeta } from '../types/map';
+import type { DungeonMap, DungeonProject } from '../types/map';
 import type { HistorySnapshot, LevelHistory } from './mapStateUtils';
 import { createHistorySnapshot, MAX_HISTORY_SIZE, restoreHistorySnapshot, updateActiveLevel } from './mapStateUtils';
 
@@ -31,12 +31,13 @@ export function useMapHistory(
   }, [getHistory]);
 
   /**
-   * Level name and tile size are settings, not Undo steps. Writing them into the
-   * saved steps too stops Undo or Redo of another edit from putting back old values.
+   * Settings such as the level name, fog switches and art style are not Undo steps.
+   * Writing them into the saved steps too stops Undo or Redo of another edit from
+   * putting back old values. Safe to repeat, so it can run inside a state updater.
    */
-  const keepInHistory = useCallback((settings: Partial<Pick<MapMeta, 'name' | 'tileSize'>>, levelIdx: number) => {
+  const keepInHistory = useCallback((settings: (snap: HistorySnapshot) => Partial<HistorySnapshot>, levelIdx: number) => {
     const h = getHistory(levelIdx);
-    const amend = (snap: HistorySnapshot): HistorySnapshot => ({ ...snap, meta: { ...snap.meta, ...settings } });
+    const amend = (snap: HistorySnapshot): HistorySnapshot => ({ ...snap, ...settings(snap) });
     h.past = h.past.map(amend);
     h.future = h.future.map(amend);
   }, [getHistory]);

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import type { DungeonMap, DungeonProject, StairLink } from '../types/map';
-import type { LevelHistory } from './mapStateUtils';
+import type { HistorySnapshot, LevelHistory } from './mapStateUtils';
 import { createDefaultMap } from './mapStateUtils';
 
 export function useLevelManagement(
@@ -16,7 +16,7 @@ export function useLevelManagement(
   setSelectedNoteId: React.Dispatch<React.SetStateAction<number | null>>,
   levelCount: number,
   prepareReplacement: (reason: 'Delete level') => boolean,
-  keepInHistory: (settings: { name: string }, levelIdx: number) => void,
+  keepInHistory: (settings: (snap: HistorySnapshot) => Partial<HistorySnapshot>, levelIdx: number) => void,
 ) {
   const switchLevel = useCallback((idx: number) => {
     setProject(prev => {
@@ -59,7 +59,7 @@ export function useLevelManagement(
 
   const renameLevel = useCallback((idx: number, name: string) => {
     if (idx < 0 || idx >= levelCount) return;
-    keepInHistory({ name }, idx);
+    keepInHistory(snap => ({ meta: { ...snap.meta, name } }), idx);
     setProject(prev => {
       if (idx < 0 || idx >= prev.levels.length) return prev;
       const newLevels = prev.levels.map((lvl, i) =>

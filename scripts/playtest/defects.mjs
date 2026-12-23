@@ -19,4 +19,5 @@ export const DEFECTS = [
   { id: 'blank-does-nothing', what: '"Pause / blank now" leaves the map on the player screen', file: 'src/hooks/useLocalDisplay.ts', find: 'c.epoch = crypto.randomUUID();\n      send();\n    }\n    setLive(false);', replace: '}\n    setLive(false);', persona: 'runner', expect: 'player-screen' },
   { id: 'command-crash', what: 'One command crashes the app', file: 'src/components/CommandPalette.tsx', find: 'requestAnimationFrame(() => item.action());', replace: "requestAnimationFrame(() => { if (item.label.startsWith('Zoom')) throw new Error('planted'); item.action(); });", persona: 'keyboard', expect: 'crash' },
   { id: 'phone-overflow', what: 'The session screen is too wide for a phone', file: 'src/session-workspace.css', find: '.session-workspace, .display-neutral {', replace: '.session-workspace, .display-neutral { min-width: 700px;', persona: 'phone-runner', expect: 'overflow' },
+  { id: 'undo-takes-fog', what: 'Undo also puts the fog switch back', file: 'src/hooks/useMapState.ts', find: 'keepInHistory(() => ({ fogEnabled: enabled }), activeLevelIndex);', replace: '', persona: 'prepper', expect: 'undo-extra' },
 ];
