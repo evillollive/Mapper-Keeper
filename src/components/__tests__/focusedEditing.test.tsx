@@ -167,7 +167,7 @@ describe('focused editing contracts', () => {
       activeTool: 'stamp', selectedStampId: null, themeId: 'dungeon', onSetTool: vi.fn(), onSelectStamp: vi.fn(), onClearStamps: vi.fn(),
       customStamps: [{ id: 'custom-test', name: 'My Lantern', category: 'custom', viewBox: '0 0 1 1' }],
     };
-    const { unmount } = render(<StampPicker {...p} />);
+    const { unmount } = render(<StampPicker {...p} selectedStampId="custom-test" />);
     fireEvent.change(screen.getByLabelText('Search stamps'), { target: { value: 'My Lantern' } });
     fireEvent.click(screen.getByRole('button', { name: 'Favorite My Lantern' }));
     unmount();

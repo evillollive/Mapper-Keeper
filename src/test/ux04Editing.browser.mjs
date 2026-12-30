@@ -151,13 +151,13 @@ for (const engine of (process.env.QA_ENGINES ?? 'chromium,firefox,webkit').split
     await close();
 
     // Real mouse stroke plus native pointer cancellation. Hover must not become a second pointer.
-    await page.getByLabel('Active building tool').selectOption('paint');
+    await page.locator('[data-tool="paint"]').click();
     const canvas = page.getByRole('application');
     const point = async (x, y) => {
       const box = await canvas.boundingBox();
       return { x: box.x + (x + 0.5) * box.width / 20, y: box.y + (y + 0.5) * box.height / 20 };
     };
-    await page.getByLabel('Active building tool').selectOption('room-poly');
+    await page.locator('[data-tool="room-poly"]').click();
     for (const [x, y] of [[16, 2], [18, 2], [18, 4]]) {
       const vertex = await point(x, y);
       await page.mouse.click(vertex.x, vertex.y);
@@ -167,6 +167,7 @@ for (const engine of (process.env.QA_ENGINES ?? 'chromium,firefox,webkit').split
     await command('edit.undo').click();
     assert.equal((await currentMap()).roomShapes.length, 1);
     await command('panel.decorate').click();
+    await page.getByRole('tab', { name: 'Tokens', exact: true }).click();
     await page.getByRole('button', { name: 'Move token tool', exact: true }).click();
     const tokenStart = await point(13, 12), tokenEnd = await point(14, 13);
     await page.mouse.move(tokenStart.x, tokenStart.y); await page.mouse.down();
@@ -177,7 +178,7 @@ for (const engine of (process.env.QA_ENGINES ?? 'chromium,firefox,webkit').split
     assert.equal((await currentMap()).tokens[0].x, 13);
     await close();
     await command('panel.build').click();
-    await page.getByLabel('Active building tool').selectOption('paint');
+    await page.locator('[data-tool="paint"]').click();
     const a = await point(2, 15), b = await point(6, 15);
     await page.mouse.move(a.x, a.y); await page.mouse.down();
     await page.mouse.move(b.x, b.y, { steps: 8 });

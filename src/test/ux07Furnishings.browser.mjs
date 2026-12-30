@@ -11,7 +11,7 @@ export default async function runFurnishingJourney(tab, { output }) {
   const saved = () => tab.getByText('Saved on this device', { exact: true }).waitFor();
   await saved();
   await tab.getByRole('button', { name: 'Decorate', exact: true }).click();
-  await tab.getByRole('tab', { name: /Show.*Theme stamps/ }).click();
+  await tab.getByLabel('Stamp category').selectOption('theme');
   assert(await tab.getByRole('button', { name: /^Folio / }).count() === 24, 'Expected 24 named furnishings');
   const backup = async () => JSON.parse(await downloadExportText(tab, 'backup')).project;
   const reference = (await backup()).levels[0];
@@ -51,7 +51,7 @@ export default async function runFurnishingJourney(tab, { output }) {
   await saved();
   assert((await backup()).levels[0].stamps.at(-1).rotation === 45, 'Reload lost transform');
   await tab.getByRole('button', { name: 'Decorate', exact: true }).click();
-  await tab.getByRole('tab', { name: /Show.*Theme stamps/ }).click();
+  await tab.getByLabel('Stamp category').selectOption('theme');
   await tab.screenshot({ path: join(output, 'editor.png') });
   const svg = await downloadExportText(tab, 'svg');
   assert(!svg.includes('sealed route ledger') && svg.includes('opacity="0.65"'), 'SVG privacy or opacity failed');

@@ -5,7 +5,7 @@ import TokenToolsSection from './TokenToolsSection';
 import ActionButton from './ActionButton';
 
 interface TacticalToolsTabProps {
-  section?: 'decorate' | 'tactical' | 'dm';
+  section?: 'tokens' | 'markers' | 'tactical' | 'dm';
   activeTool: ToolType;
   onSetTool: (tool: ToolType) => void;
   fogEnabled: boolean;
@@ -46,7 +46,7 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
 }) => {
   return (
     <>
-      {section !== 'decorate' && <>
+      {(section === 'tactical' || section === 'dm') && <>
       {section === 'tactical' && <ActionButton id="view.viewMode">Open fog setup</ActionButton>}
       <div className="toolbar-section">
         <div className="toolbar-label">FOG OF WAR</div>
@@ -139,13 +139,9 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
       </div>
 
       </>}
-      {section !== 'tactical' && <>
-      {section === 'decorate' && <>
-        <ActionButton id="tool.note">Add note</ActionButton>
-        <TokenToolsSection activeTool={activeTool} onSetTool={onSetTool} />
-      </>}
+      {section === 'tokens' && <TokenToolsSection activeTool={activeTool} onSetTool={onSetTool} />}
 
-      <div className="toolbar-section">
+      {(section === 'markers' || section === 'dm') && <div className="toolbar-section">
         <div className="toolbar-label">MARKERS</div>
         <button
           type="button"
@@ -241,10 +237,8 @@ const TacticalToolsTab: React.FC<TacticalToolsTabProps> = ({
           />
           <span className="toolbar-value-display">{markerSize}</span>
         </div>
-      </div>
-
-      </>}
-      {section !== 'decorate' && <div className="toolbar-section">
+      </div>}
+      {(section === 'tactical' || section === 'dm') && <div className="toolbar-section">
         <div className="toolbar-label">LIGHT</div>
         <button
           type="button"

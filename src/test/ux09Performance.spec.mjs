@@ -189,7 +189,7 @@ for (const repetition of [1, 2, 3]) {
         assert(box, 'Missing editor canvas');
         return { x: box.x + (x + 0.5) * box.width / 128, y: box.y + (y + 0.5) * box.height / 128 };
       };
-      await page.getByLabel('Active building tool').selectOption('paint');
+      await page.locator('[data-tool="paint"]').click();
       await page.getByLabel('Active material', { exact: true }).selectOption('water');
       await frame();
       if (cdp && repetition === 1) {
@@ -218,6 +218,7 @@ for (const repetition of [1, 2, 3]) {
       await saved();
       assert.deepEqual((await readMap()).tiles[23], imported.tiles[23], 'Stroke must undo as one action');
       await page.locator('[data-action="panel.decorate"]').filter({ visible: true }).first().click();
+      await page.getByRole('tab', { name: 'Tokens', exact: true }).click();
       await page.getByRole('button', { name: 'Move token tool', exact: true }).click();
       await page.getByRole('button', { name: 'Fit map to screen', exact: true }).click();
       const tokenStart = await point(3, 3);

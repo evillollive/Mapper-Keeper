@@ -11,6 +11,8 @@ import { FOLIO_MANIFEST, isUnavailableFolio } from '../themes/folio-v1/manifest'
 import '../themes/folio-v1/preview.css';
 import type { FloorMaterialId } from '../types/map';
 import FloorMaterialPicker from './FloorMaterialPicker';
+import ActionButton from './ActionButton';
+import { FavoriteMark, FavoriteToggle, FavoritesFilter } from './FavoriteControls';
 
 interface DrawToolsTabProps {
   objectControls?: React.ReactNode;
@@ -84,22 +86,29 @@ interface DrawToolsTabProps {
   onUpdateRoomShape?: (id: number, changes: Partial<Omit<import('../types/map').RoomShape, 'id'>>) => void;
 }
 
-const TOOLS: { id: ToolType; label: string; shortcut: string; icon: string }[] = [
-  { id: 'paint',      label: 'Paint',       shortcut: 'P', icon: '✏️' },
-  { id: 'erase',      label: 'Erase',       shortcut: 'E', icon: '🧹' },
-  { id: 'fill',       label: 'Fill',        shortcut: 'F', icon: '🪣' },
-  { id: 'note',       label: 'Add note',    shortcut: 'N', icon: '📍' },
-  { id: 'line',       label: 'Line',        shortcut: 'L', icon: '📏' },
-  { id: 'rect',       label: 'Rectangle',   shortcut: 'R', icon: '⬛' },
-  { id: 'room-rect',  label: 'Room Rect',   shortcut: 'Q', icon: '🏛️' },
-  { id: 'room-circle', label: 'Room Circle', shortcut: 'Shift+C', icon: '⭕' },
-  { id: 'room-poly', label: 'Room Poly',  shortcut: 'Shift+P', icon: '🔷' },
-  { id: 'room-cut',   label: 'Room Cut',    shortcut: 'Shift+Q', icon: '✂️' },
-  { id: 'door',       label: 'Door',        shortcut: '', icon: '🚪' },
-  { id: 'select',     label: 'Select',      shortcut: 'S', icon: '⬜' },
-  { id: 'wall',       label: 'Wall',        shortcut: 'W', icon: '🧱' },
-  { id: 'path',       label: 'Path',        shortcut: 'Shift+W', icon: '🛤️' },
-  { id: 'river',      label: 'River',       shortcut: 'U', icon: '🌊' },
+interface BuildTool { id: ToolType; label: string; shortcut: string }
+/** Every building tool, always in view, grouped by what it draws. */
+const TOOL_GROUPS: { heading: string; tools: BuildTool[] }[] = [
+  { heading: 'Draw', tools: [
+    { id: 'paint', label: 'Paint', shortcut: 'P' },
+    { id: 'erase', label: 'Erase', shortcut: 'E' },
+    { id: 'fill', label: 'Fill', shortcut: 'F' },
+    { id: 'line', label: 'Line', shortcut: 'L' },
+    { id: 'rect', label: 'Rectangle', shortcut: 'R' },
+    { id: 'select', label: 'Select', shortcut: 'S' },
+  ] },
+  { heading: 'Rooms', tools: [
+    { id: 'room-rect', label: 'Room Rect', shortcut: 'Q' },
+    { id: 'room-circle', label: 'Room Circle', shortcut: 'Shift+C' },
+    { id: 'room-poly', label: 'Room Poly', shortcut: 'Shift+P' },
+    { id: 'room-cut', label: 'Room Cut', shortcut: 'Shift+Q' },
+  ] },
+  { heading: 'Walls and ways', tools: [
+    { id: 'wall', label: 'Wall', shortcut: 'W' },
+    { id: 'door', label: 'Door', shortcut: '' },
+    { id: 'path', label: 'Path', shortcut: 'Shift+W' },
+    { id: 'river', label: 'River', shortcut: 'U' },
+  ] },
 ];
 
 const ROOM_HINT = 'Drag to draw a room. Rooms that touch merge into one space. Alt (Option) + drag moves a room.';
@@ -187,50 +196,43 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
     return [...ALL_TILE_TYPES, ...custom];
   }, [theme.tiles]);
 
+  const shownTiles = paletteTiles.filter(tile => tileLabel(tile).toLowerCase().includes(materialQuery.trim().toLowerCase()) &&
+    (!favoritesOnly || favorites.includes(tile)));
+
   return (
     <>
-      {section === 'decorate' && objectControls}
       {section === 'build' && <>
-      <div className="focused-tool-material">
-      <label className="active-material">Tool
-        <select aria-label="Active building tool" value={TOOLS.some(t => t.id === activeTool) ? activeTool : ''} onChange={e => onSetTool(e.target.value as ToolType)}>
-          <option value="" disabled>Choose a building tool</option>
-          {TOOLS.filter(t => t.id !== 'note').map(t => <option key={t.id} value={t.id}>{t.shortcut ? `${t.label} (${t.shortcut})` : t.label}</option>)}
-        </select>
-      </label>
-      <label className="active-material">Material
-        <select aria-label="Active material" value={activeTile} onChange={event => onSetTile(event.target.value as TileType)}>
-          {paletteTiles.map(tile => <option key={tile} value={tile}>{tileLabel(tile)}</option>)}
-        </select>
-      </label>
-      {TOOL_HINTS[activeTool] && <p className="tool-hint" role="note">{TOOL_HINTS[activeTool]}</p>}
-      </div>
-      {themeId === FOLIO_MANIFEST.themeId && activeTile === 'floor' && onSetFloorMaterial &&
-        <FloorMaterialPicker value={activeFloorMaterial} onChange={onSetFloorMaterial} />}
-      {objectControls}
-      <details className="tool-discovery">
-      <summary>All building tools and shortcuts</summary>
-      <div className="toolbar-section build-tool-grid">
-        <div className="toolbar-label">TOOLS</div>
-        {TOOLS.filter(tool => tool.id !== 'note').map(tool => (
-          <button
-            key={tool.id}
-            type="button"
-            className={`tool-btn ${activeTool === tool.id ? 'active' : ''}`}
-            onClick={() => onSetTool(tool.id)}
-            title={tool.id === 'door' ? 'Door: click a wall to place one door. Uses the selected door style.'
-              : tool.id === 'room-rect' ? 'Room Rect [Q]: drag to draw. Alt (Option) + drag moves a room.'
-              : `${tool.label} [${tool.shortcut}]`}
-            aria-label={`${tool.label} tool`}
-            aria-pressed={activeTool === tool.id}
-            aria-keyshortcuts={tool.shortcut || undefined}
-          >
-            <span className="tool-name">{tool.label}</span>
-            {tool.shortcut && <span className="tool-shortcut" aria-hidden="true">[{tool.shortcut}]</span>}
-          </button>
+      <div className="build-tools">
+        {TOOL_GROUPS.map(group => (
+          <div key={group.heading} className="build-tool-group" role="group" aria-label={group.heading}>
+            {group.tools.map(tool => (
+              <button
+                key={tool.id}
+                type="button"
+                data-tool={tool.id}
+                className={`tool-btn ${activeTool === tool.id ? 'active' : ''}`}
+                onClick={() => onSetTool(tool.id)}
+                title={tool.id === 'door' ? 'Door: click a wall to place one door. Uses the selected door style.'
+                  : tool.id === 'room-rect' ? 'Room Rect [Q]: drag to draw. Alt (Option) + drag moves a room.'
+                  : `${tool.label} [${tool.shortcut}]`}
+                aria-label={`${tool.label} tool`}
+                aria-pressed={activeTool === tool.id}
+                aria-keyshortcuts={tool.shortcut || undefined}
+              >
+                {tool.label}
+              </button>
+            ))}
+          </div>
         ))}
       </div>
-      </details>
+      {TOOL_HINTS[activeTool] && <p className="tool-hint" role="note">{TOOL_HINTS[activeTool]}</p>}
+      {activeTool === 'select' && <div className="panel-quick-actions">
+        <ActionButton id="edit.copy">Copy</ActionButton>
+        <ActionButton id="edit.cut">Cut</ActionButton>
+        <ActionButton id="edit.paste">Paste</ActionButton>
+      </div>}
+      {themeId === FOLIO_MANIFEST.themeId && activeTile === 'floor' && onSetFloorMaterial &&
+        <FloorMaterialPicker value={activeFloorMaterial} onChange={onSetFloorMaterial} />}
 
       {/* Wall & Path tool settings — shown when wall/path tool is active */}
       {(activeTool === 'wall' || activeTool === 'wall-erase') && (
@@ -461,17 +463,26 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
         </label>
       </div>}
 
-      {section === 'build' && <div className="toolbar-section">
-        <div className="toolbar-label">TILES</div>
-        <label className="asset-search">Search materials<input type="search" value={materialQuery} onChange={e => setMaterialQuery(e.target.value)} /></label>
-        <button type="button" className="tool-btn" aria-pressed={favoritesOnly} onClick={() => setFavoritesOnly(!favoritesOnly)}>Favorite materials only</button>
+      {section === 'build' && <div className="asset-picker">
+        <h3>Material</h3>
+        <div className="asset-current">
+          <TilePreview type={activeTile} size={28} themeId={themeId} customThemes={customThemes} />
+          <select className="asset-category" aria-label="Active material" value={activeTile} onChange={event => onSetTile(event.target.value as TileType)}>
+            {paletteTiles.map(tile => <option key={tile} value={tile}>{tileLabel(tile)}</option>)}
+          </select>
+          <FavoriteToggle compact name={`${tileLabel(activeTile)} material`} on={favorites.includes(activeTile)} onToggle={() => toggle(activeTile)} />
+        </div>
+        <div className="asset-find">
+          <input type="search" aria-label="Search materials" placeholder="Search materials" value={materialQuery} onChange={e => setMaterialQuery(e.target.value)} />
+          <FavoritesFilter label="Favorite materials only" on={favoritesOnly} onToggle={() => setFavoritesOnly(!favoritesOnly)} />
+        </div>
         {error && <p role="status">{error}</p>}
-        <div className="tile-palette">
-          {paletteTiles.filter(tile => tileLabel(tile).toLowerCase().includes(materialQuery.trim().toLowerCase()) &&
-            (!favoritesOnly || favorites.includes(tile))).map(tileType => (
-            <div className="asset-card" key={tileType}>
+        <div className="tile-palette" role="group" aria-label="Available materials">
+          {shownTiles.map(tileType => (
             <button
+              key={tileType}
               type="button"
+              data-tile={tileType}
               className={`tile-btn ${activeTile === tileType ? 'active' : ''}`}
               onClick={() => onSetTile(tileType)}
               title={tileLabel(tileType)}
@@ -480,13 +491,13 @@ const DrawToolsTab: React.FC<DrawToolsTabProps> = ({
             >
               <TilePreview type={tileType} size={22} themeId={themeId} customThemes={customThemes} />
               <span className="tile-btn-label">{tileLabel(tileType)}</span>
+              {favorites.includes(tileType) && <FavoriteMark />}
             </button>
-            <button type="button" className="asset-favorite" aria-label={`Favorite ${tileLabel(tileType)} material`} aria-pressed={favorites.includes(tileType)}
-              onClick={() => toggle(tileType)}>{favorites.includes(tileType) ? 'Favorited' : 'Favorite'}</button>
-            </div>
           ))}
         </div>
+        {shownTiles.length === 0 && <p>No matching materials. Change the search or favorites filter.</p>}
       </div>}
+      {section === 'build' && objectControls}
 
       {/* Art Style Preset picker */}
       {section === 'look' && <>

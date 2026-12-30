@@ -46,6 +46,7 @@ export default async function shell(page, { output, engine }) {
   assert(await page.getByLabel('Active material').isVisible());
   await capture('desktop-build');
   await command('panel.decorate').click();
+  await page.getByRole('tab', { name: 'More', exact: true }).click();
   await page.getByRole('button', { name: 'Add note', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Open scene templates', exact: true }).waitFor();
   await capture('desktop-decorate');

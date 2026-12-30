@@ -366,7 +366,7 @@ The stamp picker can stay focused on the current theme or open up the whole libr
 
 ### Dungeon Folio furnishings
 
-Choose **Dungeon Folio v1**, then **Decorate > Theme** for 24 original furnishings:
+Choose **Dungeon Folio v1**, then **Decorate** and the **Theme** stamp category for 24 original furnishings:
 tables and seating, beds and storage, chapel and dungeon props, vegetation and
 camping gear. The new **The Wayfarer's Refuge** sample combines the full set in
 a 24 x 24 hall, chapel and campsite. **The Keeper's Hall** retains the original

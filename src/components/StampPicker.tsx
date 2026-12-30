@@ -3,6 +3,7 @@ import type { ToolType, StampCategory, StampDef } from '../types/map';
 import { BUILT_IN_STAMPS, STAMP_CATEGORY_LABELS } from '../utils/stampCatalog';
 import { useAssetFavorites } from '../hooks/useAssetFavorites';
 import { FOLIO_THEME_ID } from '../themes/folio-v1/art';
+import { FavoriteMark, FavoriteToggle, FavoritesFilter } from './FavoriteControls';
 
 interface StampPickerProps {
   activeTool: ToolType;
@@ -19,10 +20,10 @@ interface StampPickerProps {
   onDeleteCustomStamp?: (stampId: string) => void;
 }
 
-const STAMP_TOOLS: { id: ToolType; label: string; icon: string; title: string }[] = [
-  { id: 'stamp', label: 'Place', icon: '📌', title: 'Place stamp — click on the map to place the selected stamp' },
-  { id: 'move-stamp', label: 'Move', icon: '✋', title: 'Move stamp — drag placed stamps to reposition them' },
-  { id: 'remove-stamp', label: 'Remove', icon: '🗑', title: 'Remove stamp — click a placed stamp to delete it' },
+const STAMP_TOOLS: { id: ToolType; label: string; title: string }[] = [
+  { id: 'stamp', label: 'Place', title: 'Place stamp — click on the map to place the selected stamp' },
+  { id: 'move-stamp', label: 'Move', title: 'Move stamp — drag placed stamps to reposition them' },
+  { id: 'remove-stamp', label: 'Remove', title: 'Remove stamp — click a placed stamp to delete it' },
 ];
 
 type FilterCategory = 'all' | 'theme' | StampCategory;
@@ -48,6 +49,8 @@ const StampPicker: React.FC<StampPickerProps> = ({
       `${stamp.name} ${stamp.category}`.toLowerCase().includes(query.trim().toLowerCase()) &&
       (!favoritesOnly || favorites.includes(stamp.id)));
   }, [filterCategory, customStamps, themeId, query, favoritesOnly, favorites]);
+
+  const selectedStamp = [...BUILT_IN_STAMPS, ...customStamps].find(stamp => stamp.id === selectedStampId);
 
   const handleCustomUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -76,8 +79,7 @@ const StampPicker: React.FC<StampPickerProps> = ({
   }, [uploadName, onSaveCustomStamp]);
 
   return (
-    <div className="toolbar-section">
-      <div className="toolbar-label">STAMPS</div>
+    <div className="asset-picker">
       {themeId === FOLIO_THEME_ID && <p className="folio-pack-preview">
         Dungeon Folio furnishings v1. Choose Theme to see all 24 pieces.
         Sizes start in a common cell scale; each placed object remains adjustable.
@@ -86,13 +88,17 @@ const StampPicker: React.FC<StampPickerProps> = ({
       {unavailableFolioFurnishings && <p role="status">
         A saved Folio furnishing is unavailable. A placeholder is shown; its saved ID is retained.
       </p>}
-      <label className="asset-search">Search stamps<input type="search" value={query} onChange={e => setQuery(e.target.value)} /></label>
-      <button type="button" className="tool-btn" aria-pressed={favoritesOnly} onClick={() => setFavoritesOnly(!favoritesOnly)}>Favorite stamps only</button>
+      <div className="asset-find">
+        <input type="search" aria-label="Search stamps" placeholder="Search stamps" value={query} onChange={e => setQuery(e.target.value)} />
+        <FavoritesFilter label="Favorite stamps only" on={favoritesOnly} onToggle={() => setFavoritesOnly(!favoritesOnly)} />
+      </div>
+      <select className="asset-category" aria-label="Stamp category" value={filterCategory} onChange={e => setFilterCategory(e.target.value as FilterCategory)}>
+        {FILTER_CATEGORIES.map(cat => <option key={cat} value={cat}>{cat === 'all' ? 'All stamps' : STAMP_CATEGORY_LABELS[cat]}</option>)}
+      </select>
       {error && <p role="status">{error}</p>}
-      <p role="status">{filteredStamps.length} stamps</p>
+      <p role="status" className="sr-only">{filteredStamps.length} stamps</p>
 
-      {/* Stamp tool buttons */}
-      <div className="stamp-tools">
+      <div className="stamp-tools" role="group" aria-label="Stamp tools">
         {STAMP_TOOLS.map(tool => (
           <button
             key={tool.id}
@@ -102,38 +108,15 @@ const StampPicker: React.FC<StampPickerProps> = ({
             title={tool.title}
             aria-label={`${tool.label} stamp tool`}
             aria-pressed={activeTool === tool.id}
-          >
-            <span className="tool-icon" aria-hidden="true">{tool.icon}</span>
-            <span className="tool-name">{tool.label}</span>
-          </button>
+          >{tool.label}</button>
         ))}
-        <button
-          type="button"
-          className="tool-btn"
-          onClick={onClearStamps}
-          title="Remove all placed stamps from the current level"
-          aria-label="Clear all stamps"
-        >
-          <span className="tool-icon" aria-hidden="true">🧹</span>
-          <span className="tool-name">Clear</span>
-        </button>
       </div>
 
-      {/* Category filter tabs */}
-      <div className="stamp-category-tabs" role="tablist" aria-label="Stamp categories">
-        {FILTER_CATEGORIES.map(cat => (
-          <button
-            key={cat}
-            type="button"
-            role="tab"
-            className={`stamp-category-tab ${filterCategory === cat ? 'active' : ''}`}
-            onClick={() => setFilterCategory(cat)}
-            aria-selected={filterCategory === cat}
-            aria-label={`Show ${STAMP_CATEGORY_LABELS[cat]} stamps`}
-          >
-            {STAMP_CATEGORY_LABELS[cat]}
-          </button>
-        ))}
+      <div className="asset-current">
+        {selectedStamp ? <>
+          <span className="asset-current-name">{selectedStamp.name}</span>
+          <FavoriteToggle name={selectedStamp.name} on={favorites.includes(selectedStamp.id)} onToggle={() => toggle(selectedStamp.id)} />
+        </> : <span>Choose a stamp, then click the map.</span>}
       </div>
 
       {/* Stamp grid */}
@@ -186,9 +169,8 @@ const StampPicker: React.FC<StampPickerProps> = ({
                 </svg>
               )}
               <span className="stamp-grid-item-label">{stamp.name}</span>
+              {favorites.includes(stamp.id) && <FavoriteMark />}
             </button>
-            <button type="button" className="asset-favorite" aria-label={`Favorite ${stamp.name}`} aria-pressed={favorites.includes(stamp.id)}
-              onClick={() => toggle(stamp.id)}>{favorites.includes(stamp.id) ? 'Favorited' : 'Favorite'}</button>
             {/* Delete button outside the stamp button to avoid nested interactive elements */}
             {stamp.category === 'custom' && onDeleteCustomStamp && (
               <button
@@ -203,6 +185,9 @@ const StampPicker: React.FC<StampPickerProps> = ({
         ))}
       </div>
       {filteredStamps.length === 0 && <p>No matching stamps. Change the search, category or favorites filter.</p>}
+
+      <button type="button" className="asset-clear" onClick={onClearStamps} title="Remove all placed stamps from the current level"
+        aria-label="Clear all stamps">Clear all stamps on this level</button>
 
       {/* Custom stamp upload UI */}
       {filterCategory === 'custom' && (

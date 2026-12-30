@@ -222,7 +222,7 @@ describe('Folio furnishing kit', () => {
     const setTool = vi.fn();
     render(<StampPicker activeTool="paint" selectedStampId={null} themeId="dungeon-folio-v1"
       onSelectStamp={select} onSetTool={setTool} onClearStamps={vi.fn()} unavailableFolioFurnishings />);
-    fireEvent.click(screen.getByRole('tab', { name: /Show.*Theme stamps/ }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Stamp category' }), { target: { value: 'theme' } });
     expect(screen.getAllByRole('button', { name: /^Folio / })).toHaveLength(24);
     fireEvent.click(screen.getByRole('button', { name: 'Folio bed', exact: true }));
     expect(select).toHaveBeenCalledWith('folio-furnishings-v1-bed');
@@ -238,10 +238,10 @@ describe('Folio furnishing kit', () => {
     const props = { activeTool: 'paint' as const, selectedStampId: null, themeId: 'dungeon-folio-v1',
       onSelectStamp: vi.fn(), onSetTool: vi.fn(), onClearStamps: vi.fn() };
     const { rerender } = render(<StampPicker {...props} />);
-    fireEvent.click(screen.getByRole('tab', { name: /Show.*Nature stamps/ }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Stamp category' }), { target: { value: 'nature' } });
     expect(screen.getAllByRole('button', { name: /^Folio / }).map(button => button.textContent))
       .toEqual(['Folio boulder', 'Folio fern', 'Folio shrub']);
-    fireEvent.click(screen.getByRole('tab', { name: /Show.*Structures stamps/ }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Stamp category' }), { target: { value: 'structures' } });
     expect(screen.getAllByRole('button', { name: /^Folio / })).toHaveLength(1);
     rerender(<StampPicker {...props} themeId="dungeon" />);
     expect(screen.queryByRole('button', { name: /^Folio / })).not.toBeInTheDocument();

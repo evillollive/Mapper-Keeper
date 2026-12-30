@@ -5,7 +5,7 @@ import type { FloorMaterialId } from '../types/map';
 import DrawToolsTab from './DrawToolsTab';
 import TacticalToolsTab from './TacticalToolsTab';
 import AdvancedToolsTab from './AdvancedToolsTab';
-import type { EditorPanel } from '../utils/editorActions';
+import { SIDE_PANELS, type EditorPanel } from '../utils/editorActions';
 import ActionButton from './ActionButton';
 import LevelSettings from './LevelSettings';
 
@@ -19,6 +19,15 @@ const PANELS = [
   { id: 'tactical', label: 'Fog & sight' }, { id: 'notes', label: 'Notes' },
   { id: 'encounter', label: 'Encounter' }, { id: 'info', label: 'Map info' },
 ] as const;
+
+/** Decorate holds four separate jobs, so each gets its own tab instead of one long page. */
+type DecorateTab = 'stamps' | 'tokens' | 'markers' | 'more';
+const DECORATE_TABS: { id: DecorateTab; label: string }[] = [
+  { id: 'stamps', label: 'Stamps' }, { id: 'tokens', label: 'Tokens' },
+  { id: 'markers', label: 'Markers' }, { id: 'more', label: 'More' },
+];
+const decorateTabFor = (tool: ToolType): DecorateTab =>
+  tool.includes('token') ? 'tokens' : tool.includes('marker') ? 'markers' : tool.startsWith('gm') || tool === 'note' ? 'more' : 'stamps';
 
 /* ------------------------------------------------------------------ */
 /*  Props — same as Toolbar (re-export for consumers)                  */
@@ -144,6 +153,19 @@ interface NavigationRailProps {
 
 const NavigationRail: React.FC<NavigationRailProps> = (props) => {
   const activeMode = props.activePanel;
+  const [decorateTab, setDecorateTab] = React.useState(() => decorateTabFor(props.activeTool));
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  // Every panel and tab opens at its top, wherever the last one was scrolled to.
+  React.useLayoutEffect(() => { if (panelRef.current) panelRef.current.scrollTop = 0; }, [activeMode, decorateTab]);
+  const onTabKey = (event: React.KeyboardEvent) => {
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const index = DECORATE_TABS.findIndex(tab => tab.id === decorateTab);
+    const next = DECORATE_TABS[(index + step + DECORATE_TABS.length) % DECORATE_TABS.length].id;
+    setDecorateTab(next);
+    document.getElementById(`decorate-tab-${next}`)?.focus();
+  };
 
   return (
     <div className="nav-rail-container">
@@ -154,22 +176,25 @@ const NavigationRail: React.FC<NavigationRailProps> = (props) => {
       </div>
 
       {/* Contextual sub-panel — swaps based on selected rail mode */}
-      <div
+      {!SIDE_PANELS.includes(activeMode) && <div
+        ref={panelRef}
         className="nav-rail-panel"
         role="region"
         id={`rail-panel-${activeMode}`}
         aria-label={`${PANELS.find(i => i.id === activeMode)?.label ?? ''} tools`}
       >
-        <h2>{PANELS.find(i => i.id === activeMode)?.label}</h2>
+        <div className="panel-heading">
+          <h2>{PANELS.find(i => i.id === activeMode)?.label}</h2>
+          {activeMode === 'build' && <ActionButton id="file.generate">Generate</ActionButton>}
+        </div>
         {activeMode === 'levels' && <LevelSettings />}
-        {['notes', 'encounter', 'info'].includes(activeMode) && <p>Details are open beside the map. Close the panel to return to the canvas.</p>}
-        {activeMode === 'build' && <div className="panel-quick-actions">
-          <ActionButton id="file.generate">Generate</ActionButton>
-          <ActionButton id="edit.copy">Copy</ActionButton>
-          <ActionButton id="edit.cut">Cut</ActionButton>
-          <ActionButton id="edit.paste">Paste</ActionButton>
+        {activeMode === 'decorate' && <div className="decorate-tabs" role="tablist" aria-label="Things to place" onKeyDown={onTabKey}>
+          {DECORATE_TABS.map(tab => <button key={tab.id} type="button" role="tab" id={`decorate-tab-${tab.id}`}
+            aria-selected={decorateTab === tab.id} aria-controls="rail-panel-decorate" tabIndex={decorateTab === tab.id ? 0 : -1}
+            onClick={() => setDecorateTab(tab.id)}>{tab.label}</button>)}
         </div>}
-        {['build', 'decorate', 'look'].includes(activeMode) && (
+        {activeMode === 'decorate' && decorateTab === 'more' && <ActionButton id="tool.note">Add note</ActionButton>}
+        {(activeMode === 'build' || activeMode === 'look' || (activeMode === 'decorate' && decorateTab === 'stamps')) && (
           <DrawToolsTab
             objectControls={props.objectControls}
             section={activeMode === 'build' ? 'build' : activeMode === 'decorate' ? 'decorate' : 'look'}
@@ -233,9 +258,9 @@ const NavigationRail: React.FC<NavigationRailProps> = (props) => {
             onUpdateRoomShape={props.onUpdateRoomShape}
           />
         )}
-        {(activeMode === 'tactical' || activeMode === 'decorate') && (
+        {(activeMode === 'tactical' || (activeMode === 'decorate' && (decorateTab === 'tokens' || decorateTab === 'markers'))) && (
           <TacticalToolsTab
-            section={activeMode === 'decorate' ? 'decorate' : 'tactical'}
+            section={activeMode === 'tactical' ? 'tactical' : decorateTab === 'tokens' ? 'tokens' : 'markers'}
             activeTool={props.activeTool}
             onSetTool={props.onSetTool}
             fogEnabled={props.fogEnabled}
@@ -261,7 +286,7 @@ const NavigationRail: React.FC<NavigationRailProps> = (props) => {
             onClearLightSources={props.onClearLightSources}
           />
         )}
-        {['look', 'levels', 'decorate'].includes(activeMode) && (
+        {(activeMode === 'look' || activeMode === 'levels' || (activeMode === 'decorate' && decorateTab === 'more')) && (
           <AdvancedToolsTab
             section={activeMode === 'look' ? 'look' : activeMode === 'levels' ? 'levels' : 'decorate'}
             activeTool={props.activeTool}
@@ -281,7 +306,8 @@ const NavigationRail: React.FC<NavigationRailProps> = (props) => {
             onOpenSceneTemplates={props.onOpenSceneTemplates}
           />
         )}
-      </div>
+        {activeMode === 'decorate' && props.objectControls}
+      </div>}
     </div>
   );
 };

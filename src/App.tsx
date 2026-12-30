@@ -29,7 +29,7 @@ import { useVisualViewport } from './hooks/useVisualViewport';
 import CommandPalette from './components/CommandPalette';
 import { buildKeyBindings } from './hooks/keyBindings';
 import { roomFillFor } from './utils/roomRasterizer';
-import { buildEditorActions, EDITOR_PANELS, TOOL_ACTIONS, type EditorPanel, type ExtraAction } from './utils/editorActions';
+import { BUILD_TOOLS, buildEditorActions, EDITOR_PANELS, SIDE_PANELS, TOOL_ACTIONS, type EditorPanel, type ExtraAction } from './utils/editorActions';
 import { EditorActionsContext } from './contexts/EditorActionsContext';
 import ActionButton from './components/ActionButton';
 import Icon from './components/Icon';
@@ -61,6 +61,7 @@ import './App.css';
 import './editor-shell.css';
 import './player-preview.css';
 import './controls.css';
+import './editor-panels.css';
 
 const UI_SCALE_PREFERENCE = 'ui-scale';
 const UI_SCALE_STORAGE_KEY = preferenceKey(UI_SCALE_PREFERENCE);
@@ -245,6 +246,8 @@ function App() {
   } = useDrawingTool();
 
   const canvasRef = useRef<MapCanvasHandle>(null);
+  /** The building tool Decorate set aside, to give back when Build opens again. */
+  const [pausedBuildTool, setPausedBuildTool] = useState<ToolType | null>(null);
   const headerRef = useRef<MapHeaderHandle>(null);
   const themeId = map.meta.theme ?? 'dungeon';
   const unavailableFloorMaterials = useMemo(() => map.tiles.some(row =>
@@ -896,6 +899,17 @@ function App() {
   /* eslint-enable react-hooks/refs */
 
   const openPanel = (panel: EditorPanel) => {
+    // A building tool left on in Decorate would paint over the map on the next click. Decorate starts on
+    // Select, which changes nothing by itself, and Build gives back the tool that was in use.
+    if (panel === 'decorate' && activePanel !== 'decorate') {
+      if (activeTool !== 'select' && BUILD_TOOLS.has(activeTool)) {
+        setPausedBuildTool(activeTool);
+        handleSetActiveTool('select');
+      } else if (activePanel === 'build') setPausedBuildTool(null);
+    } else if (panel === 'build' && activePanel !== 'build') {
+      if (activeTool === 'select' || !BUILD_TOOLS.has(activeTool)) handleSetActiveTool(pausedBuildTool ?? 'select');
+      setPausedBuildTool(null);
+    }
     setActivePanel(panel);
     setToolbarCollapsed(false);
     setRightPanelOpen(['notes', 'encounter', 'info'].includes(panel));
@@ -1142,7 +1156,7 @@ function App() {
           />
         )}
         {viewMode === 'gm' ? (
-          <nav aria-label="Edit tools" className={toolbarCollapsed ? 'nav-collapsed' : ''}>
+          <nav aria-label="Edit tools" className={toolbarCollapsed ? 'nav-collapsed' : SIDE_PANELS.includes(activePanel) ? 'nav-rail-only' : ''}>
             <button
               type="button"
               className="panel-toggle toolbar-toggle"

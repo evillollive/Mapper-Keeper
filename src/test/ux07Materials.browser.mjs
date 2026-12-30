@@ -26,7 +26,7 @@ export default async function runMaterialJourney(page) {
     assert(initial.levels[0].tiles[13][6].floorMaterial === 'folio-worn-wood-v1', 'Sample wood missing');
     assert(initial.levels[0].tiles[25][4].floorMaterial === 'folio-earth-v1', 'Sample earth missing');
     await tab.getByRole('button', { name: 'Earth floor', exact: true }).click();
-    await tab.getByLabel('Active building tool').selectOption('paint');
+    await tab.locator('[data-tool="paint"]').click();
     await clickCell(6, 13);
     assert((await backup()).levels[0].tiles[13][6].floorMaterial === 'folio-earth-v1', 'Canvas paint did not store finish');
     await tab.getByRole('button', { name: 'Undo', exact: true }).click();
@@ -38,7 +38,7 @@ export default async function runMaterialJourney(page) {
     assert((await backup()).levels[0].tiles[13][6].floorMaterial === 'folio-earth-v1', 'Material did not survive reload');
     await tab.getByRole('button', { name: 'Build', exact: true }).click();
     await tab.getByRole('button', { name: 'Earth floor', exact: true }).click();
-    await tab.getByLabel('Active building tool').selectOption('fill');
+    await tab.locator('[data-tool="fill"]').click();
     await clickCell(6, 12);
     const filled = (await backup()).levels[0];
     assert(filled.tiles[8][4].floorMaterial === 'folio-earth-v1', 'Connected floor fill incomplete');
@@ -54,7 +54,7 @@ export default async function runMaterialJourney(page) {
     })), 'Floor finish labels are clipped or targets are too short');
     await tab.screenshot({ path: 'docs/media/ux07-materials/editor.png' });
     await tab.getByLabel('Active material').selectOption('trap');
-    await tab.getByLabel('Active building tool').selectOption('paint');
+    await tab.locator('[data-tool="paint"]').click();
     await clickCell(6, 13);
     const trapped = (await backup()).levels[0].tiles[13][6];
     assert(trapped.type === 'trap' && trapped.floorMaterial === 'folio-earth-v1', 'Trap lost its existing floor substrate');

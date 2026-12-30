@@ -270,3 +270,17 @@ describe('ExportDialog behavior', () => {
     });
   });
 });
+
+describe('Decorate tabs', () => {
+  it('shows one kind of thing at a time and moves with the arrow keys', () => {
+    render(<EditorFixture><NavigationRail {...railProps({ activePanel: 'decorate' })} /></EditorFixture>);
+    expect(screen.getByText('Draw panel')).toBeInTheDocument();
+    expect(screen.queryByText('Tactical panel')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Tokens' }));
+    expect(screen.getByText('Tactical panel')).toBeInTheDocument();
+    expect(screen.queryByText('Draw panel')).not.toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Tokens' }), { key: 'ArrowLeft' });
+    expect(screen.getByRole('tab', { name: 'Stamps' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Stamps' })).toHaveFocus();
+  });
+});

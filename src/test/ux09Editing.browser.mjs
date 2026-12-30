@@ -281,7 +281,7 @@ async function point(page, x, y) {
 async function gestures(page) {
   await create(page);
   const canvas = page.getByRole('application');
-  await page.getByLabel('Active building tool').selectOption('paint');
+  await page.locator('[data-tool="paint"]').click();
   const before = await record(page);
   for (const interruption of ['pointercancel', 'Escape', 'blur']) {
     const a = await point(page, 2, 15), b = await point(page, 6, 15);
@@ -305,7 +305,7 @@ async function gestures(page) {
   assert.deepEqual(await currentMap(page), portable(before.project.levels[0]));
   await action(page, 'edit.redo').click();
   assert.deepEqual(await currentMap(page), painted);
-  await page.getByLabel('Active building tool').selectOption('room-poly');
+  await page.locator('[data-tool="room-poly"]').click();
   for (const [x, y] of [[12, 2], [15, 2], [15, 5]]) {
     const vertex = await point(page, x, y);
     await page.mouse.click(vertex.x, vertex.y);
@@ -319,6 +319,7 @@ async function gestures(page) {
   const tokenMap = await currentMap(page);
   await closePanel(page);
   await action(page, 'panel.decorate').click();
+  await page.getByRole('tab', { name: 'Tokens', exact: true }).click();
   await page.getByRole('button', { name: 'Move token tool', exact: true }).click();
   const start = await point(page, 8, 8), end = await point(page, 9, 9);
   await page.mouse.move(start.x, start.y);
@@ -345,7 +346,7 @@ async function drag(page, from, to, alt = false) {
 async function roomsAndDoors(page) {
   await create(page);
   await closePanel(page);
-  await page.getByLabel('Active building tool').selectOption('room-rect');
+  await page.locator('[data-tool="room-rect"]').click();
   await drag(page, [2, 2], [6, 7]);
   await drag(page, [6, 2], [10, 7]);
   let map = await currentMap(page);
@@ -358,7 +359,7 @@ async function roomsAndDoors(page) {
   map = await currentMap(page);
   assert.deepEqual(map.roomShapes.map(({ x }) => x), [2, 7], 'Alt+drag moves the room under the pointer');
   await action(page, 'edit.undo').click();
-  await page.getByLabel('Active building tool').selectOption('door');
+  await page.locator('[data-tool="door"]').click();
   const wall = await point(page, 6, 4);
   await page.mouse.click(wall.x, wall.y);
   await page.getByText('Door placed at 6, 4.', { exact: true }).waitFor();

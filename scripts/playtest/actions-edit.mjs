@@ -66,7 +66,7 @@ export const EDIT_ACTIONS = [
     say: p => `Paint "${p.material}" from square ${p.from.x},${p.from.y} to ${p.to.x},${p.to.y}`,
     async run(h, p, level) {
       await openBuild(h);
-      await h.page.getByLabel('Active building tool', { exact: true }).selectOption('paint');
+      await h.page.locator('[data-tool="paint"]').click();
       await h.page.getByLabel('Active material', { exact: true }).selectOption(p.material);
       if (h.touch) await h.closePanels();
       await h.press('Fit map to screen');

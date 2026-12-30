@@ -345,6 +345,7 @@ These are decisions, not accidents. A design tool reading this file should not r
 - **One font family.** Nunito Sans carries the whole interface. That is a GUI Joe rule (one font per app), not an oversight.
 - **Map grid in the fog.** On pages, sample maps can sit under fog that shows the map grid as faint lines, lit by the pointer. The grid is the product's own, so a two-axis grid-line background here is not decoration and should not be reported.
 - **Parchment and map art.** The map itself, the "Dungeon Folio" parchment palette, the first-use illustration and exported maps use their own art colors. Those belong to the app's map art and are deliberately not in this file. Do not flag them as off-system, and do not use them for interface chrome.
+- **Tool panels put everyday tools in view.** Build shows every tool as a button, and Decorate has one tab per job. Tokens and Markers cost one extra click, in exchange for no scrolling. One star for the chosen item replaces a Favorite button on every item (decided 2026-12-30).
 
 ## Open items
 

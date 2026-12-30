@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- The **Build** and **Decorate** panels are shorter and need far less scrolling. Building tools are buttons instead of a dropdown. **Decorate** is split into **Stamps**, **Tokens**, **Markers** and **More**, and each stamp and material no longer carries its own **Favorite** button: pick one, then use the star. Stamp categories are a dropdown.
+- Fixed: opening **Decorate** left the last building tool on, so a click on the map could paint over it. **Decorate** now starts with **Select**, and **Build** gives your tool back.
+- **Notes**, **Encounter** and **Map info** no longer leave an empty panel on the left, so the map has more room.
+- Fixed: dropdowns in the tool panels were too short in Safari, and a panel could open partway down.
 - Fixed: **Undo** no longer puts back the fog switches, the art style settings or the background image's position when it reverses another edit. Adding or removing a background image, reordering or clearing the turn order, and resetting explored areas are now their own **Undo** steps.
 - Fixed: on a phone, **Copy** and **Cut** could not be reached. The panel that opens when you select an area now has **Copy region**, **Cut region** and **Paste here**, on every screen size.
 - Fixed: making a level smaller left notes from the removed part outside the map, where they could not be seen. They now move to the nearest free square. A published note that moves becomes private, so it cannot appear in an area players already see.
