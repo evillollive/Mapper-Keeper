@@ -1,0 +1,73 @@
+/* The Build and Decorate panels. The things people came to pick are the biggest part; everything else is one
+   short row. Loaded after controls.css. */
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); min-height: var(--target); }
+.editor-shell .panel-heading h2 { margin: 0; }
+.nav-rail-panel h3 { font-size: var(--text-caption); font-weight: 600; color: var(--text-secondary); margin: 0; }
+
+.build-tools { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+.build-tool-group { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); }
+.build-tool-group :is([data-tool="rect"], [data-tool="select"], [data-tool^="room-"]) { grid-column: span 2; }
+.editor-shell :is(.build-tool-group, .stamp-tools) .tool-btn {
+  justify-content: center; text-align: center; margin: 0; padding: var(--space-1); background: var(--surface-raised);
+  border-radius: var(--radius-control); overflow-wrap: anywhere;
+}
+.editor-shell :is(.build-tool-group, .stamp-tools) .tool-btn.active, .editor-shell .asset-picker .tile-btn.active {
+  background: var(--surface-active); color: var(--text-primary); border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus);
+}
+.nav-rail-panel .tool-hint { margin: 0 0 var(--space-4); font-size: var(--text-caption); line-height: 1.4; color: var(--text-secondary); }
+
+.asset-picker { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.asset-picker > p { font-size: var(--text-caption); color: var(--text-secondary); }
+.asset-current { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--target); font-size: var(--text-caption); color: var(--text-secondary); }
+.asset-current-name { display: flex; align-items: center; gap: var(--space-2); min-width: 0; color: var(--text-primary); font-weight: 600; overflow-wrap: anywhere; }
+.asset-find { display: flex; gap: var(--space-1); }
+.asset-find input { flex: 1; }
+.editor-shell :is(.asset-find input, .asset-category) {
+  min-width: 0; width: 100%; min-height: var(--target); padding: var(--space-2); font: inherit; font-size: var(--text-caption);
+  color: var(--text-primary); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-control);
+}
+/* Safari ignores a minimum height on its own dropdown, so these draw their own arrow. */
+.editor-shell .nav-rail-panel :is(.active-material select, .asset-current select, .asset-category, .editing-objects select) {
+  appearance: none; -webkit-appearance: none; min-height: var(--target); padding-right: 28px; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-primary) 50%), linear-gradient(135deg, var(--text-primary) 50%, transparent 50%);
+  background-size: 5px 5px; background-repeat: no-repeat; background-position: right 15px center, right 10px center;
+}
+.asset-find input::placeholder { color: var(--text-secondary); opacity: 1; }
+.asset-picker :is(.favorites-filter, .asset-favorite, .asset-clear) {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); flex-shrink: 0;
+  min-width: var(--target); min-height: var(--target); padding: var(--space-2); font-size: var(--text-caption);
+  color: var(--text-primary); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-control);
+}
+.asset-picker :is(.favorites-filter, .asset-favorite)[aria-pressed="true"] { background: var(--surface-active); border-color: var(--focus); }
+.asset-picker .ui-icon { color: var(--accent); }
+/* min-content: a column widens a little for a long word (Sarcophagus, Underground) instead of splitting it. */
+.asset-picker .tile-palette { display: grid; grid-template-columns: repeat(2, minmax(min-content, 1fr)); gap: var(--space-1); }
+.editor-shell .asset-picker .tile-btn { position: relative; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-control); background: var(--surface-raised); }
+.editor-shell .asset-picker .tile-btn-label { min-width: min-content; color: var(--text-primary); overflow: visible; white-space: normal; line-height: 1.25; }
+.favorite-mark { position: absolute; top: 2px; right: 2px; line-height: 0; }
+.favorite-mark .ui-icon { width: 12px; height: 12px; }
+
+.editor-shell .stamp-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); margin: 0; }
+.editor-shell .asset-picker .stamp-grid { grid-template-columns: repeat(3, minmax(min-content, 1fr)); gap: var(--space-1); max-height: none; overflow: visible; padding: 0; }
+.editor-shell .asset-picker .stamp-grid-item { position: relative; width: 100%; height: 100%; min-height: 64px; padding: var(--space-1); background: var(--surface-raised); border-radius: var(--radius-control); }
+.editor-shell .asset-picker .stamp-grid-item.active { background: var(--surface-active); color: var(--text-primary); border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
+.editor-shell .asset-picker .stamp-grid-item { padding-inline: 1px; }
+.asset-picker .stamp-grid-item-label { overflow-wrap: break-word; }
+.editor-shell .asset-picker .asset-clear { color: var(--danger); background: var(--surface-error); border-color: var(--danger); }
+
+.decorate-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); margin: 0 calc(-1 * var(--space-2)) var(--space-3); background: var(--surface-base); border-radius: var(--radius-control); }
+.editor-shell .decorate-tabs button { min-height: var(--target); padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-secondary); font-size: var(--text-caption); }
+.editor-shell .decorate-tabs button:hover { background: var(--surface-raised); color: var(--text-primary); }
+.editor-shell .decorate-tabs button[aria-selected="true"] { background: var(--surface-active); color: var(--text-primary); box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* Object chooser and coordinate entry: an alternative to pointing at the map, so it follows the main job. */
+.nav-rail-panel .editing-objects { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+
+/* With the panel gone (Notes, Encounter, Map info), the close button is only as wide as the rail. */
+.editor-shell .toolbar-toggle { font-size: var(--text-caption); }
+.editor-shell .app-body > nav.nav-rail-only { width: 108px; }
+.editor-shell .nav-rail-only .nav-rail { flex: 1 1 auto; border-right: 0; }
+.app-body > nav.nav-rail-only .toolbar-toggle { gap: var(--space-1); padding: 0; white-space: nowrap; }
+.app-body > nav.nav-rail-only .toolbar-toggle .ui-icon { width: 14px; height: 14px; }
+@media (max-width: 768px) { .editor-shell .app-body > nav.nav-rail-only { width: 92px; } }
+@media (forced-colors: active) { .decorate-tabs button[aria-selected="true"], .asset-picker button[aria-pressed="true"] { outline: 2px solid Highlight; } }

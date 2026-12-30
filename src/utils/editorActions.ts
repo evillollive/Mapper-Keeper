@@ -3,7 +3,12 @@ import type { ToolType, ViewMode } from '../types/map';
 import type { IconName } from '../assets/interfaceIcons';
 
 export const EDITOR_PANELS = ['build', 'decorate', 'look', 'levels', 'tactical', 'notes', 'encounter', 'info'] as const;
+/** Tools that belong to the Build panel. */
+export const BUILD_TOOLS: ReadonlySet<ToolType> = new Set<ToolType>(['paint', 'erase', 'fill', 'line', 'rect', 'select',
+  'room-rect', 'room-circle', 'room-poly', 'room-cut', 'wall', 'wall-erase', 'door', 'path', 'path-erase', 'river', 'river-erase']);
 export type EditorPanel = typeof EDITOR_PANELS[number];
+/** These open beside the map, on the right, so the tool panel has nothing to add. */
+export const SIDE_PANELS: readonly EditorPanel[] = ['notes', 'encounter', 'info'];
 export type ActionId = BindingId | `panel.${EditorPanel}` | `theme.${string}`
   | 'tool.stamp' | 'tool.move-stamp' | 'tool.remove-stamp'
   | 'tool.wall-erase' | 'tool.path-erase' | 'tool.river-erase' | 'tool.door'
